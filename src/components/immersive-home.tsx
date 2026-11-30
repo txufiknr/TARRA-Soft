@@ -23,6 +23,7 @@ export default function ImmersiveHome() {
     const boot = async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.registerPlugin(ScrollTrigger);
       context = gsap.context(() => {
         gsap.timeline({ defaults: { ease: "power3.out" } })
