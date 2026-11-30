@@ -151,7 +151,7 @@ export default function RibbonCanvas() {
     resize();
     const observer = new ResizeObserver(resize);
     if (canvas.parentElement) observer.observe(canvas.parentElement);
-    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("tarra:scroll", onScroll);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -177,7 +177,7 @@ export default function RibbonCanvas() {
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("tarra:scroll", onScroll);
-      canvas.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointermove", onPointerMove);
       observer.disconnect();
       renderer.setAnimationLoop(null);
       geometry.dispose(); material.dispose();
