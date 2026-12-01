@@ -164,7 +164,7 @@ async function initializeScene(): Promise<void> {
       particlePositions[index * 3 + 1] = (Math.random() - 0.5) * 5.4;
       particlePositions[index * 3 + 2] = (Math.random() - 0.5) * 2.4;
     }
-    const particleGeometry = new BufferGeometry();
+    const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
     const particleMaterial = new THREE.PointsMaterial({
       color: 0x9b8cff,
