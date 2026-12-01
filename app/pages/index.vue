@@ -3,7 +3,9 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import { motionTokens } from "~~/creative/motion/tokens";
 import { setMotionState } from "~~/creative/engine/motion-bus";
 import { bindHeroPointerInput } from "~~/creative/engine/pointer-input";
+import SiteHeader from "~/components/layout/SiteHeader.vue";
 import HeroParticleField from "~/components/scenes/HeroParticleField.vue";
+import RibbonScene from "~/components/scenes/RibbonScene.vue";
 
 useSeoMeta({
   title: "Engineering What's Next",

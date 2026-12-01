@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandMark from "~/components/brand/BrandMark.vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 const isScrolled = ref(false);
 let onScroll: (() => void) | undefined;

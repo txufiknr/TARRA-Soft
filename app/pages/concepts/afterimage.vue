@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandMark from "~/components/brand/BrandMark.vue";
 const capabilities = [
   ["01", "Software", "Products and platforms shaped around real human and business needs."],
   ["02", "Intelligence", "AI systems that make complex work feel simpler and more natural."],
