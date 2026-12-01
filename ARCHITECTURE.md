@@ -155,7 +155,7 @@ The particle canvas is decorative and has no content needed by search engines or
 
 1. Vue hydrates the route.
 2. The client motion-preference plugin records `prefers-reduced-motion` on the document root.
-3. The homepage binds one pointer listener to the hero (only on fine-pointer devices).
+3. The homepage binds the shared pointer-input controller to the hero. It attaches the actual listener only while a fine pointer is available and reduced motion is not requested; both media-query changes are observed while the page remains open.
 4. GSAP and ScrollTrigger are dynamically imported after mount.
 5. The hero scene wrapper waits briefly after mount before dynamically importing Three.js.
 6. The scene creates one renderer, one camera, one scene, ribbon meshes, orbital decoration and the particle point cloud.
@@ -238,7 +238,7 @@ These layers must not compete for the same transform or opacity property on the 
 
 ### Motion bus
 
-`creative/engine/motion-bus.ts` is a small imperative store with subscriptions. It deliberately does not use Vue reactivity for frame-rate data.
+`creative/engine/motion-bus.ts` is a small imperative state snapshot. The page/input layer writes normalized intent values; the Three.js render loop reads the snapshot when it draws each frame. It deliberately does not use Vue reactivity, subscription fan-out, or frame-rate component updates.
 
 Current state:
 
@@ -250,7 +250,7 @@ Current state:
 | `pointerY` | -1–1 | Hero pointer binder | Particle shader and ribbon pose |
 | `pointerActive` | 0–1 | Hero pointer binder | Pointer force/response strength |
 
-The bus transports intent and normalized values. It is not an event log, application store, or general-purpose state-management library.
+The bus transports intent and normalized values as a mutable snapshot. It is not an event log, subscription system, application store, or general-purpose state-management library.
 
 ### Pointer input
 
