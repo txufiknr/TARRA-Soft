@@ -1,12 +1,209 @@
-node_modules
-.nuxt
-.output
-dist
-coverage
-*.log
-.DS_Store
+# ============================================================
+# TARRA Soft — Nuxt 4 / Vue 3 / TypeScript / Three.js
+# ============================================================
+# Ignore generated output, local secrets, caches and machine-
+# specific files. Keep source code, public assets, docs, config,
+# and package lockfiles under version control.
+#
+# Reference:
+# - https://nuxt.com/docs/4.x/getting-started/deployment
+# - https://git-scm.com/docs/gitignore
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Dependencies
+# ------------------------------------------------------------
+
+node_modules/
+.pnp/
+.pnp.cjs
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+
+# ------------------------------------------------------------
+# Nuxt / Nitro generated files
+# ------------------------------------------------------------
+
+.nuxt/
+.output/
+.nitro/
+.data/
+.nuxt-analyze/
+.nuxt-devtools/
+dist/
+
+
+# ------------------------------------------------------------
+# Build artifacts and generated bundles
+# ------------------------------------------------------------
+
+build/
+release/
+*.min.*.map
+*.bundle.js
+*.chunk.js
+
+
+# ------------------------------------------------------------
+# TypeScript / Vue / compiler caches
+# ------------------------------------------------------------
+
+*.tsbuildinfo
+*.vue.tsbuildinfo
+.vue-tsc/
+.eslintcache
+.stylelintcache
+.rpt2_cache/
+.rollup.cache/
+.vite/
+.turbo/
+
+
+# ------------------------------------------------------------
+# Test, coverage and browser automation output
+# ------------------------------------------------------------
+
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+cypress/videos/
+cypress/screenshots/
+
+
+# ------------------------------------------------------------
+# Environment variables and local secrets
+# ------------------------------------------------------------
+
 .env
 .env.*
 !.env.example
-*.tsbuildinfo
-.vercel
+!.env.sample
+!.env.template
+
+# Private keys, certificates and credential files
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+service-account*.json
+*-credentials.json
+
+
+# ------------------------------------------------------------
+# Logs, traces and diagnostic output
+# ------------------------------------------------------------
+
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+vite-debug.log*
+nuxt-debug.log*
+*.pid
+*.pid.lock
+*.seed
+*.stackdump
+report.*.json
+
+
+# ------------------------------------------------------------
+# Deployment platform and infrastructure state
+# ------------------------------------------------------------
+
+.vercel/
+.netlify/
+.wrangler/
+.serverless/
+.firebase/
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+
+
+# ------------------------------------------------------------
+# Local databases, temporary data and scratch files
+# ------------------------------------------------------------
+
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+*.patch~
+
+# Keep an intentionally committed .gitkeep in otherwise empty dirs.
+# Do not ignore public/ or its contents: those are deployable assets.
+
+
+# ------------------------------------------------------------
+# Operating system metadata
+# ------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux / desktop environments
+.directory
+.Trash-*
+.nfs*
+
+
+# ------------------------------------------------------------
+# Editors and IDEs
+# ------------------------------------------------------------
+
+# Visual Studio Code workspace state
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# JetBrains IDEs
+.idea/
+*.iml
+
+# Vim / Emacs / editor swap files
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+*.un~
+Session.vim
+.tags
+.tags1
+.tags2
+.tags3
+.tags4
