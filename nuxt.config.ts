@@ -1,0 +1,30 @@
+export default defineNuxtConfig({
+  compatibilityDate: "2026-12-01",
+  devtools: { enabled: false },
+  css: ["~/assets/css/main.css", "~/assets/css/motion.css"],
+  app: {
+    head: {
+      htmlAttrs: { lang: "en" },
+      title: "TARRA Soft — Engineering What's Next",
+      meta: [
+        { name: "description", content: "TARRA Soft builds intelligent software, AI-powered products, and digital infrastructure for what comes next." },
+        { name: "theme-color", content: "#07070a" },
+        { name: "color-scheme", content: "dark" }
+      ],
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" }
+      ]
+    },
+    pageTransition: { name: "page", mode: "out-in" }
+  },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ["/", "/concepts/afterimage"]
+    }
+  },
+  typescript: { strict: true, typeCheck: true }
+});
