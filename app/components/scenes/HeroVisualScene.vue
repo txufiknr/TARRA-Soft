@@ -334,7 +334,7 @@ async function initializeScene(): Promise<void> {
 </script>
 
 <template>
-  <div ref="stageRef" class="ribbon-stage" data-webgl="loading" aria-hidden="true">
+  <div ref="stageRef" class="ribbon-stage hero-visual-scene" data-webgl="loading" aria-hidden="true">
     <svg class="ribbon-fallback" viewBox="220 210 590 405" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="tarra-stage-top" x1="0" y1="0" x2="1" y2="0">

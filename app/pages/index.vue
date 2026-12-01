@@ -3,9 +3,13 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import { motionTokens } from "~~/creative/motion/tokens";
 import { setMotionState } from "~~/creative/engine/motion-bus";
 import { bindHeroPointerInput } from "~~/creative/engine/pointer-input";
-import SiteHeader from "~/components/layout/SiteHeader.vue";
-import HeroParticleField from "~/components/scenes/HeroParticleField.vue";
-import RibbonScene from "~/components/scenes/RibbonScene.vue";
+import HeroSection from "~/components/sections/HeroSection.vue";
+import SignalSection from "~/components/sections/SignalSection.vue";
+import CapabilitiesSection from "~/components/sections/CapabilitiesSection.vue";
+import EcosystemSection from "~/components/sections/EcosystemSection.vue";
+import BeliefsSection from "~/components/sections/BeliefsSection.vue";
+import ContactSection from "~/components/sections/ContactSection.vue";
+import SiteFooter from "~/components/sections/SiteFooter.vue";
 
 useSeoMeta({
   title: "Engineering What's Next",
