@@ -2,6 +2,8 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { motionTokens } from "~~/creative/motion/tokens";
 import { setMotionState } from "~~/creative/engine/motion-bus";
+import { bindHeroPointerInput } from "~~/creative/engine/pointer-input";
+import HeroParticleField from "~/components/scenes/HeroParticleField.vue";
 
 useSeoMeta({
   title: "Engineering What's Next",
@@ -14,6 +16,7 @@ useSeoMeta({
 
 const root = ref<HTMLElement | null>(null);
 let revertMotion: (() => void) | undefined;
+let stopHeroPointerInput: (() => void) | undefined;
 let cancelled = false;
 
 onMounted(() => {
@@ -23,11 +26,16 @@ onMounted(() => {
     scrollProgress: 0,
     pointerActive: 0
   });
-  if (!reducedMotion) void initializeMotion();
+  if (!reducedMotion) {
+    const hero = root.value?.querySelector<HTMLElement>(".hero");
+    if (hero) stopHeroPointerInput = bindHeroPointerInput(hero);
+    void initializeMotion();
+  }
 });
 
 onBeforeUnmount(() => {
   cancelled = true;
+  stopHeroPointerInput?.();
   revertMotion?.();
 });
 
@@ -116,6 +124,7 @@ async function initializeMotion(): Promise<void> {
     <SiteHeader />
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true" />
+      <HeroParticleField />
       <div class="hero-glow hero-glow-one" aria-hidden="true" />
       <div class="hero-glow hero-glow-two" aria-hidden="true" />
       <div class="hero-art" aria-hidden="true">

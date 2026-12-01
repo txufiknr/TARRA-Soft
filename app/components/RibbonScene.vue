@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import type { BufferGeometry } from "three";
-import { getMotionState, setMotionState, subscribeToMotion } from "~~/creative/engine/motion-bus";
+import { getMotionState, subscribeToMotion } from "~~/creative/engine/motion-bus";
 
 const stageRef = ref<HTMLDivElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -192,20 +192,6 @@ async function initializeScene(): Promise<void> {
       mark.scale.setScalar(mobile ? 0.88 : 1.02);
     };
 
-    let targetPointerX = 0;
-    let targetPointerY = 0;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const onPointerMove = (event: PointerEvent) => {
-      if (!finePointer) return;
-      const bounds = stage.getBoundingClientRect();
-      const inside =
-        event.clientX >= bounds.left && event.clientX <= bounds.right &&
-        event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-      targetPointerX = inside ? ((event.clientX - bounds.left) / bounds.width - 0.5) * 2 : 0;
-      targetPointerY = inside ? -((event.clientY - bounds.top) / bounds.height - 0.5) * 2 : 0;
-      setMotionState({ pointerX: targetPointerX, pointerY: targetPointerY, pointerActive: inside ? 1 : 0 });
-    };
-
     let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let documentVisible = !document.hidden;
     let inViewport = true;
@@ -226,8 +212,8 @@ async function initializeScene(): Promise<void> {
       introProgress += (state.heroIntro - introProgress) * smoothing;
       scrollProgress += (state.scrollProgress - scrollProgress) * smoothing;
       currentPointerActive += (state.pointerActive - currentPointerActive) * smoothing;
-      pointer.x += (targetPointerX - pointer.x) * smoothing;
-      pointer.y += (targetPointerY - pointer.y) * smoothing;
+      pointer.x += (state.pointerX - pointer.x) * smoothing;
+      pointer.y += (state.pointerY - pointer.y) * smoothing;
 
       const assembly = 1 - introProgress;
       const breathing = reducedMotion ? 0 : Math.sin(elapsed * 0.62) * 0.012;
@@ -283,7 +269,6 @@ async function initializeScene(): Promise<void> {
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(stage);
     resize();
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
     motionQuery.addEventListener("change", onMotionChange);
     mobileQuery.addEventListener("change", resize);
@@ -304,7 +289,6 @@ async function initializeScene(): Promise<void> {
       unsubscribeMotion?.();
       resizeObserver?.disconnect();
       visibilityObserver?.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionQuery.removeEventListener("change", onMotionChange);
       mobileQuery.removeEventListener("change", resize);
