@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import type { BufferGeometry } from "three";
 import { getMotionState, setMotionState, subscribeToMotion } from "~~/creative/engine/motion-bus";
 
 const stageRef = ref<HTMLDivElement | null>(null);
@@ -62,7 +63,7 @@ async function initializeScene(): Promise<void> {
     scene.add(mark);
     const geometries = createTarraRibbonGeometries();
 
-    function applyGradient(geometry: THREE.BufferGeometry, startHex: number, endHex: number): void {
+    function applyGradient(geometry: BufferGeometry, startHex: number, endHex: number): void {
       geometry.computeBoundingBox();
       const bounds = geometry.boundingBox;
       const positions = geometry.getAttribute("position");
@@ -90,7 +91,7 @@ async function initializeScene(): Promise<void> {
       pointer: { value: new THREE.Vector2(0, 0) }
     };
 
-    function createMaterials(geometry: THREE.BufferGeometry, start: number, end: number, sideColor: number) {
+    function createMaterials(geometry: BufferGeometry, start: number, end: number, sideColor: number) {
       applyGradient(geometry, start, end);
       const side = new THREE.MeshStandardMaterial({
         color: sideColor,
@@ -163,7 +164,7 @@ async function initializeScene(): Promise<void> {
       particlePositions[index * 3 + 1] = (Math.random() - 0.5) * 5.4;
       particlePositions[index * 3 + 2] = (Math.random() - 0.5) * 2.4;
     }
-    const particleGeometry = new THREE.BufferGeometry();
+    const particleGeometry = new BufferGeometry();
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
     const particleMaterial = new THREE.PointsMaterial({
       color: 0x9b8cff,
