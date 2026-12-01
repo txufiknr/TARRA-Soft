@@ -1,41 +1,51 @@
-# TARRA Soft — Immersive Brand Website PoC
+# TARRA Soft — SIGNAL
 
-A creative-development starter for the TARRA Soft corporate website. The primary direction is a dark, cinematic, ribbon-led technology studio experience. A second direction lives at /concepts/afterimage.
+An immersive corporate website for TARRA Soft. SIGNAL is the primary direction: a dark, cinematic technology studio experience centered on the folded TARRA ribbon.
 
 ## Stack
 
 - Next.js 16 App Router, React 19, TypeScript
-- Three.js custom WebGL ribbon scene, mounted after the first client render
+- Three.js with custom logo-derived extruded geometry and GLSL material deformation
 - GSAP + ScrollTrigger for entrance choreography and scroll-linked motion
-- CSS for layout, responsive behavior, hover states, and fallback visuals
-- Semantic HTML content and App Router metadata for crawlability
+- A small typed motion bus coordinates the DOM timeline and WebGL scene
+- CSS provides the first-frame ribbon fallback and reduced-motion behavior
 
 ## Run locally
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 20.9+.
 
-1. Run npm install.
-2. Run npm run dev.
-3. Open http://localhost:3000.
+~~~bash
+npm install
+npm run dev
+~~~
 
-Build checks: npm run typecheck and npm run build.
+Open http://localhost:3000.
+
+~~~bash
+npm run typecheck
+npm run build
+npm run start
+~~~
 
 ## Routes
 
-- / — primary immersive direction, Engineering What's Next
-- /concepts/afterimage — alternate light/editorial direction (noindex)
+- / — SIGNAL, the primary immersive direction
+- /concepts/afterimage — alternate light/editorial exploration (noindex)
 
-## Creative architecture
+## Motion architecture
 
-The content is normal HTML. The 3D scene is a single dynamically imported canvas with procedural ribbon geometry and a custom shader. GSAP owns page choreography; it emits bounded scroll progress to the ribbon shader. CSS provides the fallback composition before WebGL mounts or when WebGL is unavailable.
+The semantic page remains HTML. A single dynamically imported Three.js canvas renders a three-part 3D ribbon derived from the supplied TARRA mark: the top band, rear fold, and front fold.
+
+GSAP owns page choreography. The typed motion bus is the bridge between GSAP and the WebGL scene, keeping the scene independent of React component state. The scene uses pointer input, scroll progress, and hero intro progress without taking control of native scrolling.
+
+The renderer pauses when the hero leaves the viewport, the document is hidden, or reduced motion is requested. It caps pixel ratio by viewport size and disposes geometries, materials, observers, and listeners on teardown. An SVG mark remains visible until WebGL is ready or when the context cannot be created.
 
 ## Before production
 
-1. Replace the abstract brand-mark paths with the final approved TARRA Soft SVG artwork.
-2. Confirm the production domain, canonical URL, contact channel, and company details.
-3. Add sitemap.xml, Organization structured data, a real Open Graph image, and social share artwork.
-4. Verify external product destinations and public-facing copy.
-5. Test on iOS Safari, Android Chrome, low-end devices, and reduced-motion preferences.
-6. Run Lighthouse and inspect WebGL GPU memory, context behavior, and runtime errors on production.
+1. Review the logo-derived ribbon silhouette against the original master vector and refine control points if the brand team has an authoritative SVG.
+2. Confirm production domain, canonical URLs, contact details, and product destinations.
+3. Add sitemap, Organization structured data, a production Open Graph image, and social share artwork.
+4. Test on iOS Safari, Android Chrome, low-end hardware, and reduced-motion preferences.
+5. Run Lighthouse and inspect GPU memory, WebGL context recovery, and frame pacing on real devices.
 
-This is a PoC/MVP scaffold, not a finished production site. The alternate route is intentionally excluded from indexing.
+This remains a creative-development PoC. CI typecheck/build should pass before visual QA is considered complete.
