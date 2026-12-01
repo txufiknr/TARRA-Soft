@@ -195,8 +195,8 @@ async function initializeScene(): Promise<void> {
       mark.position.x = mobile ? 0 : Math.min(aspect * 0.9, 1.7);
       markBaseY = mobile ? 1.05 : 0.08;
 
-      particleMaterial.uniforms.uAspect.value = aspect;
-      particleMaterial.uniforms.uPixelRatio.value = pixelRatio;
+      particleMaterial.uniforms.uAspect!.value = aspect;
+      particleMaterial.uniforms.uPixelRatio!.value = pixelRatio;
 
       const nextParticleCount = getHeroParticleCount(width, height);
       if (Math.abs(nextParticleCount - particleCount) >= HERO_PARTICLE_CONFIG.resizeRebuildThreshold) {
@@ -254,9 +254,9 @@ async function initializeScene(): Promise<void> {
       orbitA.rotation.z = -0.32 + (reducedMotion ? 0 : elapsed * 0.018) + scrollProgress * 0.16;
       orbitB.rotation.z = 0.42 - (reducedMotion ? 0 : elapsed * 0.012) - scrollProgress * 0.12;
       heroParticles.rotation.z = reducedMotion ? 0 : Math.sin(elapsed * 0.08) * 0.004;
-      particleMaterial.uniforms.uTime.value = elapsed;
-      particleMaterial.uniforms.uPointer.value.copy(pointer);
-      particleMaterial.uniforms.uPointerActive.value = currentPointerActive;
+      particleMaterial.uniforms.uTime!.value = elapsed;
+      particleMaterial.uniforms.uPointer!.value.copy(pointer);
+      particleMaterial.uniforms.uPointerActive!.value = currentPointerActive;
       deformationUniforms.time.value = elapsed;
       deformationUniforms.pointer.value.lerp(pointer, 0.18);
       renderer.render(scene, camera);
