@@ -32,11 +32,9 @@ onMounted(() => {
     scrollProgress: 0,
     pointerActive: 0
   });
-  if (!reducedMotion) {
-    const hero = root.value?.querySelector<HTMLElement>(".hero");
-    if (hero) stopHeroPointerInput = bindHeroPointerInput(hero);
-    void initializeMotion();
-  }
+  const hero = root.value?.querySelector<HTMLElement>(".hero");
+  if (hero) stopHeroPointerInput = bindHeroPointerInput(hero);
+  if (!reducedMotion) void initializeMotion();
 });
 
 onBeforeUnmount(() => {

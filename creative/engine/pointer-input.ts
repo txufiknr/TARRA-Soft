@@ -1,12 +1,13 @@
 import { setMotionState } from "./motion-bus";
 
 /**
- * Installs the single authoritative pointer listener for the hero scene group.
- * All WebGL layers consume this normalized input through the shared motion bus.
+ * Owns the single hero pointer listener. Fine-pointer and reduced-motion
+ * preference changes are handled while the page is open.
  */
 export function bindHeroPointerInput(target: HTMLElement): () => void {
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  if (!finePointer.matches) return () => undefined;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let attached = false;
 
   const update = (event: PointerEvent) => {
     const bounds = target.getBoundingClientRect();
@@ -25,14 +26,35 @@ export function bindHeroPointerInput(target: HTMLElement): () => void {
     });
   };
 
-  const reset = () => setMotionState({ pointerActive: 0 });
+  const reset = () => setMotionState({ pointerX: 0, pointerY: 0, pointerActive: 0 });
 
-  target.addEventListener("pointermove", update, { passive: true });
-  target.addEventListener("pointerleave", reset, { passive: true });
+  const synchronize = () => {
+    const shouldAttach = finePointer.matches && !reducedMotion.matches;
+    if (shouldAttach === attached) return;
+
+    attached = shouldAttach;
+    if (attached) {
+      target.addEventListener("pointermove", update, { passive: true });
+      target.addEventListener("pointerleave", reset, { passive: true });
+    } else {
+      target.removeEventListener("pointermove", update);
+      target.removeEventListener("pointerleave", reset);
+      reset();
+    }
+  };
+
+  finePointer.addEventListener("change", synchronize);
+  reducedMotion.addEventListener("change", synchronize);
+  synchronize();
 
   return () => {
-    target.removeEventListener("pointermove", update);
-    target.removeEventListener("pointerleave", reset);
+    finePointer.removeEventListener("change", synchronize);
+    reducedMotion.removeEventListener("change", synchronize);
+    if (attached) {
+      target.removeEventListener("pointermove", update);
+      target.removeEventListener("pointerleave", reset);
+    }
+    attached = false;
     reset();
   };
 }

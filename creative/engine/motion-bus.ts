@@ -11,28 +11,20 @@ const state: MotionState = {
   scrollProgress: 0,
   pointerX: 0,
   pointerY: 0,
-  pointerActive: 0
+  pointerActive: 0,
 };
 
-type Listener = (next: Readonly<MotionState>) => void;
-const listeners = new Set<Listener>();
-
+/**
+ * Returns the current imperative motion snapshot. Scene render loops read this
+ * once per frame; it is intentionally not Vue-reactive.
+ */
 export function getMotionState(): Readonly<MotionState> {
   return state;
 }
 
+/** Updates only the shared intent values consumed by the hero scene. */
 export function setMotionState(patch: Partial<MotionState>): void {
-  let changed = false;
   for (const [key, value] of Object.entries(patch) as [keyof MotionState, number][]) {
-    if (state[key] !== value) {
-      state[key] = value;
-      changed = true;
-    }
+    state[key] = value;
   }
-  if (changed) listeners.forEach((listener) => listener(state));
-}
-
-export function subscribeToMotion(listener: Listener): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
 }

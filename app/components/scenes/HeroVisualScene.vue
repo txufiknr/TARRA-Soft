@@ -7,7 +7,7 @@ import {
   getHeroParticleCount,
   HERO_PARTICLE_CONFIG,
 } from "~~/creative/scenes/hero-particles";
-import { getMotionState, subscribeToMotion } from "~~/creative/engine/motion-bus";
+import { getMotionState, setMotionState } from "~~/creative/engine/motion-bus";
 
 const stageRef = ref<HTMLDivElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -31,7 +31,6 @@ async function initializeScene(): Promise<void> {
   if (!stage || !canvas || cancelled) return;
 
   let renderer: import("three").WebGLRenderer | undefined;
-  let unsubscribeMotion: (() => void) | undefined;
   let resizeObserver: ResizeObserver | undefined;
   let visibilityObserver: IntersectionObserver | undefined;
   let disposed = false;
@@ -275,7 +274,11 @@ async function initializeScene(): Promise<void> {
     };
 
     const onVisibilityChange = () => { documentVisible = !document.hidden; syncLoop(); };
-    const onMotionChange = (event: MediaQueryListEvent) => { reducedMotion = event.matches; syncLoop(); };
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      if (reducedMotion) setMotionState({ pointerX: 0, pointerY: 0, pointerActive: 0 });
+      syncLoop();
+    };
     const onContextLost = (event: Event) => {
       event.preventDefault();
       stage.dataset.webgl = "context-lost";
@@ -297,14 +300,12 @@ async function initializeScene(): Promise<void> {
       syncLoop();
     });
     visibilityObserver.observe(stage);
-    unsubscribeMotion = subscribeToMotion(() => { if (reducedMotion) draw(performance.now()); });
 
     stage.dataset.webgl = "ready";
     syncLoop();
 
     disposeScene = () => {
       disposed = true;
-      unsubscribeMotion?.();
       resizeObserver?.disconnect();
       visibilityObserver?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
