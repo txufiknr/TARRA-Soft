@@ -109,7 +109,11 @@ export function createHeroParticleMaterial(
         pointPosition.x += horizontalFlow;
         pointPosition.y += verticalFlow;
 
-        vec2 pointerDelta = pointPosition.xy - uPointer;
+        pointPosition.x *= uAspect * 2.1;
+        pointPosition.y *= 2.1;
+
+        vec2 scaledPointer = vec2(uPointer.x * uAspect * 2.1, uPointer.y * 2.1);
+        vec2 pointerDelta = pointPosition.xy - scaledPointer;
         float pointerDistance = length(pointerDelta);
         float pointerInfluence =
           exp(-pointerDistance * pointerDistance * 15.0) * uPointerActive;
@@ -150,7 +154,7 @@ export function createHeroParticleMaterial(
     `,
     transparent: true,
     depthWrite: false,
-    depthTest: false,
+    depthTest: true,
     blending: three.AdditiveBlending,
     toneMapped: false,
   });

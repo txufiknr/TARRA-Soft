@@ -1,21 +1,19 @@
 <script setup lang="ts">
 import SiteHeader from "~/components/layout/SiteHeader.vue";
-import HeroParticleField from "~/components/scenes/HeroParticleField.vue";
-import RibbonScene from "~/components/scenes/RibbonScene.vue";
+import HeroVisualScene from "~/components/scenes/HeroVisualScene.vue";
 </script>
 
 <template>
   <SiteHeader />
   <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true" />
-      <HeroParticleField />
+      <HeroVisualScene />
       <div class="hero-glow hero-glow-one" aria-hidden="true" />
       <div class="hero-glow hero-glow-two" aria-hidden="true" />
       <div class="hero-art" aria-hidden="true">
         <div class="hero-art-halo" />
         <div class="hero-art-ring hero-art-ring-one" />
         <div class="hero-art-ring hero-art-ring-two" />
-        <RibbonScene />
         <div class="hero-art-caption"><span class="caption-pulse" /><span>FORM / FUNCTION / FUTURE</span></div>
       </div>
       <div class="hero-content">

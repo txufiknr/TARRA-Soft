@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import type { BufferGeometry } from "three";
+import {
+  createHeroParticleGeometry,
+  createHeroParticleMaterial,
+  getHeroParticleCount,
+  HERO_PARTICLE_CONFIG,
+} from "~~/creative/scenes/hero-particles";
 import { getMotionState, subscribeToMotion } from "~~/creative/engine/motion-bus";
 
 const stageRef = ref<HTMLDivElement | null>(null);
@@ -155,41 +161,51 @@ async function initializeScene(): Promise<void> {
     scene.add(orbitA, orbitB);
 
     const mobileQuery = window.matchMedia("(max-width: 760px)");
-    const particleCount = mobileQuery.matches ? 72 : 156;
-    const particlePositions = new Float32Array(particleCount * 3);
-    for (let index = 0; index < particleCount; index += 1) {
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 2.8 + Math.random() * 2.1;
-      particlePositions[index * 3] = Math.cos(angle) * radius;
-      particlePositions[index * 3 + 1] = (Math.random() - 0.5) * 5.4;
-      particlePositions[index * 3 + 2] = (Math.random() - 0.5) * 2.4;
-    }
-    const particleGeometry = new THREE.BufferGeometry();
-    particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
-    const particleMaterial = new THREE.PointsMaterial({
-      color: 0x9b8cff,
-      size: 0.015,
-      transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-    const particles = new THREE.Points(particleGeometry, particleMaterial);
-    scene.add(particles);
-
     let mobile = mobileQuery.matches;
+    let particleCount = getHeroParticleCount(stage.clientWidth, stage.clientHeight);
+    let particleGeometry = createHeroParticleGeometry(THREE, particleCount);
+    let pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      mobile ? HERO_PARTICLE_CONFIG.mobilePixelRatio : HERO_PARTICLE_CONFIG.desktopPixelRatio,
+    );
+    const particleMaterial = createHeroParticleMaterial(THREE, pixelRatio);
+    const heroParticles = new THREE.Points(particleGeometry, particleMaterial);
+    heroParticles.position.z = -1.45;
+    heroParticles.frustumCulled = false;
+    scene.add(heroParticles);
+
+    let markBaseY = 0;
     const resize = () => {
       const width = Math.max(stage.clientWidth, 1);
       const height = Math.max(stage.clientHeight, 1);
+      const aspect = width / height;
       mobile = mobileQuery.matches;
-      renderer?.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.08 : 1.42));
+      pixelRatio = Math.min(
+        window.devicePixelRatio || 1,
+        mobile ? HERO_PARTICLE_CONFIG.mobilePixelRatio : HERO_PARTICLE_CONFIG.desktopPixelRatio,
+      );
+      renderer?.setPixelRatio(pixelRatio);
       renderer?.setSize(width, height, false);
-      camera.aspect = width / height;
+      camera.aspect = aspect;
       camera.fov = mobile ? 42 : 36;
       camera.position.z = mobile ? 9.35 : 8.3;
-      camera.position.x = mobile ? 0 : 0.1;
+      camera.position.x = 0;
       camera.updateProjectionMatrix();
-      mark.scale.setScalar(mobile ? 0.88 : 1.02);
+      mark.scale.setScalar(mobile ? 0.68 : 1.02);
+      mark.position.x = mobile ? 0 : Math.min(aspect * 0.9, 1.7);
+      markBaseY = mobile ? 1.05 : 0.08;
+
+      particleMaterial.uniforms.uAspect.value = aspect;
+      particleMaterial.uniforms.uPixelRatio.value = pixelRatio;
+
+      const nextParticleCount = getHeroParticleCount(width, height);
+      if (Math.abs(nextParticleCount - particleCount) >= HERO_PARTICLE_CONFIG.resizeRebuildThreshold) {
+        const nextGeometry = createHeroParticleGeometry(THREE, nextParticleCount);
+        heroParticles.geometry = nextGeometry;
+        particleGeometry.dispose();
+        particleGeometry = nextGeometry;
+        particleCount = nextParticleCount;
+      }
     };
 
     let reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -233,12 +249,14 @@ async function initializeScene(): Promise<void> {
       mark.rotation.y = -0.12 + Math.sin(elapsed * 0.14) * 0.018 + pointer.x * 0.075 * currentPointerActive + scrollProgress * 0.1;
       mark.rotation.x = -0.025 - pointer.y * 0.05 * currentPointerActive - scrollProgress * 0.07;
       mark.rotation.z = Math.sin(elapsed * 0.11) * 0.012;
-      mark.position.y = -scrollProgress * 0.13;
+      mark.position.y = markBaseY - scrollProgress * 0.13;
       mark.scale.setScalar((mobile ? 0.88 : 1.02) * (0.97 + introProgress * 0.03));
       orbitA.rotation.z = -0.32 + (reducedMotion ? 0 : elapsed * 0.018) + scrollProgress * 0.16;
       orbitB.rotation.z = 0.42 - (reducedMotion ? 0 : elapsed * 0.012) - scrollProgress * 0.12;
-      particles.rotation.y = reducedMotion ? 0 : elapsed * 0.012;
-      particles.rotation.z = reducedMotion ? 0 : Math.sin(elapsed * 0.08) * 0.025;
+      heroParticles.rotation.z = reducedMotion ? 0 : Math.sin(elapsed * 0.08) * 0.004;
+      particleMaterial.uniforms.uTime.value = elapsed;
+      particleMaterial.uniforms.uPointer.value.copy(pointer);
+      particleMaterial.uniforms.uPointerActive.value = currentPointerActive;
       deformationUniforms.time.value = elapsed;
       deformationUniforms.pointer.value.lerp(pointer, 0.18);
       renderer.render(scene, camera);
