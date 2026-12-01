@@ -1,31 +1,47 @@
 # TARRA Soft — SIGNAL
 
-The TARRA Soft company website, rebuilt on Nuxt 4 + Vue 3. SIGNAL is the primary direction: a dark, cinematic technology-studio experience centered on the folded TARRA ribbon. The AFTERIMAGE editorial alternative remains available as a separate noindex route.
+The corporate brand website for TARRA Soft, built around **SIGNAL**: a cinematic, experimental technology-studio experience with a GPU-driven particle field and the folded TARRA ribbon as its visual signature.
 
-## Stack
+This repository is intentionally a **brand and company-profile site**, not a product application. Product-specific positioning, conversion journeys, and SEO content belong on the respective product websites (for example, TarraPOS).
 
-- Nuxt 4.7.1 + Vue 3 + TypeScript
-- Three.js 0.187 for the custom 3D ribbon scene and WebGL rendering
-- GSAP 3.15.1 + ScrollTrigger for entrance choreography and scroll-driven transitions
-- Native CSS transitions and WAAPI for lightweight interface motion
-- Nuxt/Vue page transitions
-- Nitro prerendering for static deployment
+## Technology stack
 
-## Requirements
+Versions below are the declared package baselines in `package.json`; dependency ranges use semver.
 
-- Node.js 20.19 or newer
-- npm
+| Area | Technology | Role |
+|---|---|---|
+| Application framework | Nuxt 4 (`^4.7.1`) | Routing, SSR, SEO metadata, static generation, lifecycle |
+| UI runtime | Vue 3 (`^3.5.25`) | Semantic page and component composition |
+| Language | TypeScript (`^5.9.3`) | Strict application and scene code |
+| 3D / WebGL | Three.js (`^0.187.0`) | The unified hero scene, mesh geometry, renderer and GPU points |
+| GPU effects | GLSL through Three.js `ShaderMaterial` hooks | Particle flow, pointer displacement, ribbon deformation |
+| DOM choreography | GSAP (`^3.15.1`) | Hero entrance, staggered reveals and scroll-linked motion |
+| Scroll animation | GSAP ScrollTrigger | Scroll progress and reveal triggers |
+| UI transitions | CSS transitions and Vue/Nuxt page transitions | Small interface feedback and route changes |
+| Motion API | Web Animations API (WAAPI) | Available for focused, cancellable micro-interactions; not a required runtime dependency |
+| Styling | Modular CSS | Design tokens, component surfaces, responsive layouts and reduced-motion rules |
+| Type checking | vue-tsc (`^3.3.14`) | Vue SFC and TypeScript checking |
+| Static output | Nitro prerendering | Pre-rendered routes under `.output/public` |
+| CI | GitHub Actions | Dependency install, typecheck and static generation |
 
-## Local development
+### Runtime requirements
+
+- Node.js **20.19 or newer**; CI currently uses Node.js 22.
+- npm.
+- A browser with WebGL support for the full hero scene. The semantic website and static ribbon fallback remain available when WebGL cannot initialize.
+
+There is no application backend, database, authentication layer, product API, or content-management system in this repository.
+
+## Get started
 
 ~~~bash
 npm install
 npm run dev
 ~~~
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Validation and production output
+### Validate and build
 
 ~~~bash
 npm run typecheck
@@ -34,27 +50,121 @@ npm run generate
 npm run preview
 ~~~
 
-The generate command prerenders the homepage and alternate concept into .output/public for static hosting.
+- `npm run typecheck` runs `nuxt typecheck`.
+- `npm run build` creates the production Nuxt/Nitro output.
+- `npm run generate` prerenders the public site routes into `.output/public`.
+- `npm run preview` serves the generated Nuxt output locally.
+
+Use the static output for static hosting. If deploying the server build instead, use the Nitro output expected by the chosen hosting adapter.
 
 ## Routes
 
-- / — SIGNAL, the primary immersive direction
-- /concepts/afterimage — alternate light/editorial exploration (noindex)
+| Route | Purpose | Indexing |
+|---|---|---|
+| `/` | Primary SIGNAL company profile | Indexable |
+| `/concepts/afterimage` | Alternate editorial concept retained for comparison | `noindex,follow` |
 
-## Architecture
+## Repository map
 
-The semantic content remains regular Vue-rendered HTML and is available in the server-rendered/prerendered page. The Three.js scene is mounted only after the client has rendered and dynamically imports its renderer and geometry. A lightweight SVG ribbon remains visible as the initial frame and WebGL fallback.
+~~~text
+app/
+  app.vue
+  layouts/
+    default.vue
+  pages/
+    index.vue
+    concepts/
+      afterimage.vue
+  components/
+    brand/
+      BrandMark.vue
+    layout/
+      SiteHeader.vue
+    scenes/
+      HeroVisualScene.vue
+    sections/
+      HeroSection.vue
+      SignalSection.vue
+      CapabilitiesSection.vue
+      EcosystemSection.vue
+      BeliefsSection.vue
+      ContactSection.vue
+      SiteFooter.vue
+  assets/
+    css/
+      main.css
+      tokens.css
+      base.css
+      header.css
+      hero.css
+      sections.css
+      responsive.css
+      afterimage.css
+      motion.css
+  plugins/
+    motion-preference.client.ts
 
-GSAP owns the DOM choreography. A small typed motion bus bridges hero intro progress, pointer position, and scroll progress to the WebGL renderer without pushing per-frame values through Vue reactivity. The renderer pauses when the hero leaves the viewport, the document is hidden, or reduced motion is requested. Pixel ratio is capped for mobile and cleanup disposes geometries, materials, observers, listeners, and the WebGL renderer.
+creative/
+  engine/
+    motion-bus.ts
+    pointer-input.ts
+  geometries/
+    tarra-ribbon.ts
+  motion/
+    tokens.ts
+  scenes/
+    hero-particles.ts
 
-Nuxt owns routes, SEO metadata, page transitions, SSR, and Nitro prerendering. No product application or backend is included in this corporate display site.
+docs/
+  CREATIVE-DIRECTION.md
+ARCHITECTURE.md
+~~~
 
-## Before production
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for component boundaries, the motion data flow, WebGL lifecycle, responsive rules, and extension guidelines.
 
-1. Compare the reconstructed ribbon silhouette against the authoritative master SVG and replace control points if necessary.
-2. Confirm the production domain, canonical URL, contact channel, and external product destinations.
-3. Add sitemap, Organization structured data, a real Open Graph image, and social share artwork.
-4. Test current iOS Safari, Android Chrome, lower-end devices, and reduced-motion preferences.
-5. Run Lighthouse and inspect WebGL context recovery, GPU memory, frame pacing, and real-device interaction.
+## SIGNAL at a glance
 
-This is the Nuxt-based SIGNAL foundation. Continue the next motion batches from this architecture rather than reintroducing React or Next.js.
+- The site content is rendered as normal Vue/HTML. Headings, navigation, product links and copy do not depend on WebGL.
+- The hero's ambient particles and 3D ribbon are composed in **one Three.js scene, one WebGLRenderer, one canvas and one animation loop**.
+- Particle positions are generated once and animated in the vertex shader; the CPU does not simulate every particle on every frame.
+- GSAP owns DOM choreography. Three.js owns scene rendering. A small typed motion bus connects their normalized hero input and animation state.
+- The scene is deferred until after the page mounts, uses an SVG ribbon fallback, caps device pixel ratio, and pauses when not visible.
+- Layouts use fluid CSS values and targeted breakpoints rather than relying on one fixed desktop composition.
+
+## Responsive and accessibility principles
+
+- Fluid type, spacing and section gutters use `clamp()` and viewport-aware sizing.
+- The layout adapts from compact phones through tablets and desktop ultrawide screens.
+- The hero scene scales its particle density, mark size and pixel ratio according to the available viewport.
+- Pointer-field interaction is enabled for fine-pointer devices; touch layouts retain the complete visual without requiring hover.
+- `prefers-reduced-motion` disables continuous motion and leaves a static, understandable composition.
+- Canvas elements are decorative and hidden from assistive technology. All meaningful content stays in semantic HTML.
+
+## Quality checks
+
+The GitHub Actions workflow currently runs:
+
+1. `npm install`
+2. `npm run typecheck`
+3. `npm run generate`
+
+This CI gate checks Vue/TypeScript correctness and route prerendering. It is not a substitute for browser-based visual QA, device testing, accessibility checks, or production Lighthouse measurements.
+
+## Before production launch
+
+- Set the production domain and canonical URLs.
+- Add a verified Open Graph image and social sharing artwork.
+- Add sitemap and Organization structured data after confirming public company details.
+- Self-host/preload the display fonts if font loading becomes an LCP bottleneck.
+- Review the npm dependency audit and commit a lockfile so CI can move to deterministic `npm ci` installs.
+- Test the one-canvas hero on current Safari, Chrome, Firefox and Edge, including integrated GPUs and WebGL context loss.
+- Run Lighthouse and real-device checks at representative phone, tablet, laptop, desktop and ultrawide sizes.
+
+## Design references
+
+The particle treatment is an original implementation informed by the interaction direction in the supplied references, not a source-code or asset copy:
+
+- [DEPT Pioneering](https://preparetopioneer.com/)
+- [BRUTE — Wine crafted by the elements](https://patrik-huebner.com/projects/Brute/)
+- [Patrik Hübner — Kinetic Light Particles](https://www.patrik-huebner.com/creative-coding/kinetic-light-particles/)
+
