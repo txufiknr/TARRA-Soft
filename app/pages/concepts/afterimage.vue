@@ -1,3 +1,5 @@
+definePageMeta({ i18n: false });
+
 <script setup lang="ts">
 import BrandMark from "~/components/brand/BrandMark.vue";
 const capabilities = [
