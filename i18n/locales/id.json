@@ -115,7 +115,8 @@
         }
       ],
       "footLeft": "EKOSISTEM INI BARU SAJA DIMULAI.",
-      "footRight": "MASIH BANYAK YANG AKAN DIBANGUN"
+      "footRight": "MASIH BANYAK YANG AKAN DIBANGUN",
+      "productOrbitLabel": "OPERASIONAL CERDAS / 001"
     },
     "beliefs": {
       "toplineLeft": "04 / CARA PANDANG KAMI",
@@ -156,7 +157,8 @@
       "title": "TARRA Soft — Studio Teknologi Independen",
       "description": "TARRA Soft adalah studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital.",
       "ogTitle": "TARRA Soft — Merancang Masa Depan",
-      "ogDescription": "Studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital."
+      "ogDescription": "Studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital.",
+      "ogImageAlt": "TARRA Soft — Merancang Masa Depan"
     }
   }
 }
