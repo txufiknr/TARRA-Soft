@@ -16,14 +16,6 @@
 | **In progress** | Agent routes' `noindex,follow`, self-canonical, hreflang exclusion and sitemap exclusion are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5); the latest implementation is under CI validation in the PR. |
 | **Pending** | Confirm the final production hostname and redirects; export/validate PNG or JPEG social cards; browser/device and accessibility QA; deploy and verify robots, sitemap, canonicals and hreflang; Search Console and Bing verification; social preview and Core Web Vitals monitoring. |
 
-## Current status at a glance
-
-| Status | Work items |
-|---|---|
-| **Done** | SEO foundation and environment-aware robots/sitemap implementation; canonical and social metadata; Organization/WebSite JSON-LD; bilingual homepage SEO and reciprocal locale alternates; generated-output checks; CI uses the committed lockfile. |
-| **In progress** | Agent-route noindex/canonical/hreflang/sitemap rules and their generated-output assertions are included in PR #5, pending final CI and merge. |
-| **Pending** | Confirm canonical production hostname and redirect policy; export and test PNG/JPEG social images; run browser/accessibility/performance QA; verify deployed endpoints and structured data; submit sitemap and verify Search Console/Bing; review analytics and Core Web Vitals after launch. |
-
 ## 1. Executive summary
 
 Nuxt already gives this project a strong SEO foundation: server-rendered page output, static prerendering, and typed document-head composables. It does **not** automatically configure every technical SEO asset or publish structured data for the site.
