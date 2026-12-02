@@ -938,4 +938,5 @@ The success measure is not “AI agents will rank TARRA Soft higher.” It is th
 
 ## 14. Change log
 
-- **2026-12-02:** Initial implementation submitted in PR #5: localized Agent pages, shared Human / Agent navigation, noindex and sitemap policy, prerendering, and CI validation. Visual QA and copy approval remain outstanding.\n- **2026-12-02:** Initial Human / Agent audience-mode proposal. Audited the current navbar and route structure; proposed replacing Alternate concept with a route-based audience switch; specified English and Indonesian Agent routes, full bilingual content, a noindex policy, technical architecture, content governance, and CI acceptance criteria.
+- **2026-12-02:** Initial implementation submitted in PR #5: localized Agent pages, shared Human / Agent navigation, noindex and sitemap policy, prerendering, and CI validation. Visual QA and copy approval remain outstanding.
+- **2026-12-02:** Initial Human / Agent audience-mode proposal. Audited the current navbar and route structure; proposed replacing Alternate concept with a route-based audience switch; specified English and Indonesian Agent routes, full bilingual content, a noindex policy, technical architecture, content governance, and CI acceptance criteria.
