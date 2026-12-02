@@ -20,14 +20,14 @@ function assertLocaleHead(html, { locale, canonicalPath }) {
   assert.match(html, new RegExp(`<html[^>]*\\blang="${locale}"`, "i"), `HTML lang must be ${locale}`);
   const canonicalTags = tags(html, (tag) => /\brel="canonical"/i.test(tag));
   assert.equal(canonicalTags.length, 1, "Each localized homepage must have exactly one canonical");
-  const expectedCanonical = canonicalPath === "/" ? siteUrl : `${siteUrl}${canonicalPath}`;\n  assert.equal(attribute(canonicalTags[0], "href"), expectedCanonical);
+  const expectedCanonical = canonicalPath === "/" ? siteUrl : `${siteUrl}${canonicalPath}`;
+  assert.equal(attribute(canonicalTags[0], "href"), expectedCanonical);
+
   const alternates = tags(html, (tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
   const actual = alternates.map((tag) => [attribute(tag, "hreflang"), attribute(tag, "href")]).sort();
-  const expected = [
-    ["en", new URL("/", `${siteUrl}/`).toString()],
-    ["id-ID", new URL("/id", `${siteUrl}/`).toString()]
-  ].sort();
+  const expected = [["en", siteUrl], ["id-ID", `${siteUrl}/id`]].sort();
   assert.deepEqual(actual, expected, "Localized pages must emit the same reciprocal hreflang set");
+
   assert.match(html, /name="description"/i, "Localized homepage must have a meta description");
   assert.match(html, /property="og:image"/i, "Localized homepage must have an Open Graph image");
   assert.match(html, /name="twitter:image"/i, "Localized homepage must have a Twitter image");
@@ -41,13 +41,13 @@ assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage mu
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
 assert.doesNotMatch(afterimageHtml, /hreflang="id-ID"/i, "Afterimage must not claim an Indonesian alternate");
 
-for (const html of [englishHtml, indonesianHtml]) {
+for (const [html, language] of [[englishHtml, "en"], [indonesianHtml, "id-ID"]]) {
   const jsonLdMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
   assert.ok(jsonLdMatch, "A JSON-LD script must be present");
   const graph = JSON.parse(jsonLdMatch[1])["@graph"] || [];
   assert.ok(graph.some((item) => item["@type"] === "Organization" && item.name === "TARRA Soft"));
   assert.ok(graph.some((item) => item["@type"] === "WebSite"));
-  assert.ok(graph.some((item) => item["@type"] === "WebPage" && item.inLanguage === (html === englishHtml ? "en" : "id-ID")));
+  assert.ok(graph.some((item) => item["@type"] === "WebPage" && item.inLanguage === language));
 }
 
 assert.match(robots, /User-agent:\s*\*/);
@@ -55,7 +55,7 @@ assert.match(robots, /Allow:\s*\//);
 assert.ok(robots.includes(new URL("/sitemap.xml", `${siteUrl}/`).toString()));
 assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
 assert.ok(sitemap.includes(`<loc>${siteUrl}</loc>`));
-assert.ok(sitemap.includes(new URL("/id", `${siteUrl}/`).toString()));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/id</loc>`));
 assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
 assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
 assert.ok(!sitemap.includes("/concepts/afterimage"), "Noindex concept routes must not appear in the sitemap");
