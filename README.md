@@ -161,7 +161,7 @@ The GitHub Actions workflow runs:
 5. `npm run check:i18n`
 6. `npm run check:agent`
 
-This CI gate checks Vue/TypeScript correctness and route prerendering. It is not a substitute for browser-based visual QA, device testing, accessibility checks, or production Lighthouse measurements.
+These CI gates check Vue/TypeScript correctness, route prerendering, generated SEO metadata, locale-message parity, and the Agent route/content contract. They are not a substitute for browser-based visual QA, device testing, accessibility checks, or production Lighthouse measurements.
 
 ## SEO configuration
 
@@ -172,7 +172,7 @@ The canonical site origin is centralized in Nuxt runtime configuration:
 - On Vercel, indexability defaults to enabled only when `VERCEL_ENV=production`. Preview deployments default to `noindex,follow`, remain crawlable so bots can read that directive, and do not advertise a sitemap.
 - When moving to a custom domain, change `NUXT_PUBLIC_SITE_URL` in the deployment environment. Canonicals, Open Graph URLs, robots.txt and sitemap URLs derive from the same value.
 
-The English homepage (`/`) and Indonesian homepage (`/id`) use `@nuxtjs/i18n` with `prefix_except_default`. Locale-aware head metadata supplies the document language, self-canonical URLs, reciprocal hreflang links, and Open Graph locale metadata. The Nitro sitemap endpoint publishes both locale URLs with matching `xhtml:link` alternates. The Afterimage concept remains English-only, `noindex,follow`, and excluded from localized routing and the sitemap.\n\nThe homepage variants include localized Open Graph/X card metadata and Organization/WebSite/WebPage JSON-LD. The branded English share image is `public/og-image.svg`; Indonesian uses `public/og-image-id.svg` so embedded social-card copy matches the selected locale. The generated `/robots.txt` and `/sitemap.xml` are served by Nitro routes and included in static generation.
+The English homepage (`/`) and Indonesian homepage (`/id`) use `@nuxtjs/i18n` with `prefix_except_default`. Locale-aware head metadata supplies the document language, self-canonical URLs, reciprocal hreflang links, and Open Graph locale metadata. The Nitro sitemap endpoint publishes both locale URLs with matching `xhtml:link` alternates. The Afterimage concept remains English-only, `noindex,follow`, and excluded from localized routing and the sitemap. The Agent company brief is available at `/agent` and `/id/agent`; both routes are self-canonical, `noindex,follow`, crawlable, and intentionally excluded from hreflang and the XML sitemap.\n\nThe homepage variants include localized Open Graph/X card metadata and Organization/WebSite/WebPage JSON-LD. Agent pages reuse the locale-specific branded share images but do not add a duplicate Organization entity. The branded English share image is `public/og-image.svg`; Indonesian uses `public/og-image-id.svg` so embedded social-card copy matches the selected locale. The generated `/robots.txt` and `/sitemap.xml` are served by Nitro routes and included in static generation.
 
 Validate the generated artifacts with:
 
