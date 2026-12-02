@@ -25,7 +25,7 @@ function assertLocaleHead(html, { locale, canonicalPath }) {
 
   const alternates = tags(html, (tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
   const actual = alternates.map((tag) => [attribute(tag, "hreflang"), attribute(tag, "href")]).sort();
-  const expected = [["en", siteUrl], ["id-ID", `${siteUrl}/id`]].sort();
+  const expected = [["en", siteUrl], ["id", `${siteUrl}/id`], ["id-ID", `${siteUrl}/id`], ["x-default", siteUrl]].sort();
   assert.deepEqual(actual, expected, "Localized pages must emit the same reciprocal hreflang set");
 
   assert.match(html, /name="description"/i, "Localized homepage must have a meta description");
