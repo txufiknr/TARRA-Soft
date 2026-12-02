@@ -1,6 +1,13 @@
 const INDEXABLE_LOCALES = [
-  { code: "en", language: "en", path: "/" },
-  { code: "id", language: "id-ID", path: "/id" }
+  { code: "en", path: "/" },
+  { code: "id", path: "/id" }
+] as const;
+
+const ALTERNATE_LOCALES = [
+  { language: "en", path: "/" },
+  { language: "id", path: "/id" },
+  { language: "id-ID", path: "/id" },
+  { language: "x-default", path: "/" }
 ] as const;
 
 function escapeXml(value: string): string {
@@ -20,7 +27,7 @@ export default defineEventHandler((event) => {
   const urls = indexable
     ? INDEXABLE_LOCALES.map(({ path }) => {
         const loc = escapeXml(absoluteUrl(path));
-        const alternates = INDEXABLE_LOCALES.map(({ language, path: alternatePath }) => {
+        const alternates = ALTERNATE_LOCALES.map(({ language, path: alternatePath }) => {
           const href = escapeXml(absoluteUrl(alternatePath));
           return `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`;
         });
