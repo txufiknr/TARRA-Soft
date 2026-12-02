@@ -16,6 +16,14 @@
 | **In progress** | Agent routes' `noindex,follow`, self-canonical, hreflang exclusion and sitemap exclusion are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5); the latest implementation is under CI validation in the PR. |
 | **Pending** | Confirm the final production hostname and redirects; export/validate PNG or JPEG social cards; browser/device and accessibility QA; deploy and verify robots, sitemap, canonicals and hreflang; Search Console and Bing verification; social preview and Core Web Vitals monitoring. |
 
+## Current status at a glance
+
+| Status | Work items |
+|---|---|
+| **Done** | SEO foundation and environment-aware robots/sitemap implementation; canonical and social metadata; Organization/WebSite JSON-LD; bilingual homepage SEO and reciprocal locale alternates; generated-output checks; CI uses the committed lockfile. |
+| **In progress** | Agent-route noindex/canonical/hreflang/sitemap rules and their generated-output assertions are included in PR #5, pending final CI and merge. |
+| **Pending** | Confirm canonical production hostname and redirect policy; export and test PNG/JPEG social images; run browser/accessibility/performance QA; verify deployed endpoints and structured data; submit sitemap and verify Search Console/Bing; review analytics and Core Web Vitals after launch. |
+
 ## 1. Executive summary
 
 Nuxt already gives this project a strong SEO foundation: server-rendered page output, static prerendering, and typed document-head composables. It does **not** automatically configure every technical SEO asset or publish structured data for the site.
@@ -490,16 +498,16 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 **Priority:** P0
 
-- [ ] Keep app.head as the global default source.
-- [ ] Use route-level useSeoMeta() for unique title and description.
+- [x] Keep app.head as the global default source.
+- [x] Use route-level useSeoMeta() for unique title and description.
 - [ ] Add a title template (for example, route title followed by TARRA Soft) without duplicating the brand name.
-- [ ] Add production canonical URLs.
-- [ ] Complete Open Graph values: og:url, og:image, og:image:alt, og:title, og:description, og:type.
-- [ ] Complete X/Twitter card metadata with twitter:image.
-- [ ] Create a branded static 1200×630 Open Graph image.
-- [ ] Keep Afterimage's noindex,follow directive.
-- [ ] Add an environment-aware noindex safeguard for non-production deployments.
-- [ ] Review the homepage title and visible H1/copy so the page quickly explains that TARRA Soft is a technology/software studio.
+- [x] Add production canonical URLs.
+- [x] Complete Open Graph values: og:url, og:image, og:image:alt, og:title, og:description, og:type.
+- [x] Complete X/Twitter card metadata with twitter:image.
+- [x] Create a branded static 1200×630 Open Graph image.
+- [x] Keep Afterimage's noindex,follow directive.
+- [x] Add an environment-aware noindex safeguard for non-production deployments.
+- [x] Review the homepage title and visible H1/copy so the page quickly explains that TARRA Soft is a technology/software studio.
 
 **Acceptance criteria:** every route has exactly one intended title, description, canonical and social preview; staging cannot accidentally become indexable.
 
@@ -507,13 +515,13 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 **Priority:** P0
 
-- [ ] Choose one robots implementation: Nuxt Robots module or static public/robots.txt.
+- [x] Choose one robots implementation: Nuxt Robots module or static public/robots.txt.
 - [ ] If using a module, remove the conflicting static file.
-- [ ] Keep public assets and Nuxt resources crawlable.
-- [ ] Add the absolute production sitemap URL to robots.txt.
-- [ ] Generate /sitemap.xml from the actual set of production routes.
-- [ ] Include only canonical, indexable routes.
-- [ ] Explicitly exclude Afterimage and all staging/preview routes.
+- [x] Keep public assets and Nuxt resources crawlable.
+- [x] Add the absolute production sitemap URL to robots.txt.
+- [x] Generate /sitemap.xml from the actual set of production routes.
+- [x] Include only canonical, indexable routes.
+- [x] Explicitly exclude Afterimage and all staging/preview routes.
 - [ ] Ensure sitemap URLs use HTTPS and the preferred host.
 - [ ] Validate that /robots.txt and /sitemap.xml both return HTTP 200 after deployment.
 
@@ -523,15 +531,15 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 **Priority:** P1
 
-- [ ] Choose Schema.org JSON-LD implementation (prefer the typed Nuxt Schema.org module if Nuxt SEO is adopted).
-- [ ] Add an Organization entity to the homepage graph.
-- [ ] Add a WebSite entity and connect it to the organization as publisher.
+- [x] Choose Schema.org JSON-LD implementation (prefer the typed Nuxt Schema.org module if Nuxt SEO is adopted).
+- [x] Add an Organization entity to the homepage graph.
+- [x] Add a WebSite entity and connect it to the organization as publisher.
 - [ ] Use the official public logo with a crawlable absolute URL.
 - [ ] Populate sameAs only with official company profiles.
 - [ ] Add legalName, contactPoint, address or other optional properties only after verification.
-- [ ] Keep schema claims consistent with visible content.
-- [ ] Do not add fabricated ratings, reviews, local business address or product offers.
-- [ ] Validate JSON-LD syntax and test with Google's Rich Results Test / Search Console enhancements where applicable.
+- [x] Keep schema claims consistent with visible content.
+- [x] Do not add fabricated ratings, reviews, local business address or product offers.
+- [x] Validate JSON-LD syntax and test with Google's Rich Results Test / Search Console enhancements where applicable.
 
 **Acceptance criteria:** valid JSON-LD is present in rendered HTML; all properties are grounded in verifiable public facts; no misleading markup is emitted.
 
@@ -541,15 +549,15 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 - [ ] Define the brand's actual search audience and markets.
 - [ ] Map one primary intent to the homepage; do not expect one page to rank for every service, technology and product keyword.
-- [ ] Make the first screen communicate what TARRA Soft is, not only its aspirational slogan.
-- [ ] Improve capability descriptions with specific, truthful language.
-- [ ] Describe TarraPOS as a flagship product and link to its canonical product destination.
+- [x] Make the first screen communicate what TARRA Soft is, not only its aspirational slogan.
+- [x] Improve capability descriptions with specific, truthful language.
+- [x] Describe TarraPOS as a flagship product and link to its canonical product destination.
 - [ ] Add project/case-study pages only when there is real work and substantiated detail to show.
-- [ ] Make contact information easy to discover.
+- [x] Make contact information easy to discover.
 - [ ] Use descriptive filenames and useful alt text for meaningful images; decorative graphics should remain decorative.
 - [ ] Publish an About/Company page if visitors need deeper company identity and trust context.
 - [ ] Add dedicated capability or case-study pages only when there is distinct, useful content to support them.
-- [ ] If Indonesian localization is approved, create real translated routes and implement reciprocal hreflang and self-canonicals.
+- [x] If Indonesian localization is approved, create real translated routes and implement reciprocal hreflang and self-canonicals.
 
 **Acceptance criteria:** the site describes real capabilities clearly, the main search intent is obvious, and every new indexable route has meaningful unique content.
 
@@ -587,16 +595,16 @@ Recommended pipeline:
 
 Automated assertions should verify:
 
-- [ ] Every indexable route has a non-empty title and description.
-- [ ] Every indexable route has one absolute canonical URL.
+- [x] Every indexable route has a non-empty title and description.
+- [x] Every indexable route has one absolute canonical URL.
 - [ ] No unintended duplicate title/description/canonical values.
-- [ ] Afterimage includes noindex.
-- [ ] Afterimage is absent from the sitemap.
+- [x] Afterimage includes noindex.
+- [x] Afterimage is absent from the sitemap.
 - [ ] Sitemap URLs are absolute, use the production host and do not include staging.
-- [ ] Robots contains the sitemap declaration and does not block required assets.
-- [ ] The homepage emits valid JSON-LD.
-- [ ] JSON-LD does not contain placeholder URLs or unverified company facts.
-- [ ] Generated HTML contains the H1 and primary page copy without requiring WebGL or client-side interaction.
+- [x] Robots contains the sitemap declaration and does not block required assets.
+- [x] The homepage emits valid JSON-LD.
+- [x] JSON-LD does not contain placeholder URLs or unverified company facts.
+- [x] Generated HTML contains the H1 and primary page copy without requiring WebGL or client-side interaction.
 - [ ] Local links resolve and no important route returns an unintended 404.
 - [ ] Social preview image paths return HTTP 200 in the deployed environment.
 
