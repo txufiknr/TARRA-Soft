@@ -12,7 +12,7 @@ function escapeXml(value: string): string {
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event);
   const siteUrl = String(config.public.siteUrl).replace(/\/+$/, "");
-  const urls = config.public.siteIndexable === "true"
+  const urls = String(config.public.siteIndexable) === "true"
     ? INDEXABLE_PATHS.map((path) => `  <url><loc>${escapeXml(new URL(path, `${siteUrl}/`).toString())}</loc></url>`)
     : [];
 
