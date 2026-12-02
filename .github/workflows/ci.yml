@@ -6,6 +6,9 @@ on:
   push:
     branches: [main, feat/multilingual-seo]
 
+permissions:
+  contents: write
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -30,6 +33,16 @@ jobs:
           NUXT_PUBLIC_SITE_INDEXABLE: "true"
       - name: Validate translations and localized HTML
         run: npm run check:i18n
+      - name: Commit generated dependency lockfile
+        if: github.ref == 'refs/heads/feat/multilingual-seo'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update package lock for Nuxt i18n"
+            git push
+          fi
       - name: Upload generated dependency lockfile
         if: github.ref == 'refs/heads/feat/multilingual-seo'
         uses: actions/upload-artifact@v4
