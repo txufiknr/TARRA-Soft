@@ -5,7 +5,7 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Audience modes:** Human and AI agent  
 > **Research date:** 2026-12-02  
-> **Status:** Product/UX decision and implementation plan. This document does not claim that the routes, switch, or agent content are implemented.
+> **Status:** Initial implementation submitted in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). Visual QA, native Indonesian editorial review, and final content-owner approval remain outstanding.
 
 **Related documents:**
 - [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical URLs, metadata, robots, sitemap, structured data, and search indexing.
@@ -828,6 +828,33 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 
 ---
 
+## Implementation status — 2026-12-02
+
+The first implementation slice is available for review in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5).
+
+Implemented on `feat/human-agent-experience`:
+
+- Added a route-based Human / Agent switch to the shared site header, replacing the primary-navigation Alternate concept link.
+- Kept Human as the default homepage and added localized Agent pages at `/agent` and `/id/agent`.
+- Reused the shared header, footer, brand mark, and existing design tokens; Agent content is semantic, text-first HTML.
+- Added bilingual company, capability, product-destination, collaboration, and agent-usage notes.
+- Reused only product URLs already present in the Human homepage; avoided asserting launch status, pricing, customer metrics, or unverified contact details.
+- Added self-canonical `noindex,follow` metadata to Agent routes, removed their hreflang alternates, and kept them out of the existing XML sitemap.
+- Added both Agent routes to Nitro prerender configuration.
+- Added `check:agent` to CI for localized server-rendered content, noindex/canonical behavior, hreflang and sitemap exclusion, and official links.
+
+Still required before production release:
+
+- Desktop/mobile visual QA, especially the header at narrow widths.
+- Native Indonesian editorial review.
+- Content-owner approval of the exact company positioning and all linked product destinations.
+- Confirm generated route output and CI checks remain green on the final PR head.
+- Production-domain and deployed-page verification.
+
+This is an implementation checkpoint, not a claim that all roadmap acceptance criteria or release checks are complete.
+
+---
+
 ## 11. QA and release checklist
 
 ### Navigation and UX
@@ -900,4 +927,4 @@ The success measure is not “AI agents will rank TARRA Soft higher.” It is th
 
 ## 14. Change log
 
-- **2026-12-02:** Initial Human / Agent audience-mode proposal. Audited the current navbar and route structure; proposed replacing Alternate concept with a route-based audience switch; specified English and Indonesian Agent routes, full bilingual content, a noindex policy, technical architecture, content governance, and CI acceptance criteria.
+- **2026-12-02:** Initial implementation submitted in PR #5: localized Agent pages, shared Human / Agent navigation, noindex and sitemap policy, prerendering, and CI validation. Visual QA and copy approval remain outstanding.\n- **2026-12-02:** Initial Human / Agent audience-mode proposal. Audited the current navbar and route structure; proposed replacing Alternate concept with a route-based audience switch; specified English and Indonesian Agent routes, full bilingual content, a noindex policy, technical architecture, content governance, and CI acceptance criteria.
