@@ -60,5 +60,6 @@ assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
 assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
 assert.ok(!sitemap.includes("/concepts/afterimage"), "Noindex concept routes must not appear in the sitemap");
 await access(resolve(output, "og-image.svg"));
+await access(resolve(output, "og-image-id.svg"));
 
 console.log("SEO checks passed: localized canonicals, reciprocal hreflang, metadata, JSON-LD, robots and sitemap.");
