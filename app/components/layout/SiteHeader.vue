@@ -31,9 +31,9 @@ onBeforeUnmount(() => {
       <a href="#beliefs">{{ t("site.navigation.beliefs") }}</a>
     </nav>
     <div class="header-actions">
-      <nav class="audience-switch" :aria-label="t('site.accessibility.audienceNavigation')">
+      <nav class="audience-switch" :aria-label="t('site.accessibility.audienceNavigation')" data-audience-switch>
         <NuxtLink :to="humanPath" :aria-current="!isAgentMode ? 'page' : undefined">{{ t("site.navigation.human") }}</NuxtLink>
-        <span aria-hidden="true">/</span>
+        <span class="audience-switch-divider" aria-hidden="true">/</span>
         <NuxtLink :to="agentPath" :aria-current="isAgentMode ? 'page' : undefined">{{ t("site.navigation.agent") }}</NuxtLink>
       </nav>
       <LanguageSwitcher />
