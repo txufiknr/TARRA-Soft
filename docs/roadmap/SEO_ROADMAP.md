@@ -4,7 +4,7 @@
 > **Project:** TARRA Soft company-profile website (SIGNAL)  
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Research date:** 2026-12-02  
-> **Status:** Repository audit and implementation plan. Planned work below is not claimed to be implemented.
+> **Status:** Milestone 1 SEO foundation implemented on `feat/seo-foundation`; production deployment verification and remaining launch tasks are pending.
 
 ---
 
@@ -21,18 +21,32 @@ The current repository has several important pieces in place, but is not yet lau
 | SSR / prerendered HTML | Nuxt 4; Nitro prerenders / and /concepts/afterimage | **In place** |
 | Global title and description | nuxt.config.ts → app.head | **In place** |
 | Page title and description | Homepage uses useSeoMeta; Afterimage has its own metadata | **In place** |
-| Open Graph basics | Homepage has OG title, description and type | **Partial** |
-| X/Twitter card | summary_large_image exists | **Partial** — no image specified |
-| Canonical URLs | No production site URL or canonical link configured | **Missing** |
+| Open Graph basics | Homepage has OG title, description, type, URL, image and alt text | **In place** |
+| X/Twitter card | summary_large_image with title, description and image | **In place** |
+| Canonical URLs | Self-referencing homepage canonical derived from `NUXT_PUBLIC_SITE_URL` (default `https://tarra-soft.vercel.app`) | **In place** — verify deployment env |
 | Internationalization / hreflang | English-only hard-coded document language; no locale routes, translation files, or alternate-language links | **Missing** — see [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) |
-| robots.txt | Static public/robots.txt allows all crawlers | **Basic file exists** — no sitemap declaration |
-| XML sitemap | No sitemap generator or sitemap.xml in repository | **Missing** |
-| JSON-LD / Schema.org | No structured-data implementation found | **Missing** |
-| Open Graph image | No dedicated share image configured | **Missing** |
+| robots.txt | Nitro endpoint emits crawl policy and production sitemap declaration from centralized config | **In place** |
+| XML sitemap | Nitro endpoint emits only indexable routes; Afterimage excluded | **In place** — currently homepage only |
+| JSON-LD / Schema.org | Homepage emits Organization and WebSite JSON-LD graph | **In place** — verify facts remain accurate |
+| Open Graph image | Branded 1200 × 630 SVG share asset configured | **In place** — convert to PNG/JPEG before relying on broad social-platform support |
 | llms.txt | Not present | **Optional** — not a Google Search requirement |
 | Alternate concept indexing | /concepts/afterimage uses noindex,follow | **Correct; preserve** |
 | Search Console / Bing Webmaster Tools | No evidence of site verification in repository | **External launch task** |
-| SEO checks in CI | CI runs install, typecheck and static generation only | **Needs expansion** |
+| SEO checks in CI | `npm ci`, typecheck, static generation and generated SEO artifact assertions | **Passed** — production-indexable build verified in GitHub Actions |
+
+### Milestone 1 implementation progress
+
+Implemented on the current feature branch:
+
+- Centralized the canonical origin in Nuxt public runtime config. `NUXT_PUBLIC_SITE_URL` defaults to `https://tarra-soft.vercel.app`.
+- Added an explicit indexability switch. Vercel production defaults to indexable; preview deployments default to `noindex,follow`. Override with `NUXT_PUBLIC_SITE_INDEXABLE=true|false`.
+- Added a canonical URL composable and homepage canonical, Open Graph and X/Twitter metadata.
+- Added Organization and WebSite JSON-LD based only on facts already stated on the homepage.
+- Replaced the static robots file with an environment-aware Nitro endpoint and added a generated XML sitemap. The sitemap currently lists only the homepage.
+- Added a branded 1200 × 630 SVG social image. SVG support varies across social platforms; a PNG/JPEG export remains a pre-launch compatibility task.
+- Changed CI from `npm install` to `npm ci` and added generated-artifact assertions.
+
+Verified: GitHub Actions passed dependency installation, typecheck, static generation and generated SEO artifact assertions for the production-indexable configuration. Not yet verified: the deployed production HTML/endpoints, social-platform preview rendering, Search Console ownership, and redirect behavior for alternate hostnames. These must be checked before treating the site as launch-complete.
 
 ### Recommended outcome
 
@@ -97,16 +111,18 @@ References:
 
 The site currently has two routes and no CMS, database or dynamic content source. Avoid adding an SEO abstraction for every possible future feature.
 
-**Preferred option: use the Nuxt SEO ecosystem with deliberate, minimal configuration.**
+**Chosen implementation: Nuxt-native head APIs plus small Nitro endpoints.**
 
-- Use @nuxtjs/seo when we want unified site identity and integrated robots, sitemap, Schema.org, SEO utilities and link-checking workflow.
-- Disable or defer optional AI Ready functionality until there is a concrete reason to publish Markdown/LLM endpoints.
-- Use a designed, static Open Graph image initially. Dynamic OG-image generation is useful later if the site grows into many content routes with unique share cards.
-- Do not add a second independent robots or sitemap implementation alongside modules that already own those endpoints.
+For this two-route, statically generated company site, the first milestone deliberately avoids installing `@nuxtjs/seo` or separate SEO modules. Nuxt already provides SSR, `useSeoMeta()`, `useHead()` and Nitro route handlers. A small amount of explicit code is sufficient for the current needs:
 
-**Lean alternative:** install only the modules actually needed (robots, sitemap and Schema.org), use native Nuxt head APIs for canonical/social tags, and keep a static OG image. Add a link checker to CI separately if desired.
+- Native `useSeoMeta()` and `useHead()` for canonical, Open Graph/X metadata and JSON-LD.
+- One composable for absolute canonical URLs.
+- Nitro endpoints for `/robots.txt` and `/sitemap.xml`, both reading the same configured site origin.
+- A static social image and a CI artifact checker.
 
-The two options must not be mixed accidentally. If a Nuxt Robots module takes ownership of /robots.txt, remove the competing static public/robots.txt or intentionally configure one source of truth. The same rule applies to sitemap output.
+This avoids adding a nine-module bundle (or three individual modules) before the site has a CMS, dynamic content or enough routes to justify it. Reconsider Nuxt SEO modules when route count, content volume, localization, or structured-data complexity materially grows.
+
+The module-based option remains valid. If adopted later, remove the custom Nitro endpoints and ensure only one implementation owns each of `/robots.txt` and `/sitemap.xml`.
 
 #### Compatibility gate
 

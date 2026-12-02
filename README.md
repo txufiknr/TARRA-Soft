@@ -150,13 +150,31 @@ The GitHub Actions workflow currently runs:
 
 This CI gate checks Vue/TypeScript correctness and route prerendering. It is not a substitute for browser-based visual QA, device testing, accessibility checks, or production Lighthouse measurements.
 
+## SEO configuration
+
+The canonical site origin is centralized in Nuxt runtime configuration:
+
+- `NUXT_PUBLIC_SITE_URL` sets the absolute production origin. It currently defaults to `https://tarra-soft.vercel.app`.
+- `NUXT_PUBLIC_SITE_INDEXABLE=true` enables indexing, sitemap entries and the sitemap declaration in robots.txt.
+- On Vercel, indexability defaults to enabled only when `VERCEL_ENV=production`. Preview deployments default to `noindex,follow`, remain crawlable so bots can read that directive, and do not advertise a sitemap.
+- When moving to a custom domain, change `NUXT_PUBLIC_SITE_URL` in the deployment environment. Canonicals, Open Graph URLs, robots.txt and sitemap URLs derive from the same value.
+
+The homepage includes self-referencing canonical metadata, Open Graph/X card metadata, and Organization/WebSite JSON-LD. The branded static share image is `public/og-image.svg`. The generated `/robots.txt` and `/sitemap.xml` are served by Nitro routes and included in static generation.
+
+Validate the generated artifacts with:
+
+~~~bash
+NUXT_PUBLIC_SITE_INDEXABLE=true npm run generate
+NUXT_PUBLIC_SITE_INDEXABLE=true npm run check:seo
+~~~
+
 ## Before production launch
 
-- Set the production domain and canonical URLs.
-- Add a verified Open Graph image and social sharing artwork.
-- Add sitemap and Organization structured data after confirming public company details.
+- Confirm the Vercel production deployment is attached to the intended canonical hostname and that HTTP/alternate-host redirects are configured.
+- Verify the production property in Google Search Console and Bing Webmaster Tools.
+- Review the public Organization facts and add official profile URLs only when verified.
 - Self-host/preload the display fonts if font loading becomes an LCP bottleneck.
-- Review the npm dependency audit and commit a lockfile so CI can move to deterministic `npm ci` installs.
+- Review the current npm audit findings (the SEO branch CI install reported 10 existing dependency advisories: 9 moderate and 1 high); assess and remediate them separately without blindly applying breaking upgrades. CI now uses the committed lockfile with `npm ci`.
 - Test the one-canvas hero on current Safari, Chrome, Firefox and Edge, including integrated GPUs and WebGL context loss.
 - Run Lighthouse and real-device checks at representative phone, tablet, laptop, desktop and ultrawide sizes.
 
