@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import BrandMark from "~/components/brand/BrandMark.vue";
+import SiteHeader from "~/components/layout/SiteHeader.vue";
+import SiteFooter from "~/components/sections/SiteFooter.vue";
 
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
@@ -30,6 +31,7 @@ const products = [
 
 <template>
   <main class="agent-page">
+    <SiteHeader />
     <header class="agent-page-header">
       <div class="agent-eyebrow">{{ t("agent.eyebrow") }}</div>
       <h1>{{ t("agent.title") }}</h1>
@@ -92,9 +94,6 @@ const products = [
       </section>
     </div>
 
-    <footer class="agent-page-footer">
-      <NuxtLink :to="localePath('index')"><BrandMark /> <span>{{ t("agent.humanExperience") }}</span></NuxtLink>
-      <span>{{ t("agent.footerNote") }}</span>
-    </footer>
+    <SiteFooter />
   </main>
 </template>
