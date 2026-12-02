@@ -32,7 +32,7 @@ The current repository has several important pieces in place, but is not yet lau
 | llms.txt | Not present | **Optional** — not a Google Search requirement |
 | Alternate concept indexing | /concepts/afterimage uses noindex,follow | **Correct; preserve** |
 | Search Console / Bing Webmaster Tools | No evidence of site verification in repository | **External launch task** |
-| SEO checks in CI | `npm ci`, typecheck, static generation and generated SEO artifact assertions | **In place** — CI run pending |
+| SEO checks in CI | `npm ci`, typecheck, static generation and generated SEO artifact assertions | **Passed** — production-indexable build verified in GitHub Actions |
 
 ### Milestone 1 implementation progress
 
@@ -46,7 +46,7 @@ Implemented on the current feature branch:
 - Added a branded 1200 × 630 SVG social image. SVG support varies across social platforms; a PNG/JPEG export remains a pre-launch compatibility task.
 - Changed CI from `npm install` to `npm ci` and added generated-artifact assertions.
 
-Not yet verified: a successful CI run, the deployed production HTML/endpoints, social-platform preview rendering, Search Console ownership, and redirect behavior for alternate hostnames. These must be checked before treating the site as launch-complete.
+Verified: GitHub Actions passed dependency installation, typecheck, static generation and generated SEO artifact assertions for the production-indexable configuration. Not yet verified: the deployed production HTML/endpoints, social-platform preview rendering, Search Console ownership, and redirect behavior for alternate hostnames. These must be checked before treating the site as launch-complete.
 
 ### Recommended outcome
 
