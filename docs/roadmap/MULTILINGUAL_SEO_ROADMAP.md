@@ -5,11 +5,19 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Target languages:** English (en) and Bahasa Indonesia (id-ID)  
 > **Research date:** 2026-12-02  
-> **Status:** Core bilingual homepage implementation is complete on `feat/multilingual-seo` (PR #4); merge, visual/editorial QA, production deployment, and external search-engine verification remain pending.
+> **Status:** Bilingual homepage implementation is merged into `main` via squash-merged PR #4. Code and generated-artifact checks passed. Native Indonesian editorial review, browser/accessibility QA, production-domain verification, and Search Console validation remain pending.
 
 **Related document:** [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical site identity, general metadata, robots, sitemap, structured data, social cards, Search Console, and SEO CI. This document owns locale architecture, translation coverage, localized routes, hreflang, and language-switching behavior. The two roadmaps are complementary and should be implemented as one coordinated SEO release. The Human / Agent audience switch and localized Agent routes are specified in the [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md); this document remains authoritative for locale routing, translation parity, and hreflang.
 
 ---
+
+## Current status at a glance
+
+| Status | Work items |
+|---|---|
+| **Done** | `@nuxtjs/i18n` v10; `/` and `/id`; lazy bilingual catalogs; localized homepage copy and metadata; accessible `EN / ID` selector; locale-aware navigation; `lang`, self-canonical, hreflang and Open Graph locale metadata; reciprocal sitemap alternates; Afterimage exclusion; static generation and CI assertions. PR #4 is merged into `main`. |
+| **In progress** | PR #5 adds `/agent` and `/id/agent` as noindex audience routes and preserves locale across audience mode; this is deliberately outside the indexable hreflang set. |
+| **Pending** | Native Indonesian copy review; real-device and accessibility QA (keyboard, screen reader, reduced motion, WebGL fallback); confirm production hostname; deploy and inspect both locales in Search Console; monitor locale indexing and search performance. |
 
 ## 1. Executive recommendation
 
@@ -783,22 +791,22 @@ The exact og:locale values must be validated against the Open Graph format produ
 
 - [ ] Confirm production hostname and canonical host.
 - [ ] Confirm / remains English and /id is Bahasa Indonesia.
-- [ ] Install and lock a compatible @nuxtjs/i18n release.
-- [ ] Configure prefix_except_default, baseUrl, locale language tags, and translation files.
-- [ ] Disable automatic browser-language redirects.
-- [ ] Remove the hard-coded global lang="en" override.
-- [ ] Translate all homepage sections, metadata, navigation, accessibility labels, and footer.
+- [x] Install and lock a compatible @nuxtjs/i18n release.
+- [x] Configure prefix_except_default, baseUrl, locale language tags, and translation files.
+- [x] Disable automatic browser-language redirects.
+- [x] Remove the hard-coded global lang="en" override.
+- [x] Translate all homepage sections, metadata, navigation, accessibility labels, and footer.
 - [ ] Review Indonesian copy for completeness and natural meaning.
-- [ ] Add the persistent, accessible language switcher.
-- [ ] Add useLocaleHead() once at the global head boundary.
-- [ ] Confirm one self-canonical per locale page.
-- [ ] Confirm reciprocal hreflang with self-reference on every equivalent localized page.
+- [x] Add the persistent, accessible language switcher.
+- [x] Add useLocaleHead() once at the global head boundary.
+- [x] Confirm one self-canonical per locale page in generated-output checks.
+- [x] Confirm reciprocal hreflang with self-reference on every equivalent localized homepage in generated-output checks.
 - [ ] Confirm the correct production origin is used everywhere.
-- [ ] Confirm sitemap locale alternates match HTML alternates.
-- [ ] Confirm Afterimage remains noindex and outside the locale sitemap.
-- [ ] Confirm /id is statically generated and directly accessible.
+- [x] Confirm sitemap locale alternates match HTML alternates.
+- [x] Confirm Afterimage remains noindex and outside the locale sitemap.
+- [x] Confirm /id is statically generated and directly accessible.
 - [ ] Validate mobile, desktop, keyboard, reduced-motion, and WebGL fallback behavior in both languages.
-- [ ] Add i18n SEO assertions to CI.
+- [x] Add i18n SEO assertions to CI.
 - [ ] Inspect both URLs in Search Console after deployment.
 
 ### After launch
@@ -870,7 +878,7 @@ The goal is not simply to add a language toggle. It is to create two credible, i
 
 ## 15. Implementation progress — December 2, 2026
 
-The initial bilingual implementation is being delivered on the feature branch `feat/multilingual-seo`, based on the merged SEO foundation.
+The bilingual implementation was delivered by [PR #4](https://github.com/txufiknr/TARRA-Soft/pull/4), squash-merged into `main`. Agent-mode locale routes are tracked separately in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5).
 
 ### Implemented in the current branch
 
@@ -896,11 +904,11 @@ The initial bilingual implementation is being delivered on the feature branch `f
 ### Remaining before merge / production
 
 - [x] Generated and committed the npm lockfile for `@nuxtjs/i18n` v10.7.0; restored deterministic `npm ci` in CI.
-- [ ] Pass typecheck, static generation, SEO artifact checks, and locale-message checks on the final commit.
-- [ ] Inspect the actual generated HTML for `/` and `/id`, including canonical, hreflang, `lang`, metadata and JSON-LD.
+- [x] Pass typecheck, static generation, SEO artifact checks, and locale-message checks on the merged PR #4 implementation.
+- [x] Inspect generated HTML for `/` and `/id` through CI assertions covering canonical, hreflang, `lang`, metadata and JSON-LD.
 - [ ] Perform desktop/mobile visual QA, including narrow widths, keyboard focus, screen readers, reduced motion, and the WebGL fallback.
 - [ ] Confirm production hostname before publishing absolute canonical/alternate URLs.
 - [ ] Verify deployed routes, sitemap, and Search Console after merge/deployment.
 - [ ] Have a native Indonesian reviewer approve the final copy before enabling indexation.
 
-Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The committed lockfile pins the resolved Nuxt i18n module version and CI has been restored to `npm ci`. The implementation is CI-validated but is not production-ready until merge, desktop/mobile visual QA, native-language editorial review, and production-domain/deployment verification are complete.
+Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The committed lockfile pins the resolved Nuxt i18n module version and CI has been restored to `npm ci`. The implementation is merged and CI-validated. It is not production-launch complete until desktop/mobile visual QA, native-language editorial review, and production-domain/deployment verification are complete.
