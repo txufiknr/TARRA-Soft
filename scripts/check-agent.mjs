@@ -3,27 +3,60 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const output = resolve(".output/public");
-const en = await readFile(resolve(output, "agent/index.html"), "utf8");
-const id = await readFile(resolve(output, "id/agent/index.html"), "utf8");
-const robots = await readFile(resolve(output, "robots.txt"), "utf8");
-const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
+const [en, id, robots, sitemap, pageSource, switchSource, switchStyles] = await Promise.all([
+  readFile(resolve(output, "agent/index.html"), "utf8"),
+  readFile(resolve(output, "id/agent/index.html"), "utf8"),
+  readFile(resolve(output, "robots.txt"), "utf8"),
+  readFile(resolve(output, "sitemap.xml"), "utf8"),
+  readFile("app/pages/agent.vue", "utf8"),
+  readFile("app/components/layout/SiteHeader.vue", "utf8"),
+  readFile("app/assets/css/agent.css", "utf8")
+]);
+const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.app").replace(/\/+$/, "");
 
-function assertAgent(html, { lang, bodyText }) {
+function tags(html, selector) {
+  return (html.match(/<link\b[^>]*>/gi) || []).filter(selector);
+}
+function attr(tag, name) {
+  return tag.match(new RegExp("(?:^|\\\\s)" + name + '="([^"]*)"', "i"))?.[1] ?? "";
+}
+function assertAgent(html, { lang, path, bodyText, humanHref, agentHref }) {
   assert.match(html, new RegExp('<html[^>]*\\blang="' + lang + '"', "i"));
-  assert.match(html, /<meta[^>]+name="robots"[^>]+content="noindex,follow"/i);
-  assert.match(html, /<link[^>]+rel="canonical"/i, "Agent page must retain its own canonical URL");
+  const robotsTags = html.match(/<meta\b[^>]*name="robots"[^>]*>/gi) || [];
+  assert.equal(robotsTags.length, 1, "Agent page must emit exactly one robots directive");
+  assert.match(robotsTags[0], /content="noindex,follow"/i);
+  const canonicalTags = tags(html, tag => /\brel="canonical"/i.test(tag));
+  assert.equal(canonicalTags.length, 1, "Agent page must emit exactly one canonical");
+  assert.equal(attr(canonicalTags[0], "href"), siteUrl + path, "Agent canonical must be self-referencing");
+  const alternateTags = tags(html, tag => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
+  assert.equal(alternateTags.length, 0, "Noindex Agent pages must not join the indexable hreflang cluster");
   assert.ok(html.includes(bodyText), "Agent core content must be server-rendered");
+  assert.equal((html.match(/<h1\b/gi) || []).length, 1, "Agent page must have one H1");
   assert.match(html, /aria-label="(?:Choose audience view|Pilih tampilan audiens)"/i);
   assert.match(html, /aria-current="page"/i);
-  assert.ok(html.includes("github.com/txufiknr/TARRA-Soft"));
-  assert.ok(!html.includes("VERIFIED_"), "No publication placeholders may remain");
-  assert.doesNotMatch(html, /<link\b[^>]*rel="alternate"[^>]*hreflang=/i, "Noindex Agent pages must not join the indexable hreflang cluster");
+  assert.ok(html.includes(humanHref), "Human audience link must point to the same locale homepage");
+  assert.ok(html.includes(agentHref), "Agent audience link must point to the same locale Agent route");
+  assert.ok(html.includes("github.com/txufiknr/TARRA-Soft"), "Official company repository link must be present");
+  assert.ok(html.includes("app.tarrapos.id/login"), "TarraPOS link must match the company homepage destination");
+  for (const appId of ["com.tarra.tasbih", "com.tarra.muslimdigest", "com.tarra.alquran", "com.tarra.zakat"]) {
+    assert.ok(html.includes(appId), "Product links must match the destinations published on the Human homepage");
+  }
+  assert.doesNotMatch(html, /VERIFIED_|\\[CONFIRM/i, "No draft placeholders may be published");
+  assert.doesNotMatch(html, /<canvas\b/i, "Agent route must not render the WebGL scene");
 }
 
-assertAgent(en, { lang: "en", bodyText: "An independent technology studio building intelligent software" });
-assertAgent(id, { lang: "id-ID", bodyText: "Studio teknologi independen yang membangun perangkat lunak cerdas" });
-assert.match(robots, /Allow:\s*\//);
+assertAgent(en, { lang: "en", path: "/agent", bodyText: "An independent technology studio building intelligent software", humanHref: 'href="/"', agentHref: 'href="/agent"' });
+assertAgent(id, { lang: "id-ID", path: "/id/agent", bodyText: "Studio teknologi independen yang membangun perangkat lunak cerdas", humanHref: 'href="/id"', agentHref: 'href="/id/agent"' });
+
+assert.match(robots, /User-agent:\s*\*/i);
+assert.match(robots, /Allow:\s*\//i);
+assert.doesNotMatch(robots, /Disallow:\s*\/(?:id\/)?agent/i, "Agent routes must remain fetchable so crawlers can read noindex");
 assert.ok(!sitemap.includes("/agent"), "Agent routes must remain outside the sitemap");
 assert.ok(!sitemap.includes("/id/agent"), "Localized Agent routes must remain outside the sitemap");
+assert.doesNotMatch(pageSource, /from ["'][^"']*(?:creative\/|HeroVisualScene|three|gsap)/i, "Agent page must not import the cinematic scene or animation runtime");
+assert.match(switchSource, /data-audience-switch/);
+assert.match(switchStyles, /\.audience-switch/);
+assert.match(switchStyles, /@media\(max-width:760px\)/);
+assert.doesNotMatch(switchStyles, /\.audience-switch[^{}]*\{[^}]*display:\s*none/i, "Audience switch must not be hidden on mobile");
 
-console.log("Human / Agent checks passed: localized SSR routes, noindex, canonical, no hreflang, sitemap exclusion, and factual links.");
+console.log("Human / Agent checks passed: SSR, locale-preserving navigation, self-canonical, noindex, no hreflang, crawlability, sitemap exclusion, approved destinations, no WebGL imports, and mobile switch styling.");
