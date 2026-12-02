@@ -16,9 +16,10 @@ export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event);
   const siteUrl = String(config.public.siteUrl).replace(/\/+$/, "");
   const indexable = String(config.public.siteIndexable) === "true";
+  const absoluteUrl = (path: string) => path === "/" ? siteUrl : `${siteUrl}${path}`;
   const urls = indexable
     ? INDEXABLE_LOCALES.map(({ path }) => {
-        const loc = escapeXml(new URL(path, `${siteUrl}/`).toString());
+        const loc = escapeXml(absoluteUrl(path));
         const alternates = INDEXABLE_LOCALES.map(({ language, path: alternatePath }) => {
           const href = escapeXml(absoluteUrl(alternatePath));
           return `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`;
