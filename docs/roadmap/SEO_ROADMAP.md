@@ -24,6 +24,7 @@ The current repository has several important pieces in place, but is not yet lau
 | Open Graph basics | Homepage has OG title, description and type | **Partial** |
 | X/Twitter card | summary_large_image exists | **Partial** — no image specified |
 | Canonical URLs | No production site URL or canonical link configured | **Missing** |
+| Internationalization / hreflang | English-only hard-coded document language; no locale routes, translation files, or alternate-language links | **Missing** — see [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) |
 | robots.txt | Static public/robots.txt allows all crawlers | **Basic file exists** — no sitemap declaration |
 | XML sitemap | No sitemap generator or sitemap.xml in repository | **Missing** |
 | JSON-LD / Schema.org | No structured-data implementation found | **Missing** |
@@ -43,6 +44,7 @@ The current repository has several important pieces in place, but is not yet lau
 6. Keep Afterimage crawlable but non-indexable, and exclude it from the sitemap.
 7. Add automated checks for rendered HTML, canonical URLs, robots, sitemap, structured data and broken links.
 8. Treat llms.txt as an optional AI-agent convenience, not a Google ranking tactic.
+9. Add English and Bahasa Indonesia as independent localized versions, with reciprocal hreflang, self-canonicals, and a localized sitemap. See the [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) for the dedicated implementation plan.
 
 The site is a corporate brand experience, not the TarraPOS product website. SEO should build TARRA Soft's parent-company identity, explain its actual technology disciplines, and direct visitors to its products without duplicating each product's full marketing funnel.
 
@@ -436,7 +438,11 @@ For the current route set:
 
 ---
 
-## 5. Implementation roadmap
+## 5. Related implementation roadmap
+
+Internationalization has a separate, cross-linked plan because locale routing, translation completeness, hreflang, locale switching, and localized sitemap behavior require their own acceptance criteria. Follow [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) alongside this document; do not treat hreflang as a one-line metadata task.
+
+## 6. Implementation roadmap
 
 Priorities are ordered to prevent polishing optional AI files while core indexing information is still missing.
 
@@ -590,7 +596,7 @@ Only proceed when the site has useful public content that would benefit from Mar
 
 ---
 
-## 6. Target metadata blueprint
+## 7. Target metadata blueprint
 
 The examples below are templates. Replace https://<PRODUCTION-DOMAIN> only after the canonical hostname has been confirmed.
 
@@ -642,7 +648,7 @@ Organization
 
 ---
 
-## 7. Launch checklist
+## 8. Launch checklist
 
 ### Before DNS / production launch
 
@@ -674,7 +680,7 @@ Organization
 
 ---
 
-## 8. Success criteria
+## 9. Success criteria
 
 The roadmap is complete when the site has:
 
@@ -693,7 +699,7 @@ Success is not defined by a guaranteed ranking, a perfect Lighthouse score or th
 
 ---
 
-## 9. Recommended reference library
+## 10. Recommended reference library
 
 ### Nuxt
 
@@ -738,6 +744,7 @@ Success is not defined by a guaranteed ranking, a perfect Lighthouse score or th
 
 ---
 
-## 10. Change log
+## 11. Change log
 
 - **2026-12-02:** Initial repository audit and comprehensive Nuxt SEO roadmap. Audited current Nuxt metadata, prerender routes, static robots file, Afterimage noindex behavior, package engines and CI runtime. Distinguished Nuxt core functionality from optional Nuxt SEO modules and Google Search requirements.
+- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.
