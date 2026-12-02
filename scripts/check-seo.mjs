@@ -54,7 +54,7 @@ assert.match(robots, /User-agent:\s*\*/);
 assert.match(robots, /Allow:\s*\//);
 assert.ok(robots.includes(new URL("/sitemap.xml", `${siteUrl}/`).toString()));
 assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
-assert.ok(sitemap.includes(new URL("/", `${siteUrl}/`).toString()));
+assert.ok(sitemap.includes(`<loc>${siteUrl}</loc>`));
 assert.ok(sitemap.includes(new URL("/id", `${siteUrl}/`).toString()));
 assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
 assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
