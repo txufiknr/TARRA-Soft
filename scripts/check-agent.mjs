@@ -25,6 +25,8 @@ function assertAgent(html, { lang, path, bodyText, humanHref, agentHref, otherLo
   const robotsTags = html.match(/<meta\b[^>]*name="robots"[^>]*>/gi) || [];
   assert.equal(robotsTags.length, 1, "Agent page must emit exactly one robots directive");
   assert.match(robotsTags[0], /content="noindex,follow"/i);
+  assert.match(html, /property="og:image"/i, "Agent page must use a branded social image");
+  assert.match(html, /name="twitter:image"/i, "Agent page must include a Twitter image");
   const canonicalTags = tags(html, tag => /\brel="canonical"/i.test(tag));
   assert.equal(canonicalTags.length, 1, "Agent page must emit exactly one canonical");
   assert.equal(attr(canonicalTags[0], "href"), siteUrl + path, "Agent canonical must be self-referencing");
