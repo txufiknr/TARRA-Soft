@@ -4,6 +4,19 @@ const siteIndexable = process.env.NUXT_PUBLIC_SITE_INDEXABLE ?? (process.env.VER
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-01",
   devtools: { enabled: false },
+  modules: ["@nuxtjs/i18n"],
+  i18n: {
+    locales: [
+      { code: "en", language: "en", name: "English", file: "en.json" },
+      { code: "id", language: "id-ID", name: "Bahasa Indonesia", file: "id.json" }
+    ],
+    defaultLocale: "en",
+    strategy: "prefix_except_default",
+    lazy: true,
+    langDir: "locales",
+    baseUrl: siteUrl,
+    detectBrowserLanguage: false
+  },
   runtimeConfig: {
     public: {
       siteUrl,
@@ -13,10 +26,8 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css", "~/assets/css/motion.css"],
   app: {
     head: {
-      htmlAttrs: { lang: "en" },
       title: "Engineering What's Next — TARRA Soft",
       meta: [
-        { name: "description", content: "TARRA Soft builds intelligent software, AI-powered products, and digital infrastructure for what comes next." },
         { name: "theme-color", content: "#07070a" },
         { name: "color-scheme", content: "dark" }
       ],
@@ -36,7 +47,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/concepts/afterimage", "/robots.txt", "/sitemap.xml"]
+      routes: ["/", "/id", "/concepts/afterimage", "/robots.txt", "/sitemap.xml"]
     }
   },
   typescript: { strict: true, typeCheck: true }
