@@ -18,7 +18,7 @@ function tags(html, selector) {
   return (html.match(/<link\b[^>]*>/gi) || []).filter(selector);
 }
 function attr(tag, name) {
-  return tag.match(new RegExp("(?:^|\\\\s)" + name + '="([^"]*)"', "i"))?.[1] ?? "";
+  return tag.match(new RegExp("(?:^|\\s)" + name + '="([^"]*)"', "i"))?.[1] ?? "";
 }
 function assertAgent(html, { lang, path, bodyText, humanHref, agentHref }) {
   assert.match(html, new RegExp('<html[^>]*\\blang="' + lang + '"', "i"));
