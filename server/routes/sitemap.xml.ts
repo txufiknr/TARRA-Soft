@@ -20,7 +20,7 @@ export default defineEventHandler((event) => {
     ? INDEXABLE_LOCALES.map(({ path }) => {
         const loc = escapeXml(new URL(path, `${siteUrl}/`).toString());
         const alternates = INDEXABLE_LOCALES.map(({ language, path: alternatePath }) => {
-          const href = escapeXml(new URL(alternatePath, `${siteUrl}/`).toString());
+          const href = escapeXml(absoluteUrl(alternatePath));
           return `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`;
         });
         return [
