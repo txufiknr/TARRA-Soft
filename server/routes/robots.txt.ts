@@ -7,7 +7,7 @@ export default defineEventHandler((event) => {
 
   // Preview deployments stay crawlable so crawlers can see the page-level
   // noindex directive, but they are not advertised through a sitemap.
-  if (config.public.siteIndexable === "true") {
+  if (String(config.public.siteIndexable) === "true") {
     lines.push("", `Sitemap: ${new URL("/sitemap.xml", String(config.public.siteUrl)).toString()}`);
   }
 
