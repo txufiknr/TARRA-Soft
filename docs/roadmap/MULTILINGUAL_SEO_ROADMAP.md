@@ -5,7 +5,7 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Target languages:** English (en) and Bahasa Indonesia (id-ID)  
 > **Research date:** 2026-12-02  
-> **Status:** Core bilingual homepage implementation is in progress on `feat/multilingual-seo`; production deployment and external search-engine verification remain pending.
+> **Status:** Core bilingual homepage implementation is complete on `feat/multilingual-seo` (PR #4); merge, visual/editorial QA, production deployment, and external search-engine verification remain pending.
 
 **Related document:** [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical site identity, general metadata, robots, sitemap, structured data, social cards, Search Console, and SEO CI. This document owns locale architecture, translation coverage, localized routes, hreflang, and language-switching behavior. The two roadmaps are complementary and should be implemented as one coordinated SEO release. The Human / Agent audience switch and localized Agent routes are specified in the [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md); this document remains authoritative for locale routing, translation parity, and hreflang.
 
@@ -903,4 +903,4 @@ The initial bilingual implementation is being delivered on the feature branch `f
 - [ ] Verify deployed routes, sitemap, and Search Console after merge/deployment.
 - [ ] Have a native Indonesian reviewer approve the final copy before enabling indexation.
 
-Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The committed lockfile pins the resolved Nuxt i18n module version and CI has been restored to `npm ci`. The feature is not production-ready until the lockfile, CI, visual QA, and editorial checks are complete.
+Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The committed lockfile pins the resolved Nuxt i18n module version and CI has been restored to `npm ci`. The implementation is CI-validated but is not production-ready until merge, desktop/mobile visual QA, native-language editorial review, and production-domain/deployment verification are complete.
