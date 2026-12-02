@@ -20,7 +20,7 @@ const apps = [
       <div class="product-feature-art" aria-hidden="true">
         <div class="product-grid-lines" /><div class="product-ring product-ring-a" /><div class="product-ring product-ring-b" />
         <div class="product-core"><img class="product-logo" :src="'/brand/tarrapos-logo.svg'" alt="" /></div>
-        <div class="product-orbit-label">INTELLIGENT OPERATIONS / 001</div>
+        <div class="product-orbit-label">{{ t("home.ecosystem.productOrbitLabel") }}</div>
       </div>
       <div class="product-feature-copy">
         <div class="product-meta"><span>{{ t("home.ecosystem.productMetaOne") }}</span><span>{{ t("home.ecosystem.productMetaTwo") }}</span></div>
