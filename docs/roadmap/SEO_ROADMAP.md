@@ -13,7 +13,7 @@
 | Status | Work items |
 |---|---|
 | **Done** | Centralized site origin and indexability policy; canonical and social metadata; Organization/WebSite JSON-LD; Nitro robots and sitemap endpoints; bilingual homepage routes, localized metadata and hreflang; CI checks for generated SEO artifacts. SEO foundation and multilingual implementation are merged into `main`; Agent-mode technical SEO is awaiting PR #5 merge. |
-| **In progress** | Agent routes' `noindex,follow`, self-canonical, hreflang exclusion and sitemap exclusion are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5); the latest implementation is under CI validation in the PR. |
+| **In progress** | Agent routes' `noindex,follow`, self-canonical, hreflang exclusion, localized social metadata and sitemap exclusion are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5); CI is green and the PR awaits review/merge. |
 | **Pending** | Confirm the final production hostname and redirects; export/validate PNG or JPEG social cards; browser/device and accessibility QA; deploy and verify robots, sitemap, canonicals and hreflang; Search Console and Bing verification; social preview and Core Web Vitals monitoring. |
 
 ## 1. Executive summary
