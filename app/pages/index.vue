@@ -14,7 +14,7 @@ import SiteFooter from "~/components/sections/SiteFooter.vue";
 const { t, locale } = useI18n();
 const runtimeConfig = useRuntimeConfig();
 const canonicalUrl = useCanonicalUrl();
-const socialImageUrl = useCanonicalUrl("/og-image.svg");
+const socialImageUrl = useCanonicalUrl(locale.value === "id" ? "/og-image-id.svg" : "/og-image.svg");
 const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/+$/, "");
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 
@@ -27,7 +27,7 @@ useSeoMeta({
   ogType: "website",
   ogUrl: () => canonicalUrl,
   ogImage: socialImageUrl,
-  ogImageAlt: "TARRA Soft",
+  ogImageAlt: () => t("seo.home.ogImageAlt"),
   twitterCard: "summary_large_image",
   twitterTitle: () => t("seo.home.ogTitle"),
   twitterDescription: () => t("seo.home.ogDescription"),
