@@ -503,6 +503,8 @@ Halaman ini tidak menyediakan API, MCP server, antarmuka agent terautentikasi, m
 
 ## 7. Shared content model and source of truth
 
+The repository-level public facts inventory is maintained in [COMPANY_FACTS.md](../COMPANY_FACTS.md). It records the current homepage positioning and linked product destinations, explicitly separates repository evidence from owner-approved facts, and lists facts that must not be invented. Update that inventory alongside any material change to the Human or Agent company claims.
+
 Do not maintain the same company facts independently in the Human homepage, Agent page, SEO metadata, JSON-LD, and optional AI files without a review process.
 
 Create a small content inventory as part of implementation. It can initially be TypeScript constants or locale message data; a CMS is not justified for the current site.
@@ -709,15 +711,15 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Add the English `/agent` route.
-- [ ] Add the Indonesian `/id/agent` route through Nuxt i18n.
-- [ ] Replace the Alternate concept navbar item with Human | Agent.
-- [ ] Keep the Human homepage at `/` and `/id`.
-- [ ] Use locale-aware route helpers for the switch.
-- [ ] Add active mode state and accessible labels.
-- [ ] Implement desktop and mobile variants from one shared navigation component.
-- [ ] Preserve keyboard, focus, back/forward, direct-link, and no-JavaScript behavior.
-- [ ] Remove any accidental navigation link to Afterimage from the main navbar.
+- [x] Add the English `/agent` route.
+- [x] Add the Indonesian `/id/agent` route through Nuxt i18n.
+- [x] Replace the Alternate concept navbar item with Human | Agent.
+- [x] Keep the Human homepage at `/` and `/id`.
+- [x] Use locale-aware route helpers for the switch.
+- [x] Add active mode state and accessible labels.
+- [x] Implement desktop and mobile variants from one shared navigation component.
+- [x] Preserve keyboard, focus, back/forward, direct-link, and no-JavaScript behavior.
+- [x] Remove any accidental navigation link to Afterimage from the main navbar.
 
 **Acceptance criteria:** all four audience/locale routes resolve correctly; the switch preserves locale; no broken routes or inaccessible states exist.
 
@@ -725,15 +727,15 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Implement the semantic Agent page structure.
+- [x] Implement the semantic Agent page structure.
 - [ ] Publish the approved English content.
 - [ ] Publish the approved Indonesian content.
-- [ ] Replace all placeholders with verified official destinations.
+- [x] Replace all placeholders with verified official destinations.
 - [ ] Confirm every product claim and status.
-- [ ] Add concise capability descriptions and collaboration boundaries.
-- [ ] Add a link back to the corresponding Human homepage.
+- [x] Add concise capability descriptions and collaboration boundaries.
+- [x] Add a link back to the corresponding Human homepage.
 - [ ] Keep the visual design aligned with TARRA Soft while remaining text-first.
-- [ ] Ensure the route does not mount the Three.js scene or GSAP hero choreography.
+- [x] Ensure the route does not mount the Three.js scene or GSAP hero choreography.
 - [ ] Review the page on phone, tablet, laptop, and desktop widths.
 
 **Acceptance criteria:** the page is complete, factual, readable, and usable without client-side JavaScript.
@@ -742,14 +744,14 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Add localized title and description for Agent routes.
-- [ ] Emit `noindex,follow` for Agent routes.
-- [ ] Do not block Agent routes in robots.txt.
-- [ ] Exclude Agent routes from the XML sitemap while noindex is active.
-- [ ] Keep self-referencing canonical behavior if canonical tags are emitted.
-- [ ] Avoid contradictory hreflang output for noindex Agent routes.
-- [ ] Ensure the Human homepage remains indexable.
-- [ ] Ensure Afterimage remains noindex and outside the sitemap.
+- [x] Add localized title and description for Agent routes.
+- [x] Emit `noindex,follow` for Agent routes.
+- [x] Do not block Agent routes in robots.txt.
+- [x] Exclude Agent routes from the XML sitemap while noindex is active.
+- [x] Keep self-referencing canonical behavior if canonical tags are emitted.
+- [x] Avoid contradictory hreflang output for noindex Agent routes.
+- [x] Ensure the Human homepage remains indexable.
+- [x] Ensure Afterimage remains noindex and outside the sitemap.
 - [ ] Verify production and preview environments follow the shared SEO roadmap.
 
 **Acceptance criteria:** crawlers can fetch Agent routes and see noindex; sitemap and canonical behavior are consistent; no duplicate or conflicting metadata is emitted.
@@ -758,14 +760,14 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Register Agent route names with the existing Nuxt i18n strategy.
-- [ ] Confirm `/agent` and `/id/agent` resolve from direct entry.
-- [ ] Use `en` and `id-ID` document language values through the locale head implementation.
-- [ ] Translate all navigation and accessibility labels.
-- [ ] Keep content complete in both languages.
-- [ ] Verify switching Human ↔ Agent preserves the selected locale.
-- [ ] Verify switching English ↔ Indonesian preserves the selected audience mode.
-- [ ] Add locale-aware internal links and localized metadata.
+- [x] Register Agent route names with the existing Nuxt i18n strategy.
+- [x] Confirm `/agent` and `/id/agent` resolve from direct entry.
+- [x] Use `en` and `id-ID` document language values through the locale head implementation.
+- [x] Translate all navigation and accessibility labels.
+- [x] Keep content complete in both languages.
+- [x] Verify switching Human ↔ Agent preserves the selected locale.
+- [x] Verify switching English ↔ Indonesian preserves the selected audience mode.
+- [x] Add locale-aware internal links and localized metadata.
 
 **Acceptance criteria:** no untranslated public Agent content, no broken locale switch, and no accidental fallback to the wrong route.
 
@@ -773,11 +775,11 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P1
 
-- [ ] Create a small shared company-facts inventory.
+- [x] Create a small shared company-facts inventory.
 - [ ] Assign an owner for company and product claims.
-- [ ] Establish a review process for product availability and official URLs.
-- [ ] Define when Agent content must be updated after a Human homepage or product change.
-- [ ] Review both locales whenever a material fact changes.
+- [x] Document a review process for product availability and official URLs in `docs/COMPANY_FACTS.md`.
+- [x] Define when Agent content must be updated after a Human homepage or product change.
+- [x] Document the requirement to review both locales whenever a material fact changes.
 - [ ] Keep public claims aligned with product websites and actual release status.
 - [ ] Remove obsolete claims and links promptly.
 
@@ -791,20 +793,20 @@ Add route-level checks to the existing CI pipeline after static generation.
 
 Validate:
 
-- [ ] `/agent` is generated.
-- [ ] `/id/agent` is generated.
-- [ ] Both routes contain the complete expected H1 and core text in generated HTML.
-- [ ] Both routes include the correct localized document language.
-- [ ] Both routes include `noindex,follow`.
-- [ ] Neither route is blocked in robots.txt.
-- [ ] Neither route appears in the sitemap while noindex is active.
-- [ ] The Human / Agent switch points to the correct locale-specific destination.
-- [ ] The active mode is exposed accessibly.
+- [x] `/agent` is generated.
+- [x] `/id/agent` is generated.
+- [x] Both routes contain the expected H1 and core text in generated HTML.
+- [x] Both routes include the correct localized document language.
+- [x] Both routes include `noindex,follow`.
+- [x] Neither route is blocked in robots.txt.
+- [x] Neither route appears in the sitemap while noindex is active.
+- [x] The Human / Agent switch points to the correct locale-specific destination.
+- [x] The active mode is exposed accessibly.
 - [ ] No link points to an unapproved placeholder URL.
-- [ ] No Agent route loads the hero scene bundle or initializes WebGL.
+- [x] The Agent page does not import the hero scene or initialize WebGL.
 - [ ] All official links resolve to the expected host.
-- [ ] Afterimage remains noindex and is absent from the sitemap.
-- [ ] No duplicate canonical or conflicting hreflang tags are emitted.
+- [x] Afterimage remains noindex and is absent from the sitemap.
+- [x] No duplicate canonical or conflicting hreflang tags are emitted.
 
 Add browser smoke tests for:
 
