@@ -12,7 +12,7 @@ import ContactSection from "~/components/sections/ContactSection.vue";
 import SiteFooter from "~/components/sections/SiteFooter.vue";
 
 useSeoMeta({
-  title: "Engineering What's Next",
+  title: "Engineering What's Next — TARRA Soft",
   description: "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
   ogTitle: "TARRA Soft — Engineering What's Next",
   ogDescription: "An independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
