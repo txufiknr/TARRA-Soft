@@ -257,11 +257,11 @@ Remove tracking parameters from canonical URLs unless a query parameter genuinel
 
 The general SEO roadmap remains the authority for the production domain, host normalization, and general canonical policy. This document defines the locale-specific relationship.
 
-### 4.4 Do not add x-default mechanically
+### 4.4 x-default and language catch-all behavior
 
-x-default is useful for a language/region selector or a true fallback landing page for users whose language is not represented. It is not a required third language and does not replace en or id-ID.
+Nuxt i18n v10 generates a catch-all language alternate for a locale with a regional tag, and its default SEO head also emits an `x-default` fallback pointing to the default English homepage. In the current configuration, the Indonesian route therefore has both `id` (language-wide catch-all) and `id-ID` (the configured regional language tag), both pointing to `/id`; `x-default` points to `/`.
 
-The current homepage is actual English content, not a neutral language picker. Do not create an artificial selector route or manually add an x-default alternate simply to increase the number of hreflang tags. Revisit this if a genuine language-selection landing page is introduced.
+This is acceptable for the current two-language site: English is the default fallback for visitors whose language is not represented. Do not create a separate language-picker route just to produce `x-default`. Keep the emitted HTML and sitemap alternate sets identical and verify that every alternate resolves to a real, indexable equivalent or fallback page.
 
 ### 4.5 Localize page metadata, not only visible copy
 
@@ -882,7 +882,7 @@ The initial bilingual implementation is being delivered on the feature branch `f
 - [x] Changed brand-home and in-page navigation to remain in the current locale.
 - [x] Kept the English-only Afterimage concept outside localized routing and without an Indonesian hreflang alternate.
 - [x] Added global `useLocaleHead()` integration for HTML language, canonical, hreflang, and Open Graph locale metadata.
-- [x] Localized homepage title, description, Open Graph/X metadata, and WebPage `inLanguage` structured data.
+- [x] Localized homepage title, description, Open Graph/X metadata, and WebPage `inLanguage` structured data.\n- [x] Added a separate Indonesian Open Graph image so the embedded share-card headline matches the selected locale.\n- [x] Preserved same-section URL fragments when visitors switch between English and Indonesian.
 - [x] Extended the existing Nitro sitemap with both homepage URLs and reciprocal `xhtml:link` alternates.
 - [x] Added message-shape and generated-HTML checks for both locales, plus locale-aware canonical/hreflang/sitemap assertions.
 
@@ -903,4 +903,4 @@ The initial bilingual implementation is being delivered on the feature branch `f
 - [ ] Verify deployed routes, sitemap, and Search Console after merge/deployment.
 - [ ] Have a native Indonesian reviewer approve the final copy before enabling indexation.
 
-The current Indonesian text is an editorial first pass, not a claim of native-language review. The feature is not production-ready until the lockfile, CI, visual QA, and editorial checks are complete.
+Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The feature is not production-ready until the lockfile, CI, visual QA, and editorial checks are complete.
