@@ -28,3 +28,5 @@ jobs:
         run: npm run check:seo
         env:
           NUXT_PUBLIC_SITE_INDEXABLE: "true"
+      - name: Validate translations and localized HTML
+        run: npm run check:i18n

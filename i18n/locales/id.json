@@ -1,0 +1,164 @@
+{
+  "site": {
+    "language": "Bahasa",
+    "navigation": {
+      "capabilities": "Kapabilitas",
+      "ecosystem": "Ekosistem",
+      "beliefs": "Cara pandang",
+      "alternateConcept": "Konsep alternatif",
+      "contact": "Mari berdiskusi"
+    },
+    "languageNames": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    },
+    "accessibility": {
+      "mainNavigation": "Navigasi utama",
+      "languageNavigation": "Pilih bahasa",
+      "currentLanguage": "Bahasa yang sedang digunakan",
+      "home": "Beranda TARRA Soft"
+    },
+    "footer": {
+      "tagline": "MERANCANG MASA DEPAN.",
+      "alternateDirection": "Arah alternatif",
+      "github": "GitHub",
+      "copyright": "© 2026 TARRA Soft. Hak cipta dilindungi."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "STUDIO TEKNOLOGI INDEPENDEN",
+      "titleLineOne": "Merancang",
+      "titleLineTwo": "masa",
+      "titleEmphasis": "depan.",
+      "description": "Kami mengubah gagasan ambisius menjadi perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital untuk masa depan.",
+      "primaryCta": "Jelajahi ekosistem kami",
+      "secondaryCta": "Kenali kapabilitas kami",
+      "footnoteOne": "PERANGKAT LUNAK",
+      "footnoteTwo": "KECERDASAN",
+      "footnoteThree": "INFRASTRUKTUR",
+      "scroll": "GULIR UNTUK MENJELAJAHI",
+      "bottomNote": "STUDIO TEKNOLOGI DENGAN CARA BARU",
+      "artCaption": "BENTUK / FUNGSI / MASA DEPAN"
+    },
+    "signal": {
+      "toplineLeft": "01 / ARAH KAMI",
+      "toplineRight": "GAGASAN MENJADI SISTEM",
+      "kicker": "MASA DEPAN BUKANLAH SEBUAH TEMPLATE.",
+      "titleLineOne": "Kami melampaui",
+      "titleLineTwo": "yang sudah ada.",
+      "description": "Teknologi mencapai potensi terbaiknya saat menyatu dengan hal-hal yang dimungkinkannya. Kami merancang dan membangun sistem untuk cara kerja, kreasi, dan pertumbuhan yang lebih baik.",
+      "coordinateOne": "ASAL / DI MANA SAJA",
+      "coordinateTwo": "MODE / TERUS MEMBANGUN",
+      "coordinateThree": "TANPA BATAS TETAP"
+    },
+    "capabilities": {
+      "toplineLeft": "02 / YANG KAMI BANGUN",
+      "toplineRight": "KAPABILITAS",
+      "kicker": "DISIPLIN YANG SALING TERHUBUNG",
+      "titleLineOne": "Bukan sekadar software.",
+      "titleLineTwo": "Kemungkinan baru.",
+      "items": [
+        {
+          "title": "Rekayasa perangkat lunak",
+          "description": "Produk digital dan platform tangguh yang dirancang matang dari baris kode pertama hingga implementasi.",
+          "index": "SISTEM YANG SIAP BERTUMBUH"
+        },
+        {
+          "title": "Kecerdasan buatan",
+          "description": "AI terapan, orkestrasi, dan otomatisasi yang melampaui tren menjadi solusi yang benar-benar berguna.",
+          "index": "KECERDASAN TERAPAN"
+        },
+        {
+          "title": "Infrastruktur digital",
+          "description": "API, integrasi, dan fondasi andal yang menghubungkan produk, manusia, dan berbagai kemungkinan.",
+          "index": "DIBANGUN UNTUK TERHUBUNG"
+        },
+        {
+          "title": "Riset & inovasi",
+          "description": "Eksplorasi teknologi baru dengan rasa ingin tahu yang tetap berorientasi pada hasil nyata.",
+          "index": "TERUS BERGERAK"
+        }
+      ]
+    },
+    "ecosystem": {
+      "toplineLeft": "03 / EKOSISTEM",
+      "toplineRight": "SATU VISI / BERAGAM WUJUD",
+      "kicker": "MENDORONG DUNIA TERUS MAJU",
+      "titleLineOne": "Satu visi.",
+      "titleLineTwo": "Banyak kemungkinan.",
+      "description": "Ekosistem produk dan platform yang terus berkembang, masing-masing dirancang untuk menjawab kebutuhan nyata melalui teknologi.",
+      "productMetaOne": "PRODUK UNGGULAN",
+      "productMetaTwo": "01 — SISTEM BISNIS",
+      "productDescription": "Platform kasir AI-native dan offline-first untuk mendukung operasional bisnis modern.",
+      "productLink": "Buka portal produk",
+      "productTagOne": "BERBASIS AI",
+      "productTagTwo": "OFFLINE-FIRST",
+      "productTagThree": "ADAPTIF",
+      "appStoreLink": "LIHAT DI GOOGLE PLAY",
+      "apps": [
+        {
+          "title": "Penghitung Dzikir",
+          "subtitle": "Tasbih, Zikir"
+        },
+        {
+          "title": "Muslim Digest",
+          "subtitle": "Bacaan Harian"
+        },
+        {
+          "title": "Qur'an Recite",
+          "subtitle": "Baca Al-Qur'an"
+        },
+        {
+          "title": "Kalkulator Zakat",
+          "subtitle": "Hitung Zakat"
+        }
+      ],
+      "footLeft": "EKOSISTEM INI BARU SAJA DIMULAI.",
+      "footRight": "MASIH BANYAK YANG AKAN DIBANGUN",
+      "productOrbitLabel": "OPERASIONAL CERDAS / 001"
+    },
+    "beliefs": {
+      "toplineLeft": "04 / CARA PANDANG KAMI",
+      "toplineRight": "PRINSIP TARRA",
+      "kicker": "JALAN KE DEPAN YANG BERBEDA",
+      "titleLineOne": "Kami percaya",
+      "titleLineTwo": "pada",
+      "titleEmphasis": "segala kemungkinan.",
+      "items": [
+        {
+          "title": "Bangun dengan tujuan.",
+          "description": "Teknologi seharusnya menyelesaikan masalah nyata, bukan menambah lapisan kerumitan."
+        },
+        {
+          "title": "Kecerdasan hadir di mana saja.",
+          "description": "AI paling bermakna ketika membuat produk lebih berguna, adaptif, dan tetap manusiawi."
+        },
+        {
+          "title": "Infrastruktur membuka ruang.",
+          "description": "Fondasi yang kuat memberi gagasan besar ruang untuk menjadi kenyataan."
+        },
+        {
+          "title": "Terus ingin tahu. Terus bergerak.",
+          "description": "Karya terbaik berawal dari pertanyaan dan berkembang melalui proses berulang."
+        }
+      ]
+    },
+    "contact": {
+      "kicker": "PUNYA GAGASAN BESAR?",
+      "titleLineOne": "Mari bangun",
+      "titleLineTwo": "masa depan.",
+      "description": "Gagasan hebat layak mendapat rekayasa terbaik. Kami selalu terbuka untuk menjajaki berbagai kemungkinan.",
+      "cta": "Temukan kami di GitHub"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "TARRA Soft — Studio Teknologi Independen",
+      "description": "TARRA Soft adalah studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital.",
+      "ogTitle": "TARRA Soft — Merancang Masa Depan",
+      "ogDescription": "Studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital.",
+      "ogImageAlt": "TARRA Soft — Merancang Masa Depan"
+    }
+  }
+}

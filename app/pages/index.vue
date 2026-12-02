@@ -11,31 +11,30 @@ import BeliefsSection from "~/components/sections/BeliefsSection.vue";
 import ContactSection from "~/components/sections/ContactSection.vue";
 import SiteFooter from "~/components/sections/SiteFooter.vue";
 
+const { t, locale } = useI18n();
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = useCanonicalUrl("/");
-const socialImageUrl = useCanonicalUrl("/og-image.svg");
+const canonicalUrl = useCanonicalUrl();
+const socialImageUrl = useCanonicalUrl(locale.value === "id" ? "/og-image-id.svg" : "/og-image.svg");
+const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/+$/, "");
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 
-const companyDescription = "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.";
-
 useSeoMeta({
-  title: "TARRA Soft — Independent Technology Studio",
-  description: companyDescription,
+  title: () => t("seo.home.title"),
+  description: () => t("seo.home.description"),
   robots: isIndexable ? "index,follow" : "noindex,follow",
-  ogTitle: "TARRA Soft — Engineering What's Next",
-  ogDescription: companyDescription,
+  ogTitle: () => t("seo.home.ogTitle"),
+  ogDescription: () => t("seo.home.ogDescription"),
   ogType: "website",
-  ogUrl: canonicalUrl,
+  ogUrl: () => canonicalUrl,
   ogImage: socialImageUrl,
-  ogImageAlt: "TARRA Soft — Engineering What's Next",
+  ogImageAlt: () => t("seo.home.ogImageAlt"),
   twitterCard: "summary_large_image",
-  twitterTitle: "TARRA Soft — Engineering What's Next",
-  twitterDescription: companyDescription,
+  twitterTitle: () => t("seo.home.ogTitle"),
+  twitterDescription: () => t("seo.home.ogDescription"),
   twitterImage: socialImageUrl
 });
 
-useHead({
-  link: [{ rel: "canonical", href: canonicalUrl }],
+useHead(() => ({
   script: [{
     type: "application/ld+json",
     innerHTML: JSON.stringify({
@@ -43,23 +42,32 @@ useHead({
       "@graph": [
         {
           "@type": "Organization",
-          "@id": `${canonicalUrl}#organization`,
+          "@id": `${siteUrl}/#organization`,
           name: "TARRA Soft",
-          url: canonicalUrl,
-          description: companyDescription
+          url: siteUrl,
+          description: t("seo.home.description")
         },
         {
           "@type": "WebSite",
-          "@id": `${canonicalUrl}#website`,
+          "@id": `${siteUrl}/#website`,
           name: "TARRA Soft",
+          url: siteUrl,
+          publisher: { "@id": `${siteUrl}/#organization` }
+        },
+        {
+          "@type": "WebPage",
+          "@id": `${canonicalUrl}#webpage`,
           url: canonicalUrl,
-          publisher: { "@id": `${canonicalUrl}#organization` },
-          inLanguage: "en"
+          name: t("seo.home.title"),
+          description: t("seo.home.description"),
+          inLanguage: locale.value === "id" ? "id-ID" : "en",
+          isPartOf: { "@id": `${siteUrl}/#website` },
+          publisher: { "@id": `${siteUrl}/#organization` }
         }
       ]
     })
   }]
-});
+}));
 
 const root = ref<HTMLElement | null>(null);
 let revertMotion: (() => void) | undefined;
