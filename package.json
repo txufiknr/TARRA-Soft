@@ -14,7 +14,8 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "check:seo": "node scripts/check-seo.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:agent": "node scripts/check-agent.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

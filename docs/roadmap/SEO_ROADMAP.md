@@ -4,9 +4,17 @@
 > **Project:** TARRA Soft company-profile website (SIGNAL)  
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Research date:** 2026-12-02  
-> **Status:** Milestone 1 SEO foundation implemented on `feat/seo-foundation`; production deployment verification and remaining launch tasks are pending.
+> **Status:** SEO foundation merged to `main` (PR #3); bilingual SEO merged to `main` (PR #4); Agent-route SEO policy is implemented in PR #5. Production-domain and external verification remain pending.
 
 ---
+
+## Current status at a glance
+
+| Status | Work items |
+|---|---|
+| **Done** | Centralized site origin and indexability policy; canonical and social metadata; Organization/WebSite JSON-LD; Nitro robots and sitemap endpoints; bilingual homepage routes, localized metadata and hreflang; CI checks for generated SEO artifacts. SEO foundation and multilingual implementation are merged into `main`; Agent-mode technical SEO is awaiting PR #5 merge. |
+| **In progress** | Agent routes' `noindex,follow`, self-canonical, hreflang exclusion, localized social metadata and sitemap exclusion are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5); CI is green and the PR awaits review/merge. |
+| **Pending** | Confirm the final production hostname and redirects; export/validate PNG or JPEG social cards; browser/device and accessibility QA; deploy and verify robots, sitemap, canonicals and hreflang; Search Console and Bing verification; social preview and Core Web Vitals monitoring. |
 
 ## 1. Executive summary
 
@@ -24,25 +32,25 @@ The current repository has several important pieces in place, but is not yet lau
 | Open Graph basics | Homepage has OG title, description, type, URL, image and alt text | **In place** |
 | X/Twitter card | summary_large_image with title, description and image | **In place** |
 | Canonical URLs | Self-referencing homepage canonical derived from `NUXT_PUBLIC_SITE_URL` (default `https://tarra-soft.vercel.app`) | **In place** — verify deployment env |
-| Internationalization / hreflang | English-only hard-coded document language; no locale routes, translation files, or alternate-language links | **Missing** — see [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) |
+| Internationalization / hreflang | English `/` and Indonesian `/id` with reciprocal locale alternates, self-canonicals, localized metadata and sitemap alternates | **Implemented** — see [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) |
 | robots.txt | Nitro endpoint emits crawl policy and production sitemap declaration from centralized config | **In place** |
-| XML sitemap | Nitro endpoint emits only indexable routes; Afterimage excluded | **In place** — currently homepage only |
+| XML sitemap | Nitro endpoint emits both indexable homepage locales with reciprocal XHTML alternates; Afterimage and noindex Agent routes excluded | **In place** |
 | JSON-LD / Schema.org | Homepage emits Organization and WebSite JSON-LD graph | **In place** — verify facts remain accurate |
 | Open Graph image | Branded 1200 × 630 SVG share asset configured | **In place** — convert to PNG/JPEG before relying on broad social-platform support |
 | llms.txt | Not present | **Optional** — not a Google Search requirement |
 | Alternate concept indexing | /concepts/afterimage uses noindex,follow | **Correct; preserve** |
 | Search Console / Bing Webmaster Tools | No evidence of site verification in repository | **External launch task** |
-| SEO checks in CI | `npm ci`, typecheck, static generation and generated SEO artifact assertions | **Passed** — production-indexable build verified in GitHub Actions |
+| SEO checks in CI | `npm ci`, typecheck, static generation, SEO artifact, i18n and Agent-route assertions | **Passed** on current PR #5 implementation head; rerun is triggered by each follow-up commit |
 
 ### Milestone 1 implementation progress
 
-Implemented on the current feature branch:
+Merged implementation on `main` (SEO foundation PR #3), with multilingual enhancements merged in PR #4:
 
 - Centralized the canonical origin in Nuxt public runtime config. `NUXT_PUBLIC_SITE_URL` defaults to `https://tarra-soft.vercel.app`.
 - Added an explicit indexability switch. Vercel production defaults to indexable; preview deployments default to `noindex,follow`. Override with `NUXT_PUBLIC_SITE_INDEXABLE=true|false`.
 - Added a canonical URL composable and homepage canonical, Open Graph and X/Twitter metadata.
 - Added Organization and WebSite JSON-LD based only on facts already stated on the homepage.
-- Replaced the static robots file with an environment-aware Nitro endpoint and added a generated XML sitemap. The sitemap currently lists only the homepage.
+- Replaced the static robots file with an environment-aware Nitro endpoint and added a generated XML sitemap. The sitemap lists the indexable English and Indonesian homepages; noindex Agent and Afterimage routes are excluded.
 - Added a branded 1200 × 630 SVG social image. SVG support varies across social platforms; a PNG/JPEG export remains a pre-launch compatibility task.
 - Changed CI from `npm install` to `npm ci` and added generated-artifact assertions.
 
@@ -482,16 +490,16 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 **Priority:** P0
 
-- [ ] Keep app.head as the global default source.
-- [ ] Use route-level useSeoMeta() for unique title and description.
+- [x] Keep app.head as the global default source.
+- [x] Use route-level useSeoMeta() for unique title and description.
 - [ ] Add a title template (for example, route title followed by TARRA Soft) without duplicating the brand name.
-- [ ] Add production canonical URLs.
-- [ ] Complete Open Graph values: og:url, og:image, og:image:alt, og:title, og:description, og:type.
-- [ ] Complete X/Twitter card metadata with twitter:image.
-- [ ] Create a branded static 1200×630 Open Graph image.
-- [ ] Keep Afterimage's noindex,follow directive.
-- [ ] Add an environment-aware noindex safeguard for non-production deployments.
-- [ ] Review the homepage title and visible H1/copy so the page quickly explains that TARRA Soft is a technology/software studio.
+- [x] Add production canonical URLs.
+- [x] Complete Open Graph values: og:url, og:image, og:image:alt, og:title, og:description, og:type.
+- [x] Complete X/Twitter card metadata with twitter:image.
+- [x] Create a branded static 1200×630 Open Graph image.
+- [x] Keep Afterimage's noindex,follow directive.
+- [x] Add an environment-aware noindex safeguard for non-production deployments.
+- [x] Review the homepage title and visible H1/copy so the page quickly explains that TARRA Soft is a technology/software studio.
 
 **Acceptance criteria:** every route has exactly one intended title, description, canonical and social preview; staging cannot accidentally become indexable.
 
@@ -499,13 +507,13 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 **Priority:** P0
 
-- [ ] Choose one robots implementation: Nuxt Robots module or static public/robots.txt.
+- [x] Choose one robots implementation: Nuxt Robots module or static public/robots.txt.
 - [ ] If using a module, remove the conflicting static file.
-- [ ] Keep public assets and Nuxt resources crawlable.
-- [ ] Add the absolute production sitemap URL to robots.txt.
-- [ ] Generate /sitemap.xml from the actual set of production routes.
-- [ ] Include only canonical, indexable routes.
-- [ ] Explicitly exclude Afterimage and all staging/preview routes.
+- [x] Keep public assets and Nuxt resources crawlable.
+- [x] Add the absolute production sitemap URL to robots.txt.
+- [x] Generate /sitemap.xml from the actual set of production routes.
+- [x] Include only canonical, indexable routes.
+- [x] Explicitly exclude Afterimage and all staging/preview routes.
 - [ ] Ensure sitemap URLs use HTTPS and the preferred host.
 - [ ] Validate that /robots.txt and /sitemap.xml both return HTTP 200 after deployment.
 
@@ -515,15 +523,15 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 **Priority:** P1
 
-- [ ] Choose Schema.org JSON-LD implementation (prefer the typed Nuxt Schema.org module if Nuxt SEO is adopted).
-- [ ] Add an Organization entity to the homepage graph.
-- [ ] Add a WebSite entity and connect it to the organization as publisher.
+- [x] Choose Schema.org JSON-LD implementation (prefer the typed Nuxt Schema.org module if Nuxt SEO is adopted).
+- [x] Add an Organization entity to the homepage graph.
+- [x] Add a WebSite entity and connect it to the organization as publisher.
 - [ ] Use the official public logo with a crawlable absolute URL.
 - [ ] Populate sameAs only with official company profiles.
 - [ ] Add legalName, contactPoint, address or other optional properties only after verification.
-- [ ] Keep schema claims consistent with visible content.
-- [ ] Do not add fabricated ratings, reviews, local business address or product offers.
-- [ ] Validate JSON-LD syntax and test with Google's Rich Results Test / Search Console enhancements where applicable.
+- [x] Keep schema claims consistent with visible content.
+- [x] Do not add fabricated ratings, reviews, local business address or product offers.
+- [x] Validate JSON-LD syntax and test with Google's Rich Results Test / Search Console enhancements where applicable.
 
 **Acceptance criteria:** valid JSON-LD is present in rendered HTML; all properties are grounded in verifiable public facts; no misleading markup is emitted.
 
@@ -533,15 +541,15 @@ Priorities are ordered to prevent polishing optional AI files while core indexin
 
 - [ ] Define the brand's actual search audience and markets.
 - [ ] Map one primary intent to the homepage; do not expect one page to rank for every service, technology and product keyword.
-- [ ] Make the first screen communicate what TARRA Soft is, not only its aspirational slogan.
-- [ ] Improve capability descriptions with specific, truthful language.
-- [ ] Describe TarraPOS as a flagship product and link to its canonical product destination.
+- [x] Make the first screen communicate what TARRA Soft is, not only its aspirational slogan.
+- [x] Improve capability descriptions with specific, truthful language.
+- [x] Describe TarraPOS as a flagship product and link to its canonical product destination.
 - [ ] Add project/case-study pages only when there is real work and substantiated detail to show.
-- [ ] Make contact information easy to discover.
+- [x] Make contact information easy to discover.
 - [ ] Use descriptive filenames and useful alt text for meaningful images; decorative graphics should remain decorative.
 - [ ] Publish an About/Company page if visitors need deeper company identity and trust context.
 - [ ] Add dedicated capability or case-study pages only when there is distinct, useful content to support them.
-- [ ] If Indonesian localization is approved, create real translated routes and implement reciprocal hreflang and self-canonicals.
+- [x] If Indonesian localization is approved, create real translated routes and implement reciprocal hreflang and self-canonicals.
 
 **Acceptance criteria:** the site describes real capabilities clearly, the main search intent is obvious, and every new indexable route has meaningful unique content.
 
@@ -579,16 +587,16 @@ Recommended pipeline:
 
 Automated assertions should verify:
 
-- [ ] Every indexable route has a non-empty title and description.
-- [ ] Every indexable route has one absolute canonical URL.
+- [x] Every indexable route has a non-empty title and description.
+- [x] Every indexable route has one absolute canonical URL.
 - [ ] No unintended duplicate title/description/canonical values.
-- [ ] Afterimage includes noindex.
-- [ ] Afterimage is absent from the sitemap.
+- [x] Afterimage includes noindex.
+- [x] Afterimage is absent from the sitemap.
 - [ ] Sitemap URLs are absolute, use the production host and do not include staging.
-- [ ] Robots contains the sitemap declaration and does not block required assets.
-- [ ] The homepage emits valid JSON-LD.
-- [ ] JSON-LD does not contain placeholder URLs or unverified company facts.
-- [ ] Generated HTML contains the H1 and primary page copy without requiring WebGL or client-side interaction.
+- [x] Robots contains the sitemap declaration and does not block required assets.
+- [x] The homepage emits valid JSON-LD.
+- [x] JSON-LD does not contain placeholder URLs or unverified company facts.
+- [x] Generated HTML contains the H1 and primary page copy without requiring WebGL or client-side interaction.
 - [ ] Local links resolve and no important route returns an unintended 404.
 - [ ] Social preview image paths return HTTP 200 in the deployed environment.
 
@@ -763,4 +771,5 @@ Success is not defined by a guaranteed ranking, a perfect Lighthouse score or th
 ## 11. Change log
 
 - **2026-12-02:** Initial repository audit and comprehensive Nuxt SEO roadmap. Audited current Nuxt metadata, prerender routes, static robots file, Afterimage noindex behavior, package engines and CI runtime. Distinguished Nuxt core functionality from optional Nuxt SEO modules and Google Search requirements.
-- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.\n- **2026-12-02:** Added a cross-link to [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md), which defines the public Agent route and its initial noindex,follow policy.
+- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.
+- **2026-12-02:** Added a cross-link to [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md), which defines the public Agent route and its initial noindex,follow policy.

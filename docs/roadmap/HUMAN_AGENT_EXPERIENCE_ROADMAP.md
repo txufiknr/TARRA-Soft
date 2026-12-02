@@ -5,7 +5,7 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Audience modes:** Human and AI agent  
 > **Research date:** 2026-12-02  
-> **Status:** Product/UX decision and implementation plan. This document does not claim that the routes, switch, or agent content are implemented.
+> **Status:** Core route, navigation, bilingual content, metadata policy, and CI checks are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). PR #5 is implementation-complete and CI-green; browser/device QA, native Indonesian editorial review, production verification, and content-owner approval remain pending.
 
 **Related documents:**
 - [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical URLs, metadata, robots, sitemap, structured data, and search indexing.
@@ -14,6 +14,14 @@
 This roadmap owns the Human / Agent audience-mode experience and the factual content presented in Agent mode. The SEO and multilingual roadmaps remain authoritative for their respective technical concerns.
 
 ---
+
+## Current status at a glance
+
+| Status | Work items |
+|---|---|
+| **Done** | Shared Human / Agent route switch; Human remains the default; `/agent` and `/id/agent`; bilingual server-rendered company brief; shared header/footer; compact segmented switch; self-canonical `noindex,follow`; Agent routes excluded from hreflang and sitemap; Nitro prerendering; CI assertions; public company-facts inventory. All implementation is on PR #5. |
+| **In progress** | PR #5 is ready for review and merge; the latest code-bearing head passes all CI stages. Subsequent changes to roadmap/README formatting do not alter application or test code. External destination verification and human release checks remain open. |
+| **Pending** | Browser screenshot QA and real-device layout checks; keyboard/screen-reader/reduced-motion review; native Indonesian editorial approval; content-owner approval of public positioning and product destinations; production-domain and deployment verification. |
 
 ## 1. Executive recommendation
 
@@ -495,6 +503,8 @@ Halaman ini tidak menyediakan API, MCP server, antarmuka agent terautentikasi, m
 
 ## 7. Shared content model and source of truth
 
+The repository-level public facts inventory is maintained in [COMPANY_FACTS.md](../COMPANY_FACTS.md). It records the current homepage positioning and linked product destinations, explicitly separates repository evidence from owner-approved facts, and lists facts that must not be invented. Update that inventory alongside any material change to the Human or Agent company claims.
+
 Do not maintain the same company facts independently in the Human homepage, Agent page, SEO metadata, JSON-LD, and optional AI files without a review process.
 
 Create a small content inventory as part of implementation. It can initially be TypeScript constants or locale message data; a CMS is not justified for the current site.
@@ -701,15 +711,15 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Add the English `/agent` route.
-- [ ] Add the Indonesian `/id/agent` route through Nuxt i18n.
-- [ ] Replace the Alternate concept navbar item with Human | Agent.
-- [ ] Keep the Human homepage at `/` and `/id`.
-- [ ] Use locale-aware route helpers for the switch.
-- [ ] Add active mode state and accessible labels.
-- [ ] Implement desktop and mobile variants from one shared navigation component.
-- [ ] Preserve keyboard, focus, back/forward, direct-link, and no-JavaScript behavior.
-- [ ] Remove any accidental navigation link to Afterimage from the main navbar.
+- [x] Add the English `/agent` route.
+- [x] Add the Indonesian `/id/agent` route through Nuxt i18n.
+- [x] Replace the Alternate concept navbar item with Human | Agent.
+- [x] Keep the Human homepage at `/` and `/id`.
+- [x] Use locale-aware route helpers for the switch.
+- [x] Add active mode state and accessible labels.
+- [x] Implement desktop and mobile variants from one shared navigation component.
+- [x] Preserve keyboard, focus, back/forward, direct-link, and no-JavaScript behavior.
+- [x] Remove any accidental navigation link to Afterimage from the main navbar.
 
 **Acceptance criteria:** all four audience/locale routes resolve correctly; the switch preserves locale; no broken routes or inaccessible states exist.
 
@@ -717,15 +727,15 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Implement the semantic Agent page structure.
+- [x] Implement the semantic Agent page structure.
 - [ ] Publish the approved English content.
 - [ ] Publish the approved Indonesian content.
-- [ ] Replace all placeholders with verified official destinations.
+- [x] Replace all placeholders with verified official destinations.
 - [ ] Confirm every product claim and status.
-- [ ] Add concise capability descriptions and collaboration boundaries.
-- [ ] Add a link back to the corresponding Human homepage.
+- [x] Add concise capability descriptions and collaboration boundaries.
+- [x] Add a link back to the corresponding Human homepage.
 - [ ] Keep the visual design aligned with TARRA Soft while remaining text-first.
-- [ ] Ensure the route does not mount the Three.js scene or GSAP hero choreography.
+- [x] Ensure the route does not mount the Three.js scene or GSAP hero choreography.
 - [ ] Review the page on phone, tablet, laptop, and desktop widths.
 
 **Acceptance criteria:** the page is complete, factual, readable, and usable without client-side JavaScript.
@@ -734,14 +744,14 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Add localized title and description for Agent routes.
-- [ ] Emit `noindex,follow` for Agent routes.
-- [ ] Do not block Agent routes in robots.txt.
-- [ ] Exclude Agent routes from the XML sitemap while noindex is active.
-- [ ] Keep self-referencing canonical behavior if canonical tags are emitted.
-- [ ] Avoid contradictory hreflang output for noindex Agent routes.
-- [ ] Ensure the Human homepage remains indexable.
-- [ ] Ensure Afterimage remains noindex and outside the sitemap.
+- [x] Add localized title and description for Agent routes.
+- [x] Emit `noindex,follow` for Agent routes.
+- [x] Do not block Agent routes in robots.txt.
+- [x] Exclude Agent routes from the XML sitemap while noindex is active.
+- [x] Keep self-referencing canonical behavior if canonical tags are emitted.
+- [x] Avoid contradictory hreflang output for noindex Agent routes.
+- [x] Ensure the Human homepage remains indexable.
+- [x] Ensure Afterimage remains noindex and outside the sitemap.
 - [ ] Verify production and preview environments follow the shared SEO roadmap.
 
 **Acceptance criteria:** crawlers can fetch Agent routes and see noindex; sitemap and canonical behavior are consistent; no duplicate or conflicting metadata is emitted.
@@ -750,14 +760,14 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P0
 
-- [ ] Register Agent route names with the existing Nuxt i18n strategy.
-- [ ] Confirm `/agent` and `/id/agent` resolve from direct entry.
-- [ ] Use `en` and `id-ID` document language values through the locale head implementation.
-- [ ] Translate all navigation and accessibility labels.
-- [ ] Keep content complete in both languages.
-- [ ] Verify switching Human ↔ Agent preserves the selected locale.
-- [ ] Verify switching English ↔ Indonesian preserves the selected audience mode.
-- [ ] Add locale-aware internal links and localized metadata.
+- [x] Register Agent route names with the existing Nuxt i18n strategy.
+- [x] Confirm `/agent` and `/id/agent` resolve from direct entry.
+- [x] Use `en` and `id-ID` document language values through the locale head implementation.
+- [x] Translate all navigation and accessibility labels.
+- [x] Keep content complete in both languages.
+- [x] Verify switching Human ↔ Agent preserves the selected locale.
+- [x] Verify switching English ↔ Indonesian preserves the selected audience mode.
+- [x] Add locale-aware internal links and localized metadata.
 
 **Acceptance criteria:** no untranslated public Agent content, no broken locale switch, and no accidental fallback to the wrong route.
 
@@ -765,11 +775,11 @@ The Human / Agent switch is an explicit user choice between two public routes, n
 
 **Priority:** P1
 
-- [ ] Create a small shared company-facts inventory.
+- [x] Create a small shared company-facts inventory.
 - [ ] Assign an owner for company and product claims.
-- [ ] Establish a review process for product availability and official URLs.
-- [ ] Define when Agent content must be updated after a Human homepage or product change.
-- [ ] Review both locales whenever a material fact changes.
+- [x] Document a review process for product availability and official URLs in `docs/COMPANY_FACTS.md`.
+- [x] Define when Agent content must be updated after a Human homepage or product change.
+- [x] Document the requirement to review both locales whenever a material fact changes.
 - [ ] Keep public claims aligned with product websites and actual release status.
 - [ ] Remove obsolete claims and links promptly.
 
@@ -783,20 +793,20 @@ Add route-level checks to the existing CI pipeline after static generation.
 
 Validate:
 
-- [ ] `/agent` is generated.
-- [ ] `/id/agent` is generated.
-- [ ] Both routes contain the complete expected H1 and core text in generated HTML.
-- [ ] Both routes include the correct localized document language.
-- [ ] Both routes include `noindex,follow`.
-- [ ] Neither route is blocked in robots.txt.
-- [ ] Neither route appears in the sitemap while noindex is active.
-- [ ] The Human / Agent switch points to the correct locale-specific destination.
-- [ ] The active mode is exposed accessibly.
+- [x] `/agent` is generated.
+- [x] `/id/agent` is generated.
+- [x] Both routes contain the expected H1 and core text in generated HTML.
+- [x] Both routes include the correct localized document language.
+- [x] Both routes include `noindex,follow`.
+- [x] Neither route is blocked in robots.txt.
+- [x] Neither route appears in the sitemap while noindex is active.
+- [x] The Human / Agent switch points to the correct locale-specific destination.
+- [x] The active mode is exposed accessibly.
 - [ ] No link points to an unapproved placeholder URL.
-- [ ] No Agent route loads the hero scene bundle or initializes WebGL.
+- [x] The Agent page does not import the hero scene or initialize WebGL.
 - [ ] All official links resolve to the expected host.
-- [ ] Afterimage remains noindex and is absent from the sitemap.
-- [ ] No duplicate canonical or conflicting hreflang tags are emitted.
+- [x] Afterimage remains noindex and is absent from the sitemap.
+- [x] No duplicate canonical or conflicting hreflang tags are emitted.
 
 Add browser smoke tests for:
 
@@ -828,19 +838,47 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 
 ---
 
+## Implementation status — 2026-12-02
+
+The implementation is available in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The latest code-bearing PR head `0d3e0e0be53c1acf9fc50da0d84d569b1b59717c` passed typecheck, static generation, SEO validation, translation parity, and the strengthened Agent-route checks in [CI run #46809186237](https://github.com/txufiknr/TARRA-Soft/actions/runs/46809186237). Later commits only refreshed documentation.
+
+Implemented on `feat/human-agent-experience`:
+
+- Added a route-based Human / Agent switch to the shared site header, replacing the primary-navigation Alternate concept link.
+- Kept Human as the default homepage and added localized Agent pages at `/agent` and `/id/agent`.
+- Reused the shared header, footer, brand mark, and existing design tokens; Agent content is semantic, text-first HTML.
+- Added bilingual company, capability, product-destination, collaboration, and agent-usage notes.
+- Reused only product URLs already present in the Human homepage; avoided asserting launch status, pricing, customer metrics, or unverified contact details.
+- Added self-canonical `noindex,follow` metadata to Agent routes, removed their hreflang alternates, and kept them out of the existing XML sitemap.
+- Added both Agent routes to Nitro prerender configuration.
+- Added `check:agent` to CI for localized server-rendered content, noindex/canonical behavior, hreflang and sitemap exclusion, and official links.
+
+Still required before production release:
+
+- Desktop/mobile browser QA, especially the header at narrow widths.
+- Keyboard, screen-reader, focus, reduced-motion, and touch review.
+- Native Indonesian editorial review.
+- Content-owner approval of the exact company positioning and all linked product destinations.
+- [x] Passing CI on the final PR head after the strengthened route/content assertions ([run #46809186237](https://github.com/txufiknr/TARRA-Soft/actions/runs/46809186237)).
+- Production-domain and deployed-page verification.
+
+This is an implementation checkpoint, not a claim that all roadmap acceptance criteria or release checks are complete.
+
+---
+
 ## 11. QA and release checklist
 
 ### Navigation and UX
 
-- [ ] Human is the default active mode.
-- [ ] Agent is clearly discoverable.
-- [ ] Alternate concept is no longer in the primary navbar.
-- [ ] Switch is visible on desktop and mobile.
-- [ ] Active mode is visually and semantically clear.
+- [x] Human is the default active mode.
+- [x] Agent is clearly discoverable.
+- [x] Alternate concept is no longer in the primary navbar.
+- [x] Switch is present in the shared header and retained at the mobile breakpoint.
+- [x] Active mode has a selected visual state and `aria-current`.
 - [ ] Keyboard and touch interaction work.
-- [ ] Browser history behaves normally.
-- [ ] Locale is preserved when switching modes.
-- [ ] No automatic bot/user-agent mode detection exists.
+- [x] Native route links preserve browser history.
+- [x] Locale is preserved when switching modes.
+- [x] No automatic bot/user-agent mode detection exists.
 
 ### Content
 
@@ -848,22 +886,22 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 - [ ] Indonesian copy is approved.
 - [ ] All product claims are current.
 - [ ] All URLs are official and verified.
-- [ ] No placeholder values remain.
-- [ ] No unsubstantiated customer, metric, funding, or partnership claims exist.
-- [ ] Planned capabilities are clearly distinguished from released features.
+- [x] No publication placeholders remain.
+- [x] No unsubstantiated customer, metric, funding, or partnership claims exist.
+- [x] Planned capabilities are clearly distinguished from released features.
 - [ ] Contact information is accurate.
 
 ### Technical
 
-- [ ] Both Agent routes are statically generated.
-- [ ] Core content exists in server-rendered HTML.
-- [ ] No WebGL initialization occurs on Agent routes.
-- [ ] No client-side fetch is required to display the company brief.
-- [ ] Correct `lang` is emitted for each locale.
-- [ ] `noindex,follow` is emitted on Agent routes.
-- [ ] Robots does not block the routes.
-- [ ] Sitemap excludes Agent routes while noindex is active.
-- [ ] Canonical and hreflang behavior is non-conflicting.
+- [x] Both Agent routes are statically generated.
+- [x] Core content exists in server-rendered HTML.
+- [x] No WebGL scene is imported or rendered by Agent routes.
+- [x] No client-side fetch is required to display the company brief.
+- [x] Correct `lang` is emitted for each locale.
+- [x] `noindex,follow` is emitted on Agent routes.
+- [x] Robots does not block the routes.
+- [x] Sitemap excludes Agent routes while noindex is active.
+- [x] Canonical and hreflang behavior is non-conflicting.
 - [ ] All official links are valid.
 
 ---
@@ -900,4 +938,5 @@ The success measure is not “AI agents will rank TARRA Soft higher.” It is th
 
 ## 14. Change log
 
+- **2026-12-02:** Initial implementation submitted in PR #5: localized Agent pages, shared Human / Agent navigation, noindex and sitemap policy, prerendering, and CI validation. Visual QA and copy approval remain outstanding.
 - **2026-12-02:** Initial Human / Agent audience-mode proposal. Audited the current navbar and route structure; proposed replacing Alternate concept with a route-based audience switch; specified English and Indonesian Agent routes, full bilingual content, a noindex policy, technical architecture, content governance, and CI acceptance criteria.

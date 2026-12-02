@@ -6,7 +6,10 @@
       "ecosystem": "Ecosystem",
       "beliefs": "Point of view",
       "alternateConcept": "Alternate concept",
-      "contact": "Start a conversation"
+      "contact": "Start a conversation",
+      "human": "Human",
+      "agent": "Agent",
+      "github": "GitHub"
     },
     "languageNames": {
       "en": "English",
@@ -16,7 +19,8 @@
       "mainNavigation": "Main navigation",
       "languageNavigation": "Choose language",
       "currentLanguage": "Current language",
-      "home": "TARRA Soft home"
+      "home": "TARRA Soft home",
+      "audienceNavigation": "Choose audience view"
     },
     "footer": {
       "tagline": "ENGINEERING WHAT'S NEXT.",
@@ -159,6 +163,90 @@
       "ogTitle": "TARRA Soft — Engineering What's Next",
       "ogDescription": "Independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
       "ogImageAlt": "TARRA Soft — Engineering What's Next"
+    },
+    "agent": {
+      "title": "TARRA Soft — Company Brief for AI Agents",
+      "description": "A concise, factual overview of TARRA Soft, its technology focus, and official product destinations."
     }
+  },
+  "agent": {
+    "eyebrow": "TARRA SOFT / COMPANY BRIEF",
+    "title": "TARRA Soft",
+    "summary": "An independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
+    "sections": {
+      "companyLabel": "IDENTITY",
+      "companyTitle": "Company",
+      "capabilitiesLabel": "DISCIPLINES",
+      "capabilitiesTitle": "What we work on",
+      "productsLabel": "PRODUCTS",
+      "productsTitle": "Products and initiatives",
+      "collaborationLabel": "WORK TOGETHER",
+      "collaborationTitle": "Collaboration",
+      "notesLabel": "USAGE NOTES",
+      "notesTitle": "For assistants and agents"
+    },
+    "facts": {
+      "name": "Name",
+      "type": "Type",
+      "typeValue": "Independent technology studio",
+      "focus": "Focus",
+      "focusValue": "Software engineering, applied AI, digital products, and technology infrastructure",
+      "primaryAudience": "Audience",
+      "audienceValue": "Businesses, founders, technology partners, and people exploring software-led collaboration"
+    },
+    "companyDescription": "TARRA Soft designs and builds software products and the systems behind them. Its public positioning combines product engineering, applied AI, and practical digital infrastructure to address real user and business problems.",
+    "capabilities": {
+      "software": {
+        "title": "Software engineering",
+        "description": "Digital products and robust platforms, including web applications, mobile applications, APIs, and connected systems."
+      },
+      "ai": {
+        "title": "Applied artificial intelligence",
+        "description": "AI-assisted product experiences, intelligent automation, and orchestration where they provide practical value."
+      },
+      "infrastructure": {
+        "title": "Digital infrastructure",
+        "description": "APIs, integrations, data flows, and dependable software foundations that connect products and services."
+      },
+      "research": {
+        "title": "Research and innovation",
+        "description": "Exploration of emerging technology with attention to practical product and engineering outcomes."
+      }
+    },
+    "capabilityQualification": "These are the studio's stated areas of focus, not a guarantee that every discipline is offered as a standalone service or is available for every engagement.",
+    "products": {
+      "tarrapos": {
+        "name": "TarraPOS",
+        "description": "A point-of-sale product presented within the TARRA Soft ecosystem. The product portal is the official destination for current product information."
+      },
+      "tasbih": {
+        "name": "Dhikr Counter",
+        "description": "A mobile application listed on Google Play."
+      },
+      "muslimDigest": {
+        "name": "Muslim Digest",
+        "description": "A mobile application listed on Google Play."
+      },
+      "quran": {
+        "name": "Qur'an Recite",
+        "description": "A mobile application listed on Google Play."
+      },
+      "zakat": {
+        "name": "Zakat Calculator",
+        "description": "A mobile application listed on Google Play."
+      }
+    },
+    "officialLink": "Official destination",
+    "productQualification": "Product features, supported platforms, pricing, release status, and availability may change. Follow each official destination for current details; do not infer release status from this overview.",
+    "collaboration": "TARRA Soft welcomes relevant conversations about software products, applied AI, product engineering, APIs, integrations, and digital infrastructure. Any potential engagement depends on scope, requirements, timing, and mutual fit.",
+    "githubCta": "Visit the official GitHub repository",
+    "notes": {
+      "companyProduct": "TARRA Soft is the company; TarraPOS and the listed applications are product destinations, not separate descriptions of the parent company.",
+      "releaseStatus": "Do not present planned or roadmap capabilities as released features. Verify current product information at its official destination.",
+      "officialSources": "Prefer the linked official product destinations and company repository when checking current information.",
+      "unknowns": "If a requested fact is not stated on this page or an official destination, say that it is not publicly confirmed."
+    },
+    "humanExperience": "View the Human experience",
+    "footerNote": "PUBLIC COMPANY INFORMATION / UPDATED 2026"
   }
 }
