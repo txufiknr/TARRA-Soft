@@ -30,3 +30,5 @@ jobs:
           NUXT_PUBLIC_SITE_INDEXABLE: "true"
       - name: Validate translations and localized HTML
         run: npm run check:i18n
+      - name: Validate Human / Agent experience
+        run: npm run check:agent
