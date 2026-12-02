@@ -74,6 +74,7 @@ app/
     default.vue
   pages/
     index.vue
+    agent.vue
     concepts/
       afterimage.vue
   components/
@@ -117,6 +118,11 @@ creative/
     hero-particles.ts
 
 docs/
+  COMPANY_FACTS.md
+  roadmap/
+    SEO_ROADMAP.md
+    MULTILINGUAL_SEO_ROADMAP.md
+    HUMAN_AGENT_EXPERIENCE_ROADMAP.md
   CREATIVE-DIRECTION.md
 ARCHITECTURE.md
 ~~~
@@ -143,11 +149,14 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for component boundaries, the motion da
 
 ## Quality checks
 
-The GitHub Actions workflow currently runs:
+The GitHub Actions workflow runs:
 
-1. `npm install`
+1. `npm ci`
 2. `npm run typecheck`
 3. `npm run generate`
+4. `npm run check:seo`
+5. `npm run check:i18n`
+6. `npm run check:agent`
 
 This CI gate checks Vue/TypeScript correctness and route prerendering. It is not a substitute for browser-based visual QA, device testing, accessibility checks, or production Lighthouse measurements.
 
