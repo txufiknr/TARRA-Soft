@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">TARRA Soft — Engineering What's Next</title>
+  <desc id="desc">An independent technology studio building intelligent software, AI-powered products, and digital infrastructure.</desc>
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b35ff"/>
+      <stop offset="1" stop-color="#087cff"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#5724a8" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#07070a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#07070a"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="890" cy="290" r="390" fill="url(#halo)"/>
+  <g transform="translate(100 94)">
+    <path d="M0 35 18 4q7-12 22-12h80L94 38q-7 12-22 12H0Zm34 97V77q0-31 31-39h42q-43 18-64 39-18 20-18 55Z" fill="url(#glow)"/>
+    <path d="m34 132 49-16q20-7 26-30l18-73q-20 7-26 30l-11 49q-3 13-16 18l-40 22Z" fill="#263cff"/>
+    <text x="164" y="82" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" letter-spacing="8">TARRA SOFT</text>
+    <text x="0" y="270" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="700" letter-spacing="-2">Engineering</text>
+    <text x="0" y="356" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="700" letter-spacing="-2">What's Next.</text>
+    <text x="4" y="424" fill="#a6a3b3" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="2">INDEPENDENT TECHNOLOGY STUDIO</text>
+  </g>
+  <path d="M100 570H1100" stroke="url(#glow)" stroke-width="2" opacity=".8"/>
+</svg>
