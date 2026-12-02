@@ -830,7 +830,7 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 
 ## Implementation status — 2026-12-02
 
-The first implementation slice is available for review in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5).
+The first implementation slice is available for review in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The current PR head passes typecheck, static generation, SEO validation, translation parity, and Agent-route validation.
 
 Implemented on `feat/human-agent-experience`:
 
@@ -848,7 +848,7 @@ Still required before production release:
 - Desktop/mobile visual QA, especially the header at narrow widths.
 - Native Indonesian editorial review.
 - Content-owner approval of the exact company positioning and all linked product destinations.
-- Confirm generated route output and CI checks remain green on the final PR head.
+- CI passed on PR head `b285f46642094fa5dec0b4d8dafcc55c1a4e44ed` (run [#46807674290](https://github.com/txufiknr/TARRA-Soft/actions/runs/46807674290)); rerun after any subsequent code change.
 - Production-domain and deployed-page verification.
 
 This is an implementation checkpoint, not a claim that all roadmap acceptance criteria or release checks are complete.
