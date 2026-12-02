@@ -7,7 +7,7 @@
 > **Research date:** 2026-12-02  
 > **Status:** Repository audit and implementation plan. Planned work below is not claimed to be implemented.
 
-**Related document:** [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical site identity, general metadata, robots, sitemap, structured data, social cards, Search Console, and SEO CI. This document owns locale architecture, translation coverage, localized routes, hreflang, and language-switching behavior. The two roadmaps are complementary and should be implemented as one coordinated SEO release.
+**Related document:** [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical site identity, general metadata, robots, sitemap, structured data, social cards, Search Console, and SEO CI. This document owns locale architecture, translation coverage, localized routes, hreflang, and language-switching behavior. The two roadmaps are complementary and should be implemented as one coordinated SEO release. The Human / Agent audience switch and localized Agent routes are specified in the [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md); this document remains authoritative for locale routing, translation parity, and hreflang.
 
 ---
 

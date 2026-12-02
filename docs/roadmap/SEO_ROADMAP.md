@@ -46,7 +46,7 @@ The current repository has several important pieces in place, but is not yet lau
 8. Treat llms.txt as an optional AI-agent convenience, not a Google ranking tactic.
 9. Add English and Bahasa Indonesia as independent localized versions, with reciprocal hreflang, self-canonicals, and a localized sitemap. See the [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) for the dedicated implementation plan.
 
-The site is a corporate brand experience, not the TarraPOS product website. SEO should build TARRA Soft's parent-company identity, explain its actual technology disciplines, and direct visitors to its products without duplicating each product's full marketing funnel.
+The site is a corporate brand experience, not the TarraPOS product website. The planned Human / Agent audience-mode switch and Agent-page content are specified in the [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md). SEO should build TARRA Soft's parent-company identity, explain its actual technology disciplines, and direct visitors to its products without duplicating each product's full marketing funnel.
 
 ---
 
@@ -747,4 +747,4 @@ Success is not defined by a guaranteed ranking, a perfect Lighthouse score or th
 ## 11. Change log
 
 - **2026-12-02:** Initial repository audit and comprehensive Nuxt SEO roadmap. Audited current Nuxt metadata, prerender routes, static robots file, Afterimage noindex behavior, package engines and CI runtime. Distinguished Nuxt core functionality from optional Nuxt SEO modules and Google Search requirements.
-- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.
+- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.\n- **2026-12-02:** Added a cross-link to [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md), which defines the public Agent route and its initial noindex,follow policy.
