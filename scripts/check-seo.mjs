@@ -7,10 +7,13 @@ const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.
 const indexHtml = await readFile(resolve(output, "index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
+const afterimageHtml = await readFile(resolve(output, "concepts/afterimage/index.html"), "utf8");
 const canonical = new URL("/", `${siteUrl}/`).toString();
 const sitemapUrl = new URL("/sitemap.xml", `${siteUrl}/`).toString();
 
 assert.match(indexHtml, /rel="canonical"/i, "Homepage must render a canonical link");
+assert.match(indexHtml, /index,follow/i, "Production homepage must be indexable");
+assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
 assert.ok(indexHtml.includes(canonical), `Homepage canonical must be ${canonical}`);
 assert.match(indexHtml, /property="og:image"/i, "Homepage must render an Open Graph image");
 assert.match(indexHtml, /name="twitter:image"/i, "Homepage must render a Twitter image");
