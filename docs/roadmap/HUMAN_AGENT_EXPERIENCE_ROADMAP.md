@@ -5,7 +5,7 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Audience modes:** Human and AI agent  
 > **Research date:** 2026-12-02  
-> **Status:** Initial implementation submitted in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). Visual QA, native Indonesian editorial review, and final content-owner approval remain outstanding.
+> **Status:** Core route, navigation, bilingual content, metadata policy, and CI checks are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). Browser/device QA, native Indonesian editorial review, production verification, and content-owner approval remain pending.
 
 **Related documents:**
 - [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical URLs, metadata, robots, sitemap, structured data, and search indexing.
@@ -14,6 +14,14 @@
 This roadmap owns the Human / Agent audience-mode experience and the factual content presented in Agent mode. The SEO and multilingual roadmaps remain authoritative for their respective technical concerns.
 
 ---
+
+## Current status at a glance
+
+| Status | Work items |
+|---|---|
+| **Done** | Shared Human / Agent route switch; Human remains the default; `/agent` and `/id/agent`; bilingual server-rendered company brief; shared header/footer; compact segmented switch; self-canonical `noindex,follow`; Agent routes excluded from hreflang and sitemap; Nitro prerendering; CI assertions; public company-facts inventory. All implementation is on PR #5. |
+| **In progress** | Final CI run after the latest content-contract checks and documentation refresh; review of product links against the existing Human homepage source. PR #5 remains open. |
+| **Pending** | Browser screenshot QA and real-device layout checks; keyboard/screen-reader/reduced-motion review; native Indonesian editorial approval; content-owner approval of public positioning and product destinations; production-domain and deployment verification. |
 
 ## 1. Executive recommendation
 
@@ -830,7 +838,7 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 
 ## Implementation status — 2026-12-02
 
-The first implementation slice is available for review in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The current PR head passes typecheck, static generation, SEO validation, translation parity, and Agent-route validation.
+The implementation is available in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The prior implementation head passed typecheck, static generation, SEO validation, translation parity, and the initial Agent-route checks. The strengthened current checks are rerunning after the latest changes.
 
 Implemented on `feat/human-agent-experience`:
 
@@ -845,10 +853,11 @@ Implemented on `feat/human-agent-experience`:
 
 Still required before production release:
 
-- Desktop/mobile visual QA, especially the header at narrow widths.
+- Desktop/mobile browser QA, especially the header at narrow widths.
+- Keyboard, screen-reader, focus, reduced-motion, and touch review.
 - Native Indonesian editorial review.
 - Content-owner approval of the exact company positioning and all linked product destinations.
-- CI passed on PR head `b285f46642094fa5dec0b4d8dafcc55c1a4e44ed` (run [#46807674290](https://github.com/txufiknr/TARRA-Soft/actions/runs/46807674290)); rerun after any subsequent code change.
+- Passing CI on the final PR head after the strengthened route/content assertions.
 - Production-domain and deployed-page verification.
 
 This is an implementation checkpoint, not a claim that all roadmap acceptance criteria or release checks are complete.
