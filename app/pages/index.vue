@@ -14,7 +14,7 @@ import SiteFooter from "~/components/sections/SiteFooter.vue";
 const runtimeConfig = useRuntimeConfig();
 const canonicalUrl = useCanonicalUrl("/");
 const socialImageUrl = useCanonicalUrl("/og-image.svg");
-const isIndexable = runtimeConfig.public.siteIndexable === "true";
+const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 
 const companyDescription = "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.";
 
