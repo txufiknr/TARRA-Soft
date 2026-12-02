@@ -890,7 +890,9 @@ The bilingual implementation was delivered by [PR #4](https://github.com/txufikn
 - [x] Changed brand-home and in-page navigation to remain in the current locale.
 - [x] Kept the English-only Afterimage concept outside localized routing and without an Indonesian hreflang alternate.
 - [x] Added global `useLocaleHead()` integration for HTML language, canonical, hreflang, and Open Graph locale metadata.
-- [x] Localized homepage title, description, Open Graph/X metadata, and WebPage `inLanguage` structured data.\n- [x] Added a separate Indonesian Open Graph image so the embedded share-card headline matches the selected locale.\n- [x] Preserved same-section URL fragments when visitors switch between English and Indonesian.
+- [x] Localized homepage title, description, Open Graph/X metadata, and WebPage `inLanguage` structured data.
+- [x] Added a separate Indonesian Open Graph image so the embedded share-card headline matches the selected locale.
+- [x] Preserved same-section URL fragments when visitors switch between English and Indonesian.
 - [x] Extended the existing Nitro sitemap with both homepage URLs and reciprocal `xhtml:link` alternates.
 - [x] Added message-shape and generated-HTML checks for both locales, plus locale-aware canonical/hreflang/sitemap assertions.
 
