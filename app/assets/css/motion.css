@@ -62,7 +62,14 @@
 }
 
 .site-header {
-  transition: background-color 500ms ease, border-color 500ms ease, backdrop-filter 500ms ease;
+  position: fixed;
+  transition: height 350ms ease, background-color 500ms ease, border-color 500ms ease, backdrop-filter 500ms ease;
+}
+
+.site-header .brand-symbol,
+.site-header .brand-wordmark,
+.site-header .header-cta {
+  transition: width 350ms ease, height 350ms ease, font-size 350ms ease, padding 350ms ease;
 }
 
 .header-cta,
@@ -86,6 +93,8 @@
   .ribbon-canvas,
   .ribbon-fallback,
   .site-header,
+  .site-header .brand-symbol,
+  .site-header .brand-wordmark,
   .header-cta,
   .button,
   .text-link,
@@ -98,9 +107,21 @@
 .brand-symbol { width: 40px; height: 28px; flex: 0 0 auto; }
 .afterimage-header .brand-symbol { width: 40px; height: 28px; }
 .site-header-scrolled {
+  height: 72px;
   background: rgba(7, 7, 10, .72);
   border-color: rgba(255, 255, 255, .12);
   backdrop-filter: blur(16px);
+}
+.site-header .brand-symbol { width: 34px; height: 34px; }
+.site-header-scrolled .brand-symbol { width: 28px; height: 28px; }
+.site-header-scrolled .brand-wordmark { font-size: 16px; }
+.site-header-scrolled .header-cta { padding: 9px 13px; }
+@media (max-width: 760px) {
+  .site-header .brand-symbol { width: 29px; height: 29px; }
+  .site-header-scrolled { height: 62px; }
+  .site-header-scrolled .brand-symbol { width: 24px; height: 24px; }
+  .site-header-scrolled .brand-wordmark { font-size: 14px; }
+  .site-header-scrolled .header-cta { padding: 8px 10px; font-size: 8px; }
 }
 .page-enter-active,
 .page-leave-active { transition: opacity 280ms ease, filter 280ms ease; }
