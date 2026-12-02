@@ -57,7 +57,7 @@
       "toplineRight": "KAPABILITAS",
       "kicker": "DISIPLIN YANG SALING TERHUBUNG",
       "titleLineOne": "Bukan sekadar software.",
-      "titleLineTwo": "Membuka kemungkinan baru.",
+      "titleLineTwo": "Kemungkinan baru.",
       "items": [
         {
           "title": "Rekayasa perangkat lunak",
@@ -67,7 +67,7 @@
         {
           "title": "Kecerdasan buatan",
           "description": "AI terapan, orkestrasi, dan otomatisasi yang melampaui tren menjadi solusi yang benar-benar berguna.",
-          "index": "KECERDASAN YANG TERAPKAN"
+          "index": "KECERDASAN TERAPAN"
         },
         {
           "title": "Infrastruktur digital",
@@ -84,13 +84,13 @@
     "ecosystem": {
       "toplineLeft": "03 / EKOSISTEM",
       "toplineRight": "SATU VISI / BERAGAM WUJUD",
-      "kicker": "HADIR UNTUK MEMBAWA DUNIA MELANGKAH MAJU",
+      "kicker": "MENDORONG DUNIA TERUS MAJU",
       "titleLineOne": "Satu visi.",
       "titleLineTwo": "Banyak kemungkinan.",
       "description": "Ekosistem produk dan platform yang terus berkembang, masing-masing dirancang untuk menjawab kebutuhan nyata melalui teknologi.",
       "productMetaOne": "PRODUK UNGGULAN",
       "productMetaTwo": "01 — SISTEM BISNIS",
-      "productDescription": "Platform point-of-sale AI-native dan offline-first untuk operasional bisnis modern.",
+      "productDescription": "Platform kasir AI-native dan offline-first untuk mendukung operasional bisnis modern.",
       "productLink": "Buka portal produk",
       "productTagOne": "BERBASIS AI",
       "productTagTwo": "OFFLINE-FIRST",
@@ -111,7 +111,7 @@
         },
         {
           "title": "Kalkulator Zakat",
-          "subtitle": "Hitung, Panduan"
+          "subtitle": "Hitung Zakat"
         }
       ],
       "footLeft": "EKOSISTEM INI BARU SAJA DIMULAI.",
