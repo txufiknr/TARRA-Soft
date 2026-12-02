@@ -5,7 +5,7 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Audience modes:** Human and AI agent  
 > **Research date:** 2026-12-02  
-> **Status:** Core route, navigation, bilingual content, metadata policy, and CI checks are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). Browser/device QA, native Indonesian editorial review, production verification, and content-owner approval remain pending.
+> **Status:** Core route, navigation, bilingual content, metadata policy, and CI checks are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). PR #5 is implementation-complete and CI-green; browser/device QA, native Indonesian editorial review, production verification, and content-owner approval remain pending.
 
 **Related documents:**
 - [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical URLs, metadata, robots, sitemap, structured data, and search indexing.
@@ -20,7 +20,7 @@ This roadmap owns the Human / Agent audience-mode experience and the factual con
 | Status | Work items |
 |---|---|
 | **Done** | Shared Human / Agent route switch; Human remains the default; `/agent` and `/id/agent`; bilingual server-rendered company brief; shared header/footer; compact segmented switch; self-canonical `noindex,follow`; Agent routes excluded from hreflang and sitemap; Nitro prerendering; CI assertions; public company-facts inventory. All implementation is on PR #5. |
-| **In progress** | Final CI run after the latest content-contract checks and documentation refresh; review of product links against the existing Human homepage source. PR #5 remains open. |
+| **In progress** | PR #5 is ready for review and merge; the latest head passes all CI stages. External destination verification and human release checks remain open. |
 | **Pending** | Browser screenshot QA and real-device layout checks; keyboard/screen-reader/reduced-motion review; native Indonesian editorial approval; content-owner approval of public positioning and product destinations; production-domain and deployment verification. |
 
 ## 1. Executive recommendation
@@ -840,7 +840,7 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 
 ## Implementation status — 2026-12-02
 
-The implementation is available in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The prior implementation head passed typecheck, static generation, SEO validation, translation parity, and the initial Agent-route checks. The strengthened current checks are rerunning after the latest changes.
+The implementation is available in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The current PR head `0d3e0e0be53c1acf9fc50da0d84d569b1b59717c` passes typecheck, static generation, SEO validation, translation parity, and the strengthened Agent-route checks in [CI run #46809186237](https://github.com/txufiknr/TARRA-Soft/actions/runs/46809186237).
 
 Implemented on `feat/human-agent-experience`:
 
@@ -859,7 +859,7 @@ Still required before production release:
 - Keyboard, screen-reader, focus, reduced-motion, and touch review.
 - Native Indonesian editorial review.
 - Content-owner approval of the exact company positioning and all linked product destinations.
-- Passing CI on the final PR head after the strengthened route/content assertions.
+- [x] Passing CI on the final PR head after the strengthened route/content assertions ([run #46809186237](https://github.com/txufiknr/TARRA-Soft/actions/runs/46809186237)).
 - Production-domain and deployed-page verification.
 
 This is an implementation checkpoint, not a claim that all roadmap acceptance criteria or release checks are complete.
@@ -870,15 +870,15 @@ This is an implementation checkpoint, not a claim that all roadmap acceptance cr
 
 ### Navigation and UX
 
-- [ ] Human is the default active mode.
-- [ ] Agent is clearly discoverable.
-- [ ] Alternate concept is no longer in the primary navbar.
-- [ ] Switch is visible on desktop and mobile.
-- [ ] Active mode is visually and semantically clear.
+- [x] Human is the default active mode.
+- [x] Agent is clearly discoverable.
+- [x] Alternate concept is no longer in the primary navbar.
+- [x] Switch is present in the shared header and retained at the mobile breakpoint.
+- [x] Active mode has a selected visual state and `aria-current`.
 - [ ] Keyboard and touch interaction work.
-- [ ] Browser history behaves normally.
-- [ ] Locale is preserved when switching modes.
-- [ ] No automatic bot/user-agent mode detection exists.
+- [x] Native route links preserve browser history.
+- [x] Locale is preserved when switching modes.
+- [x] No automatic bot/user-agent mode detection exists.
 
 ### Content
 
@@ -886,22 +886,22 @@ This is an implementation checkpoint, not a claim that all roadmap acceptance cr
 - [ ] Indonesian copy is approved.
 - [ ] All product claims are current.
 - [ ] All URLs are official and verified.
-- [ ] No placeholder values remain.
-- [ ] No unsubstantiated customer, metric, funding, or partnership claims exist.
-- [ ] Planned capabilities are clearly distinguished from released features.
+- [x] No publication placeholders remain.
+- [x] No unsubstantiated customer, metric, funding, or partnership claims exist.
+- [x] Planned capabilities are clearly distinguished from released features.
 - [ ] Contact information is accurate.
 
 ### Technical
 
-- [ ] Both Agent routes are statically generated.
-- [ ] Core content exists in server-rendered HTML.
-- [ ] No WebGL initialization occurs on Agent routes.
-- [ ] No client-side fetch is required to display the company brief.
-- [ ] Correct `lang` is emitted for each locale.
-- [ ] `noindex,follow` is emitted on Agent routes.
-- [ ] Robots does not block the routes.
-- [ ] Sitemap excludes Agent routes while noindex is active.
-- [ ] Canonical and hreflang behavior is non-conflicting.
+- [x] Both Agent routes are statically generated.
+- [x] Core content exists in server-rendered HTML.
+- [x] No WebGL scene is imported or rendered by Agent routes.
+- [x] No client-side fetch is required to display the company brief.
+- [x] Correct `lang` is emitted for each locale.
+- [x] `noindex,follow` is emitted on Agent routes.
+- [x] Robots does not block the routes.
+- [x] Sitemap excludes Agent routes while noindex is active.
+- [x] Canonical and hreflang behavior is non-conflicting.
 - [ ] All official links are valid.
 
 ---
