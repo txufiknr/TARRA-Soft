@@ -4,9 +4,17 @@
 > **Project:** TARRA Soft company-profile website (SIGNAL)  
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Research date:** 2026-12-02  
-> **Status:** Milestone 1 SEO foundation implemented on `feat/seo-foundation`; production deployment verification and remaining launch tasks are pending.
+> **Status:** SEO foundation merged to `main` (PR #3); bilingual SEO merged to `main` (PR #4); Agent-route SEO policy is implemented in PR #5. Production-domain and external verification remain pending.
 
 ---
+
+## Current status at a glance
+
+| Status | Work items |
+|---|---|
+| **Done** | Centralized site origin and indexability policy; canonical and social metadata; Organization/WebSite JSON-LD; Nitro robots and sitemap endpoints; bilingual homepage routes, localized metadata and hreflang; CI checks for generated SEO artifacts. SEO foundation and multilingual implementation are merged into `main`. |
+| **In progress** | Agent routes' `noindex,follow`, self-canonical, hreflang exclusion and sitemap exclusion are implemented in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5); current branch CI is being rerun after the latest hardening changes. |
+| **Pending** | Confirm the final production hostname and redirects; export/validate PNG or JPEG social cards; browser/device and accessibility QA; deploy and verify robots, sitemap, canonicals and hreflang; Search Console and Bing verification; social preview and Core Web Vitals monitoring. |
 
 ## 1. Executive summary
 
@@ -24,25 +32,25 @@ The current repository has several important pieces in place, but is not yet lau
 | Open Graph basics | Homepage has OG title, description, type, URL, image and alt text | **In place** |
 | X/Twitter card | summary_large_image with title, description and image | **In place** |
 | Canonical URLs | Self-referencing homepage canonical derived from `NUXT_PUBLIC_SITE_URL` (default `https://tarra-soft.vercel.app`) | **In place** — verify deployment env |
-| Internationalization / hreflang | English-only hard-coded document language; no locale routes, translation files, or alternate-language links | **Missing** — see [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) |
+| Internationalization / hreflang | English `/` and Indonesian `/id` with reciprocal locale alternates, self-canonicals, localized metadata and sitemap alternates | **Implemented** — see [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md) |
 | robots.txt | Nitro endpoint emits crawl policy and production sitemap declaration from centralized config | **In place** |
-| XML sitemap | Nitro endpoint emits only indexable routes; Afterimage excluded | **In place** — currently homepage only |
+| XML sitemap | Nitro endpoint emits both indexable homepage locales with reciprocal XHTML alternates; Afterimage and noindex Agent routes excluded | **In place** |
 | JSON-LD / Schema.org | Homepage emits Organization and WebSite JSON-LD graph | **In place** — verify facts remain accurate |
 | Open Graph image | Branded 1200 × 630 SVG share asset configured | **In place** — convert to PNG/JPEG before relying on broad social-platform support |
 | llms.txt | Not present | **Optional** — not a Google Search requirement |
 | Alternate concept indexing | /concepts/afterimage uses noindex,follow | **Correct; preserve** |
 | Search Console / Bing Webmaster Tools | No evidence of site verification in repository | **External launch task** |
-| SEO checks in CI | `npm ci`, typecheck, static generation and generated SEO artifact assertions | **Passed** — production-indexable build verified in GitHub Actions |
+| SEO checks in CI | `npm ci`, typecheck, static generation, SEO artifact, i18n and Agent-route assertions | **Passed** on current PR #5 implementation head; rerun is triggered by each follow-up commit |
 
 ### Milestone 1 implementation progress
 
-Implemented on the current feature branch:
+Merged implementation on `main` (SEO foundation PR #3), with multilingual enhancements merged in PR #4:
 
 - Centralized the canonical origin in Nuxt public runtime config. `NUXT_PUBLIC_SITE_URL` defaults to `https://tarra-soft.vercel.app`.
 - Added an explicit indexability switch. Vercel production defaults to indexable; preview deployments default to `noindex,follow`. Override with `NUXT_PUBLIC_SITE_INDEXABLE=true|false`.
 - Added a canonical URL composable and homepage canonical, Open Graph and X/Twitter metadata.
 - Added Organization and WebSite JSON-LD based only on facts already stated on the homepage.
-- Replaced the static robots file with an environment-aware Nitro endpoint and added a generated XML sitemap. The sitemap currently lists only the homepage.
+- Replaced the static robots file with an environment-aware Nitro endpoint and added a generated XML sitemap. The sitemap lists the indexable English and Indonesian homepages; noindex Agent and Afterimage routes are excluded.
 - Added a branded 1200 × 630 SVG social image. SVG support varies across social platforms; a PNG/JPEG export remains a pre-launch compatibility task.
 - Changed CI from `npm install` to `npm ci` and added generated-artifact assertions.
 
