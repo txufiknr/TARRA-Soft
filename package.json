@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "version": "0.2.0",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "nuxt dev --host 0.0.0.0",
     "build": "nuxt build",
@@ -23,6 +25,7 @@
     "@types/node": "^22.15.30",
     "@types/three": "^0.187.0",
     "typescript": "^5.9.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.3.14",
+    "@nuxtjs/i18n": "^10.7.0"
   }
 }
