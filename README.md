@@ -12,6 +12,7 @@ Versions below are the declared package baselines in `package.json`; dependency 
 |---|---|---|
 | Application framework | Nuxt 4 (`^4.7.1`) | Routing, SSR, SEO metadata, static generation, lifecycle |
 | UI runtime | Vue 3 (`^3.5.25`) | Semantic page and component composition |
+| Internationalization | `@nuxtjs/i18n` (`^10.7.0`) | Locale routing, lazy messages, language switching and SEO head metadata |
 | Language | TypeScript (`^5.9.3`) | Strict application and scene code |
 | 3D / WebGL | Three.js (`^0.187.0`) | The unified hero scene, mesh geometry, renderer and GPU points |
 | GPU effects | GLSL through Three.js `ShaderMaterial` hooks | Particle flow, pointer displacement, ribbon deformation |
@@ -61,7 +62,7 @@ Use the static output for static hosting. If deploying the server build instead,
 
 | Route | Purpose | Indexing |
 |---|---|---|
-| `/` | Primary SIGNAL company profile | Indexable |
+| `/` | Primary SIGNAL company profile (English) | Indexable |\n| `/id` | Primary SIGNAL company profile (Bahasa Indonesia) | Indexable |
 | `/concepts/afterimage` | Alternate editorial concept retained for comparison | `noindex,follow` |
 
 ## Repository map
@@ -159,7 +160,7 @@ The canonical site origin is centralized in Nuxt runtime configuration:
 - On Vercel, indexability defaults to enabled only when `VERCEL_ENV=production`. Preview deployments default to `noindex,follow`, remain crawlable so bots can read that directive, and do not advertise a sitemap.
 - When moving to a custom domain, change `NUXT_PUBLIC_SITE_URL` in the deployment environment. Canonicals, Open Graph URLs, robots.txt and sitemap URLs derive from the same value.
 
-The homepage includes self-referencing canonical metadata, Open Graph/X card metadata, and Organization/WebSite JSON-LD. The branded static share image is `public/og-image.svg`. The generated `/robots.txt` and `/sitemap.xml` are served by Nitro routes and included in static generation.
+The English homepage (`/`) and Indonesian homepage (`/id`) use `@nuxtjs/i18n` with `prefix_except_default`. Locale-aware head metadata supplies the document language, self-canonical URLs, reciprocal hreflang links, and Open Graph locale metadata. The Nitro sitemap endpoint publishes both locale URLs with matching `xhtml:link` alternates. The Afterimage concept remains English-only, `noindex,follow`, and excluded from localized routing and the sitemap.\n\nThe homepage variants include localized Open Graph/X card metadata and Organization/WebSite/WebPage JSON-LD. The branded static share image is `public/og-image.svg`. The generated `/robots.txt` and `/sitemap.xml` are served by Nitro routes and included in static generation.
 
 Validate the generated artifacts with:
 
