@@ -7,3 +7,8 @@
 .product-app-grid{margin-top:10px}.product-app-card:focus-visible{outline:1px solid #8d69ff;outline-offset:3px}
 .product-logo{display:block;width:90px;height:auto;transform:rotate(12deg)}
 .product-core{background:#fff}
+.product-app-visual{perspective:650px}
+.product-app-visual img{display:block;width:64px;height:64px;object-fit:contain;border-radius:14px;transform:rotateX(8deg) rotateY(-12deg) rotateZ(-4deg) translateZ(8px);box-shadow:10px 12px 20px rgba(0,0,0,.35);transition:transform .35s ease,box-shadow .35s ease}
+.product-app-card:nth-child(even) .product-app-visual img{transform:rotateX(8deg) rotateY(12deg) rotateZ(4deg) translateZ(8px)}
+.product-app-card:hover .product-app-visual img,.product-app-card:focus-visible .product-app-visual img{transform:rotateX(0) rotateY(0) rotateZ(0) translateZ(8px) scale(1.3125);box-shadow:14px 18px 28px rgba(0,0,0,.4)}
+.capability-card:hover{transform:none}

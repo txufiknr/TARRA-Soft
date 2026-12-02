@@ -29,7 +29,7 @@
           data-reveal
         >
           <div class="capability-top"><span>01</span><span class="capability-glyph">◉</span></div>
-          <div class="capability-visual visual-ai" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+          <div class="capability-visual product-app-visual"><img :src="'/brand/tasbih.png'" alt="" /></div>
           <h3>Dhikr Counter</h3>
           <p>Tasbih, Zikr</p>
           <span class="card-index">VIEW ON GOOGLE PLAY ↗</span>
@@ -42,7 +42,7 @@
           data-reveal
         >
           <div class="capability-top"><span>02</span><span class="capability-glyph">✳</span></div>
-          <div class="capability-visual visual-code" aria-hidden="true"><b>≡</b><i>•••</i><b>≡</b></div>
+          <div class="capability-visual product-app-visual"><img :src="'/brand/muslimdigest.png'" alt="" /></div>
           <h3>Muslim Digest</h3>
           <p>Daily Reads</p>
           <span class="card-index">VIEW ON GOOGLE PLAY ↗</span>
@@ -55,7 +55,7 @@
           data-reveal
         >
           <div class="capability-top"><span>03</span><span class="capability-glyph">◌</span></div>
-          <div class="capability-visual visual-lab" aria-hidden="true"><i /><i /><i /></div>
+          <div class="capability-visual product-app-visual"><img :src="'/brand/quran.png'" alt="" /></div>
           <h3>Qur'an Recite</h3>
           <p>Read Al-Qur'an</p>
           <span class="card-index">VIEW ON GOOGLE PLAY ↗</span>
@@ -68,7 +68,7 @@
           data-reveal
         >
           <div class="capability-top"><span>04</span><span class="capability-glyph">⊕</span></div>
-          <div class="capability-visual visual-network" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+          <div class="capability-visual product-app-visual"><img :src="'/brand/zakat.png'" alt="" /></div>
           <h3>Zakat Calculator</h3>
           <p>Track, Guide</p>
           <span class="card-index">VIEW ON GOOGLE PLAY ↗</span>
