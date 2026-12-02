@@ -30,7 +30,6 @@
         >
           <div class="product-app-backdrop" aria-hidden="true"><img :src="'/products/tasbih.webp'" alt="" /></div>
           <div class="capability-top"><span>01</span><span class="capability-glyph">◉</span></div>
-          <div class="capability-visual visual-ai" aria-hidden="true"><i /><i /><i /><i /><i /></div>
           <div class="product-app-content">
             <div class="product-app-logo-wrap"><img class="product-app-logo" :src="'/brand/tasbih.png'" alt="" /></div>
             <h3>Dhikr Counter</h3>
@@ -47,7 +46,6 @@
         >
           <div class="product-app-backdrop" aria-hidden="true"><img :src="'/products/muslimdigest.webp'" alt="" /></div>
           <div class="capability-top"><span>02</span><span class="capability-glyph">✳</span></div>
-          <div class="capability-visual visual-code" aria-hidden="true"><b>〈</b><i>///</i><b>〉</b></div>
           <div class="product-app-content">
             <div class="product-app-logo-wrap"><img class="product-app-logo" :src="'/brand/muslimdigest.png'" alt="" /></div>
             <h3>Muslim Digest</h3>
@@ -64,7 +62,6 @@
         >
           <div class="product-app-backdrop" aria-hidden="true"><img :src="'/products/quran.webp'" alt="" /></div>
           <div class="capability-top"><span>03</span><span class="capability-glyph">◌</span></div>
-          <div class="capability-visual visual-lab" aria-hidden="true"><i /><i /><i /></div>
           <div class="product-app-content">
             <div class="product-app-logo-wrap"><img class="product-app-logo" :src="'/brand/quran.png'" alt="" /></div>
             <h3>Qur'an Recite</h3>
@@ -81,7 +78,6 @@
         >
           <div class="product-app-backdrop" aria-hidden="true"><img :src="'/products/zakat.webp'" alt="" /></div>
           <div class="capability-top"><span>04</span><span class="capability-glyph">⊕</span></div>
-          <div class="capability-visual visual-network" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
           <div class="product-app-content">
             <div class="product-app-logo-wrap"><img class="product-app-logo" :src="'/brand/zakat.png'" alt="" /></div>
             <h3>Zakat Calculator</h3>
