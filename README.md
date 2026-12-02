@@ -85,6 +85,7 @@ app/
       BrandMark.vue
     layout/
       SiteHeader.vue
+    LanguageSwitcher.vue
     scenes/
       HeroVisualScene.vue
     sections/
@@ -105,9 +106,20 @@ app/
       sections.css
       responsive.css
       afterimage.css
+      agent.css
       motion.css
   plugins/
     motion-preference.client.ts
+
+i18n/
+  locales/
+    en.json
+    id.json
+
+scripts/
+  check-seo.mjs
+  check-i18n.mjs
+  check-agent.mjs
 
 creative/
   engine/
