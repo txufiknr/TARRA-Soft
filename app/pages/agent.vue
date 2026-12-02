@@ -2,7 +2,7 @@
 import SiteHeader from "~/components/layout/SiteHeader.vue";
 import SiteFooter from "~/components/sections/SiteFooter.vue";
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const localePath = useLocalePath();
 const canonicalUrl = useCanonicalUrl();
 
