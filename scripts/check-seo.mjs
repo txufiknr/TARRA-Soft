@@ -20,7 +20,7 @@ function assertLocaleHead(html, { locale, canonicalPath }) {
   assert.match(html, new RegExp(`<html[^>]*\\blang="${locale}"`, "i"), `HTML lang must be ${locale}`);
   const canonicalTags = tags(html, (tag) => /\brel="canonical"/i.test(tag));
   assert.equal(canonicalTags.length, 1, "Each localized homepage must have exactly one canonical");
-  assert.equal(attribute(canonicalTags[0], "href"), new URL(canonicalPath, `${siteUrl}/`).toString());
+  const expectedCanonical = canonicalPath === "/" ? siteUrl : `${siteUrl}${canonicalPath}`;\n  assert.equal(attribute(canonicalTags[0], "href"), expectedCanonical);
   const alternates = tags(html, (tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
   const actual = alternates.map((tag) => [attribute(tag, "hreflang"), attribute(tag, "href")]).sort();
   const expected = [
