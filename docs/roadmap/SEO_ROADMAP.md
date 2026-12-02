@@ -771,4 +771,5 @@ Success is not defined by a guaranteed ranking, a perfect Lighthouse score or th
 ## 11. Change log
 
 - **2026-12-02:** Initial repository audit and comprehensive Nuxt SEO roadmap. Audited current Nuxt metadata, prerender routes, static robots file, Afterimage noindex behavior, package engines and CI runtime. Distinguished Nuxt core functionality from optional Nuxt SEO modules and Google Search requirements.
-- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.\n- **2026-12-02:** Added a cross-link to [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md), which defines the public Agent route and its initial noindex,follow policy.
+- **2026-12-02:** Added a cross-link to [Multilingual & International SEO Roadmap](./MULTILINGUAL_SEO_ROADMAP.md), which defines the separate English / Bahasa Indonesia URL, hreflang, and locale sitemap implementation.
+- **2026-12-02:** Added a cross-link to [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md), which defines the public Agent route and its initial noindex,follow policy.
