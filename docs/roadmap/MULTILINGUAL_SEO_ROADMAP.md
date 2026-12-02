@@ -345,6 +345,22 @@ Behavior:
 
 A later, non-blocking language suggestion may be considered as a user-experience enhancement, but it must not prevent either URL from rendering, crawling, or being shared. Explicit user choice should win.
 
+### 5.5 Keep Agent-mode routes outside the indexable hreflang cluster while noindex is active
+
+The planned `/agent` and `/id/agent` routes are intentionally public and crawlable, but the [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md) initially assigns both routes `noindex,follow` because they are alternate, concise presentations of the same company information.
+
+While that policy remains active:
+
+- Keep both Agent routes directly fetchable; do not disallow them in robots.txt.
+- Emit `noindex,follow` on each Agent route.
+- Exclude both Agent routes from the XML sitemap.
+- Do not add them to the indexable English / Indonesian hreflang clusters.
+- Do not create a cross-language hreflang cluster for `/agent` and `/id/agent` while either destination is noindex.
+- Keep the locale-aware Human / Agent navigation working independently of hreflang.
+- If the Agent routes later become indexable, revisit this policy as a coordinated SEO decision: confirm unique value, self-canonicals, reciprocal hreflang, sitemap inclusion, and metadata before removing noindex.
+
+This is an explicit exception to the general rule that equivalent **indexable** localized pages should have reciprocal hreflang. A language switch can preserve the visitor's selected mode without making a noindex page part of Google's language-alternate cluster.
+
 ### 5.4 Keep the experimental Afterimage route outside the translated indexable set
 
 /concepts/afterimage is not a second company homepage. It is an alternate design concept, already marked noindex,follow, and should stay out of the public sitemap.
