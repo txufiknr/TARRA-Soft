@@ -1,0 +1,162 @@
+{
+  "site": {
+    "language": "Language",
+    "navigation": {
+      "capabilities": "Capabilities",
+      "ecosystem": "Ecosystem",
+      "beliefs": "Point of view",
+      "alternateConcept": "Alternate concept",
+      "contact": "Start a conversation"
+    },
+    "languageNames": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    },
+    "accessibility": {
+      "mainNavigation": "Main navigation",
+      "languageNavigation": "Choose language",
+      "currentLanguage": "Current language",
+      "home": "TARRA Soft home"
+    },
+    "footer": {
+      "tagline": "ENGINEERING WHAT'S NEXT.",
+      "alternateDirection": "Alternate direction",
+      "github": "GitHub",
+      "copyright": "© 2026 TARRA Soft. All rights reserved."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "INDEPENDENT TECHNOLOGY STUDIO",
+      "titleLineOne": "Engineering",
+      "titleLineTwo": "what's",
+      "titleEmphasis": "next.",
+      "description": "We turn ambitious ideas into intelligent software, AI-powered products, and digital infrastructure built for the world ahead.",
+      "primaryCta": "Explore our universe",
+      "secondaryCta": "Discover what we do",
+      "footnoteOne": "SOFTWARE",
+      "footnoteTwo": "INTELLIGENCE",
+      "footnoteThree": "INFRASTRUCTURE",
+      "scroll": "SCROLL TO EXPLORE",
+      "bottomNote": "A NEW KIND OF TECHNOLOGY STUDIO",
+      "artCaption": "FORM / FUNCTION / FUTURE"
+    },
+    "signal": {
+      "toplineLeft": "01 / THE SIGNAL",
+      "toplineRight": "IDEAS INTO SYSTEMS",
+      "kicker": "THE FUTURE ISN'T A TEMPLATE.",
+      "titleLineOne": "We build beyond",
+      "titleLineTwo": "the expected.",
+      "description": "Technology is most powerful when it disappears into what it makes possible. We design and engineer the systems behind better ways to work, create, and grow.",
+      "coordinateOne": "ORIGIN / EVERYWHERE",
+      "coordinateTwo": "MODE / ALWAYS BUILDING",
+      "coordinateThree": "NO FIXED FRONTIER"
+    },
+    "capabilities": {
+      "toplineLeft": "02 / WHAT WE ENGINEER",
+      "toplineRight": "CAPABILITIES",
+      "kicker": "A CONNECTED DISCIPLINE",
+      "titleLineOne": "Not just software.",
+      "titleLineTwo": "New possibilities.",
+      "items": [
+        {
+          "title": "Software engineering",
+          "description": "Digital products and robust platforms, thoughtfully architected from the first line to the last mile.",
+          "index": "SYSTEMS THAT SCALE"
+        },
+        {
+          "title": "Artificial intelligence",
+          "description": "Applied intelligence, orchestration, and automation that move beyond novelty into real utility.",
+          "index": "INTELLIGENCE, APPLIED"
+        },
+        {
+          "title": "Digital infrastructure",
+          "description": "APIs, integrations, and dependable foundations that connect products, people, and possibilities.",
+          "index": "BUILT TO CONNECT"
+        },
+        {
+          "title": "Research & innovation",
+          "description": "Exploration at the edge of emerging technology, with curiosity grounded in practical outcomes.",
+          "index": "ALWAYS IN MOTION"
+        }
+      ]
+    },
+    "ecosystem": {
+      "toplineLeft": "03 / THE ECOSYSTEM",
+      "toplineRight": "ONE VISION / MANY EXPRESSIONS",
+      "kicker": "MADE TO MOVE THE WORLD FORWARD",
+      "titleLineOne": "One vision.",
+      "titleLineTwo": "Many possibilities.",
+      "description": "A growing constellation of products and platforms, each designed to solve meaningful problems through technology.",
+      "productMetaOne": "FLAGSHIP PRODUCT",
+      "productMetaTwo": "01 — BUSINESS SYSTEMS",
+      "productDescription": "An AI-native, offline-first point-of-sale platform for modern business operations.",
+      "productLink": "Open product portal",
+      "productTagOne": "AI-NATIVE",
+      "productTagTwo": "OFFLINE-FIRST",
+      "productTagThree": "ADAPTIVE",
+      "appStoreLink": "VIEW ON GOOGLE PLAY",
+      "apps": [
+        {
+          "title": "Dhikr Counter",
+          "subtitle": "Tasbih, Zikr"
+        },
+        {
+          "title": "Muslim Digest",
+          "subtitle": "Daily Reads"
+        },
+        {
+          "title": "Qur'an Recite",
+          "subtitle": "Read Al-Qur'an"
+        },
+        {
+          "title": "Zakat Calculator",
+          "subtitle": "Track, Guide"
+        }
+      ],
+      "footLeft": "THE ECOSYSTEM IS JUST BEGINNING.",
+      "footRight": "MORE WORLDS TO BUILD"
+    },
+    "beliefs": {
+      "toplineLeft": "04 / OUR POINT OF VIEW",
+      "toplineRight": "THE TARRA PRINCIPLES",
+      "kicker": "A DIFFERENT WAY FORWARD",
+      "titleLineOne": "We believe",
+      "titleLineTwo": "in",
+      "titleEmphasis": "what's possible.",
+      "items": [
+        {
+          "title": "Build with intent.",
+          "description": "Technology should solve real problems, not create new layers of complexity."
+        },
+        {
+          "title": "Intelligence belongs everywhere.",
+          "description": "AI is most meaningful when it makes products more useful, adaptive, and human."
+        },
+        {
+          "title": "Infrastructure creates freedom.",
+          "description": "Strong foundations give ambitious ideas the room to become reality."
+        },
+        {
+          "title": "Stay curious. Keep moving.",
+          "description": "The best work begins with a question and improves through iteration."
+        }
+      ]
+    },
+    "contact": {
+      "kicker": "HAVE SOMETHING AMBITIOUS IN MIND?",
+      "titleLineOne": "Let's build",
+      "titleLineTwo": "what's next.",
+      "description": "Good ideas deserve exceptional engineering. We're always interested in what could be possible.",
+      "cta": "Find us on GitHub"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "TARRA Soft — Independent Technology Studio",
+      "description": "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
+      "ogTitle": "TARRA Soft — Engineering What's Next",
+      "ogDescription": "Independent technology studio building intelligent software, AI-powered products, and digital infrastructure."
+    }
+  }
+}
