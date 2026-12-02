@@ -115,7 +115,8 @@
         }
       ],
       "footLeft": "THE ECOSYSTEM IS JUST BEGINNING.",
-      "footRight": "MORE WORLDS TO BUILD"
+      "footRight": "MORE WORLDS TO BUILD",
+      "productOrbitLabel": "INTELLIGENT OPERATIONS / 001"
     },
     "beliefs": {
       "toplineLeft": "04 / OUR POINT OF VIEW",
@@ -156,7 +157,8 @@
       "title": "TARRA Soft — Independent Technology Studio",
       "description": "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
       "ogTitle": "TARRA Soft — Engineering What's Next",
-      "ogDescription": "Independent technology studio building intelligent software, AI-powered products, and digital infrastructure."
+      "ogDescription": "Independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
+      "ogImageAlt": "TARRA Soft — Engineering What's Next"
     }
   }
 }
