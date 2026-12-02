@@ -174,7 +174,7 @@ NUXT_PUBLIC_SITE_INDEXABLE=true npm run check:seo
 - Verify the production property in Google Search Console and Bing Webmaster Tools.
 - Review the public Organization facts and add official profile URLs only when verified.
 - Self-host/preload the display fonts if font loading becomes an LCP bottleneck.
-- Review the npm dependency audit and commit a lockfile so CI can move to deterministic `npm ci` installs.
+- Review the current npm audit findings (the SEO branch CI install reported 10 existing dependency advisories: 9 moderate and 1 high); assess and remediate them separately without blindly applying breaking upgrades. CI now uses the committed lockfile with `npm ci`.
 - Test the one-canvas hero on current Safari, Chrome, Firefox and Edge, including integrated GPUs and WebGL context loss.
 - Run Lighthouse and real-device checks at representative phone, tablet, laptop, desktop and ultrawide sizes.
 
