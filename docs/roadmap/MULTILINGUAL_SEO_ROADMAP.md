@@ -880,7 +880,7 @@ The goal is not simply to add a language toggle. It is to create two credible, i
 
 The bilingual implementation was delivered by [PR #4](https://github.com/txufiknr/TARRA-Soft/pull/4), squash-merged into `main`. Agent-mode locale routes are tracked separately in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5).
 
-### Implemented in the current branch
+### Implemented and merged in `main`
 
 - [x] Added `@nuxtjs/i18n` v10 configuration with `prefix_except_default`, English default, lazy locale files, explicit `en` / `id-ID` language tags, shared `NUXT_PUBLIC_SITE_URL`, and browser-language redirects disabled.
 - [x] Added semantic English and Bahasa Indonesia message catalogs under `i18n/locales/`.
@@ -901,7 +901,7 @@ The bilingual implementation was delivered by [PR #4](https://github.com/txufikn
 - Keep Afterimage English-only and excluded from i18n route generation. It remains a visual experiment, not a translated company page.
 - Do not auto-redirect based on browser language or IP. The visitor chooses a language, and each locale has a stable crawlable URL.
 
-### Remaining before merge / production
+### Remaining before production
 
 - [x] Generated and committed the npm lockfile for `@nuxtjs/i18n` v10.7.0; restored deterministic `npm ci` in CI.
 - [x] Pass typecheck, static generation, SEO artifact checks, and locale-message checks on the merged PR #4 implementation.
