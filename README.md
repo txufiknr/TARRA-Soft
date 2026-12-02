@@ -62,7 +62,10 @@ Use the static output for static hosting. If deploying the server build instead,
 
 | Route | Purpose | Indexing |
 |---|---|---|
-| `/` | Primary SIGNAL company profile (English) | Indexable |\n| `/id` | Primary SIGNAL company profile (Bahasa Indonesia) | Indexable |
+| `/` | Primary SIGNAL company profile (English) | Indexable |
+| `/id` | Primary SIGNAL company profile (Bahasa Indonesia) | Indexable |
+| `/agent` | Concise English company brief for people and AI agents | `noindex,follow` |
+| `/id/agent` | Concise Bahasa Indonesia company brief for people and AI agents | `noindex,follow` |
 | `/concepts/afterimage` | Alternate editorial concept retained for comparison | `noindex,follow` |
 
 ## Repository map
