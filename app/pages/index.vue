@@ -11,13 +11,54 @@ import BeliefsSection from "~/components/sections/BeliefsSection.vue";
 import ContactSection from "~/components/sections/ContactSection.vue";
 import SiteFooter from "~/components/sections/SiteFooter.vue";
 
+const runtimeConfig = useRuntimeConfig();
+const canonicalUrl = useCanonicalUrl("/");
+const socialImageUrl = useCanonicalUrl("/og-image.svg");
+const isIndexable = runtimeConfig.public.siteIndexable === "true";
+
+const companyDescription = "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.";
+
 useSeoMeta({
-  title: "Engineering What's Next — TARRA Soft",
-  description: "TARRA Soft is an independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
+  title: "TARRA Soft — Independent Technology Studio",
+  description: companyDescription,
+  robots: isIndexable ? "index,follow" : "noindex,follow",
   ogTitle: "TARRA Soft — Engineering What's Next",
-  ogDescription: "An independent technology studio building intelligent software, AI-powered products, and digital infrastructure.",
+  ogDescription: companyDescription,
   ogType: "website",
-  twitterCard: "summary_large_image"
+  ogUrl: canonicalUrl,
+  ogImage: socialImageUrl,
+  ogImageAlt: "TARRA Soft — Engineering What's Next",
+  twitterCard: "summary_large_image",
+  twitterTitle: "TARRA Soft — Engineering What's Next",
+  twitterDescription: companyDescription,
+  twitterImage: socialImageUrl
+});
+
+useHead({
+  link: [{ rel: "canonical", href: canonicalUrl }],
+  script: [{
+    type: "application/ld+json",
+    innerHTML: JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${canonicalUrl}#organization`,
+          name: "TARRA Soft",
+          url: canonicalUrl,
+          description: companyDescription
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${canonicalUrl}#website`,
+          name: "TARRA Soft",
+          url: canonicalUrl,
+          publisher: { "@id": `${canonicalUrl}#organization` },
+          inLanguage: "en"
+        }
+      ]
+    })
+  }]
 });
 
 const root = ref<HTMLElement | null>(null);
