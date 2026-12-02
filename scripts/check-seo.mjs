@@ -4,32 +4,61 @@ import { resolve } from "node:path";
 
 const output = resolve(".output/public");
 const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.app").replace(/\/+$/, "");
-const indexHtml = await readFile(resolve(output, "index.html"), "utf8");
+const englishHtml = await readFile(resolve(output, "index.html"), "utf8");
+const indonesianHtml = await readFile(resolve(output, "id/index.html"), "utf8");
+const afterimageHtml = await readFile(resolve(output, "concepts/afterimage/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
-const afterimageHtml = await readFile(resolve(output, "concepts/afterimage/index.html"), "utf8");
-const canonical = new URL("/", `${siteUrl}/`).toString();
-const sitemapUrl = new URL("/sitemap.xml", `${siteUrl}/`).toString();
 
-assert.match(indexHtml, /rel="canonical"/i, "Homepage must render a canonical link");
-assert.match(indexHtml, /index,follow/i, "Production homepage must be indexable");
+function tags(html, selector) {
+  return (html.match(/<link\b[^>]*>/gi) || []).filter((tag) => selector(tag));
+}
+function attribute(tag, name) {
+  return tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1] ?? "";
+}
+function assertLocaleHead(html, { locale, canonicalPath }) {
+  assert.match(html, new RegExp(`<html[^>]*\\blang="${locale}"`, "i"), `HTML lang must be ${locale}`);
+  const canonicalTags = tags(html, (tag) => /\brel="canonical"/i.test(tag));
+  assert.equal(canonicalTags.length, 1, "Each localized homepage must have exactly one canonical");
+  assert.equal(attribute(canonicalTags[0], "href"), new URL(canonicalPath, `${siteUrl}/`).toString());
+  const alternates = tags(html, (tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
+  const actual = alternates.map((tag) => [attribute(tag, "hreflang"), attribute(tag, "href")]).sort();
+  const expected = [
+    ["en", new URL("/", `${siteUrl}/`).toString()],
+    ["id-ID", new URL("/id", `${siteUrl}/`).toString()]
+  ].sort();
+  assert.deepEqual(actual, expected, "Localized pages must emit the same reciprocal hreflang set");
+  assert.match(html, /name="description"/i, "Localized homepage must have a meta description");
+  assert.match(html, /property="og:image"/i, "Localized homepage must have an Open Graph image");
+  assert.match(html, /name="twitter:image"/i, "Localized homepage must have a Twitter image");
+  assert.match(html, /application\/ld\+json/i, "Localized homepage must render JSON-LD");
+}
+
+assertLocaleHead(englishHtml, { locale: "en", canonicalPath: "/" });
+assertLocaleHead(indonesianHtml, { locale: "id-ID", canonicalPath: "/id" });
+assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
+assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
-assert.ok(indexHtml.includes(canonical), `Homepage canonical must be ${canonical}`);
-assert.match(indexHtml, /property="og:image"/i, "Homepage must render an Open Graph image");
-assert.match(indexHtml, /name="twitter:image"/i, "Homepage must render a Twitter image");
-assert.match(indexHtml, /application\/ld\+json/i, "Homepage must render JSON-LD");
+assert.doesNotMatch(afterimageHtml, /hreflang="id-ID"/i, "Afterimage must not claim an Indonesian alternate");
 
-const jsonLdMatch = indexHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
-assert.ok(jsonLdMatch, "A JSON-LD script must be present");
-const structuredData = JSON.parse(jsonLdMatch[1]);
-assert.ok(structuredData["@graph"]?.some((item) => item["@type"] === "Organization" && item.name === "TARRA Soft"));
-assert.ok(structuredData["@graph"]?.some((item) => item["@type"] === "WebSite"));
+for (const html of [englishHtml, indonesianHtml]) {
+  const jsonLdMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+  assert.ok(jsonLdMatch, "A JSON-LD script must be present");
+  const graph = JSON.parse(jsonLdMatch[1])["@graph"] || [];
+  assert.ok(graph.some((item) => item["@type"] === "Organization" && item.name === "TARRA Soft"));
+  assert.ok(graph.some((item) => item["@type"] === "WebSite"));
+  assert.ok(graph.some((item) => item["@type"] === "WebPage" && item.inLanguage === (html === englishHtml ? "en" : "id-ID")));
+}
 
 assert.match(robots, /User-agent:\s*\*/);
 assert.match(robots, /Allow:\s*\//);
-assert.ok(robots.includes(sitemapUrl), "Production robots.txt must declare the sitemap");
-assert.ok(sitemap.includes(canonical), "Production sitemap must contain the homepage canonical");
+assert.ok(robots.includes(new URL("/sitemap.xml", `${siteUrl}/`).toString()));
+assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+assert.ok(sitemap.includes(new URL("/", `${siteUrl}/`).toString()));
+assert.ok(sitemap.includes(new URL("/id", `${siteUrl}/`).toString()));
+assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
+assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
 assert.ok(!sitemap.includes("/concepts/afterimage"), "Noindex concept routes must not appear in the sitemap");
 await access(resolve(output, "og-image.svg"));
 
-console.log("SEO artifact checks passed: canonical, social metadata, JSON-LD, robots, sitemap and OG image.");
+console.log("SEO checks passed: localized canonicals, reciprocal hreflang, metadata, JSON-LD, robots and sitemap.");
