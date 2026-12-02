@@ -5,7 +5,7 @@
 > **Framework:** Nuxt 4 + Vue 3 + Nitro static generation  
 > **Target languages:** English (en) and Bahasa Indonesia (id-ID)  
 > **Research date:** 2026-12-02  
-> **Status:** Repository audit and implementation plan. Planned work below is not claimed to be implemented.
+> **Status:** Core bilingual homepage implementation is in progress on `feat/multilingual-seo`; production deployment and external search-engine verification remain pending.
 
 **Related document:** [Nuxt SEO Roadmap](./SEO_ROADMAP.md) — canonical site identity, general metadata, robots, sitemap, structured data, social cards, Search Console, and SEO CI. This document owns locale architecture, translation coverage, localized routes, hreflang, and language-switching behavior. The two roadmaps are complementary and should be implemented as one coordinated SEO release. The Human / Agent audience switch and localized Agent routes are specified in the [Human / Agent Experience Roadmap](./HUMAN_AGENT_EXPERIENCE_ROADMAP.md); this document remains authoritative for locale routing, translation parity, and hreflang.
 
@@ -30,7 +30,7 @@ The required outcomes are:
 4. Page titles, descriptions, Open Graph metadata, visible copy, navigation labels, accessibility labels, and structured page language are localized.
 5. Visitors can switch language deliberately and remain on the equivalent page where one exists.
 6. Crawlers can discover both language versions without an automatic language redirect.
-7. The sitemap exposes only real, indexable localized routes and includes valid locale alternates through the Nuxt SEO / sitemap integration.
+7. The sitemap exposes only real, indexable localized routes and includes valid reciprocal locale alternates.
 8. Missing translations, incorrect alternate links, duplicated canonicals, untranslated visible copy, and missing prerendered routes are release-blocking defects.
 
 **Do not** solve this by duplicating the current homepage into a second manually maintained page, by placing translations side by side, by changing language only after hydration, or by writing hreflang tags by hand in every page component.
@@ -40,7 +40,7 @@ The required outcomes are:
 - Nuxt 4 native SSR / Nitro prerendering remains responsible for delivering meaningful HTML.
 - **@nuxtjs/i18n** handles locale state, translation loading, route localization, language switching, HTML lang, canonical localization, hreflang, and Open Graph locale metadata.
 - The existing Nuxt SEO plan remains responsible for the verified production site identity and the overall robots / sitemap / structured-data system.
-- The Nuxt Sitemap integration with @nuxtjs/i18n should generate localized sitemap relationships. Do not independently build a second alternate-URL registry unless a future content source requires it.
+- The existing small Nitro sitemap endpoint remains the sitemap owner for the current two-route site and emits the same reciprocal `xhtml:link` locale relationships as the HTML head. Revisit the Nuxt Sitemap module when the site has a larger or content-driven route inventory; do not maintain two competing sitemap generators.
 - Human-reviewed English and Bahasa Indonesia copy is the source of truth. Translation fallback is not a substitute for complete, equivalent public content.
 
 ---
@@ -63,7 +63,7 @@ The audit is based on the current main branch and the current files, not on an a
 | Site URL | Production domain is not confirmed in repository configuration | Do not publish guessed absolute alternate or canonical URLs |
 | Translations | No locale message files or i18n module currently exist | All public copy requires extraction and translation |
 | Hreflang | Not present | Must be generated and validated |
-| Sitemap | Not currently generated | Coordinate localization with the separate Nuxt SEO roadmap |
+| Sitemap | Nitro `/sitemap.xml` endpoint | Extend it with both localized homepage URLs and reciprocal XHTML alternates |
 | CI | Installs dependencies, typechecks, and generates the static site | Add locale coverage, output assertions, and alternate-link validation |
 
 ### Important existing behavior to preserve
@@ -864,3 +864,43 @@ The goal is not simply to add a language toggle. It is to create two credible, i
 ## 14. Change log
 
 - **2026-12-02:** Initial repository audit and comprehensive multilingual SEO roadmap. Defined English / and Bahasa Indonesia /id, prefix_except_default, Nuxt i18n locale-head ownership, reciprocal hreflang, self-canonical policy, localized content and metadata, manual language switching, Afterimage exclusion, sitemap integration, static generation, QA, and CI acceptance criteria.
+
+
+---
+
+## 15. Implementation progress — December 2, 2026
+
+The initial bilingual implementation is being delivered on the feature branch `feat/multilingual-seo`, based on the merged SEO foundation.
+
+### Implemented in the current branch
+
+- [x] Added `@nuxtjs/i18n` v10 configuration with `prefix_except_default`, English default, lazy locale files, explicit `en` / `id-ID` language tags, shared `NUXT_PUBLIC_SITE_URL`, and browser-language redirects disabled.
+- [x] Added semantic English and Bahasa Indonesia message catalogs under `i18n/locales/`.
+- [x] Localized the homepage hero, signal, capabilities, ecosystem/product portfolio, principles, contact section, navigation, and footer using one shared component tree.
+- [x] Added a compact `EN / ID` language switcher in the global header. It uses `useSwitchLocalePath()`, native language names in accessible labels, and an active-route indication.
+- [x] Kept the switcher visible on mobile while preserving the existing compact header layout.
+- [x] Changed brand-home and in-page navigation to remain in the current locale.
+- [x] Kept the English-only Afterimage concept outside localized routing and without an Indonesian hreflang alternate.
+- [x] Added global `useLocaleHead()` integration for HTML language, canonical, hreflang, and Open Graph locale metadata.
+- [x] Localized homepage title, description, Open Graph/X metadata, and WebPage `inLanguage` structured data.
+- [x] Extended the existing Nitro sitemap with both homepage URLs and reciprocal `xhtml:link` alternates.
+- [x] Added message-shape and generated-HTML checks for both locales, plus locale-aware canonical/hreflang/sitemap assertions.
+
+### Deliberate implementation decisions
+
+- Keep the existing Nitro sitemap endpoint rather than adding a second SEO/sitemap module for a two-entry static sitemap. It now emits the standard XHTML alternate relationships. Reconsider the Nuxt Sitemap integration when routes become dynamic or numerous.
+- Keep the language switcher as a compact inline text control in the top-right header, immediately before the primary CTA. It does not use flags, a dropdown, or a new navigation row.
+- Keep Afterimage English-only and excluded from i18n route generation. It remains a visual experiment, not a translated company page.
+- Do not auto-redirect based on browser language or IP. The visitor chooses a language, and each locale has a stable crawlable URL.
+
+### Remaining before merge / production
+
+- [ ] Generate and commit the updated npm lockfile for `@nuxtjs/i18n`; restore deterministic `npm ci` in CI.
+- [ ] Pass typecheck, static generation, SEO artifact checks, and locale-message checks on the final commit.
+- [ ] Inspect the actual generated HTML for `/` and `/id`, including canonical, hreflang, `lang`, metadata and JSON-LD.
+- [ ] Perform desktop/mobile visual QA, including narrow widths, keyboard focus, screen readers, reduced motion, and the WebGL fallback.
+- [ ] Confirm production hostname before publishing absolute canonical/alternate URLs.
+- [ ] Verify deployed routes, sitemap, and Search Console after merge/deployment.
+- [ ] Have a native Indonesian reviewer approve the final copy before enabling indexation.
+
+The current Indonesian text is an editorial first pass, not a claim of native-language review. The feature is not production-ready until the lockfile, CI, visual QA, and editorial checks are complete.
