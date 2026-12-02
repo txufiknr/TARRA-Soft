@@ -1,6 +1,15 @@
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.app";
+const siteIndexable = process.env.NUXT_PUBLIC_SITE_INDEXABLE ?? (process.env.VERCEL_ENV === "production" ? "true" : "false");
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-01",
   devtools: { enabled: false },
+  runtimeConfig: {
+    public: {
+      siteUrl,
+      siteIndexable
+    }
+  },
   css: ["~/assets/css/main.css", "~/assets/css/motion.css"],
   app: {
     head: {
@@ -27,7 +36,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/concepts/afterimage"]
+      routes: ["/", "/concepts/afterimage", "/robots.txt", "/sitemap.xml"]
     }
   },
   typescript: { strict: true, typeCheck: true }
