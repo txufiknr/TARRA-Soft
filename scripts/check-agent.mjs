@@ -34,6 +34,9 @@ function assertAgent(html, { lang, path, bodyText, humanHref, agentHref }) {
   assert.equal((html.match(/<h1\b/gi) || []).length, 1, "Agent page must have one H1");
   assert.match(html, /aria-label="(?:Choose audience view|Pilih tampilan audiens)"/i);
   assert.match(html, /aria-current="page"/i);
+  assert.ok(html.includes('hreflang="en"'), "English locale link must be present");
+  assert.ok(html.includes('hreflang="id-ID"'), "Indonesian locale link must be present");
+  assert.ok(html.includes(humanHref), "Locale switch must preserve Agent mode when moving to Human");
   assert.ok(html.includes(humanHref), "Human audience link must point to the same locale homepage");
   assert.ok(html.includes(agentHref), "Agent audience link must point to the same locale Agent route");
   assert.ok(html.includes("github.com/txufiknr/TARRA-Soft"), "Official company repository link must be present");
