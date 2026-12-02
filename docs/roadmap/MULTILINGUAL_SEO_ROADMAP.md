@@ -16,7 +16,7 @@
 | Status | Work items |
 |---|---|
 | **Done** | `@nuxtjs/i18n` v10; `/` and `/id`; lazy bilingual catalogs; localized homepage copy and metadata; accessible `EN / ID` selector; locale-aware navigation; `lang`, self-canonical, hreflang and Open Graph locale metadata; reciprocal sitemap alternates; Afterimage exclusion; static generation and CI assertions. PR #4 is merged into `main`. |
-| **In progress** | PR #5 adds `/agent` and `/id/agent` as noindex audience routes and preserves locale across audience mode; this is deliberately outside the indexable hreflang set. |
+| **In progress** | PR #5 implements `/agent` and `/id/agent`, including locale-preserving audience/language navigation and exclusion from the indexable hreflang set; CI is green and the PR awaits review/merge. |
 | **Pending** | Native Indonesian copy review; real-device and accessibility QA (keyboard, screen reader, reduced motion, WebGL fallback); confirm production hostname; deploy and inspect both locales in Search Console; monitor locale indexing and search performance. |
 
 ## 1. Executive recommendation
