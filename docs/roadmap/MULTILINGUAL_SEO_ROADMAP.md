@@ -895,7 +895,7 @@ The initial bilingual implementation is being delivered on the feature branch `f
 
 ### Remaining before merge / production
 
-- [ ] Generate and commit the updated npm lockfile for `@nuxtjs/i18n`; restore deterministic `npm ci` in CI.
+- [x] Generated and committed the npm lockfile for `@nuxtjs/i18n` v10.7.0; restored deterministic `npm ci` in CI.
 - [ ] Pass typecheck, static generation, SEO artifact checks, and locale-message checks on the final commit.
 - [ ] Inspect the actual generated HTML for `/` and `/id`, including canonical, hreflang, `lang`, metadata and JSON-LD.
 - [ ] Perform desktop/mobile visual QA, including narrow widths, keyboard focus, screen readers, reduced motion, and the WebGL fallback.
@@ -903,4 +903,4 @@ The initial bilingual implementation is being delivered on the feature branch `f
 - [ ] Verify deployed routes, sitemap, and Search Console after merge/deployment.
 - [ ] Have a native Indonesian reviewer approve the final copy before enabling indexation.
 
-Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The feature is not production-ready until the lockfile, CI, visual QA, and editorial checks are complete.
+Nuxt i18n's generated alternate set includes `en`, `id`, `id-ID`, and `x-default`; the custom sitemap mirrors this exact set. The current Indonesian text is an editorial first pass, not a claim of native-language review. The committed lockfile pins the resolved Nuxt i18n module version and CI has been restored to `npm ci`. The feature is not production-ready until the lockfile, CI, visual QA, and editorial checks are complete.
