@@ -2,9 +2,10 @@
 import SiteHeader from "~/components/layout/SiteHeader.vue";
 import SiteFooter from "~/components/sections/SiteFooter.vue";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const canonicalUrl = useCanonicalUrl();
+const socialImageUrl = useCanonicalUrl(locale.value === "id" ? "/og-image-id.svg" : "/og-image.svg");
 
 useSeoMeta({
   title: () => t("seo.agent.title"),
@@ -14,7 +15,12 @@ useSeoMeta({
   ogDescription: () => t("seo.agent.description"),
   ogType: "website",
   ogUrl: () => canonicalUrl,
-  twitterCard: "summary"
+  ogImage: socialImageUrl,
+  ogImageAlt: () => t("seo.home.ogImageAlt"),
+  twitterCard: "summary_large_image",
+  twitterTitle: () => t("seo.agent.title"),
+  twitterDescription: () => t("seo.agent.description"),
+  twitterImage: socialImageUrl
 });
 
 // The page deliberately reuses the existing company identity and does not
