@@ -9,7 +9,7 @@ const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
 
 function assertAgent(html, { lang, bodyText }) {
-  assert.match(html, new RegExp(\`<html[^>]*\\\\blang="\${lang}"\`, "i"));
+  assert.match(html, new RegExp('<html[^>]*\\blang="' + lang + '"', "i"));
   assert.match(html, /<meta[^>]+name="robots"[^>]+content="noindex,follow"/i);
   assert.match(html, /<link[^>]+rel="canonical"/i, "Agent page must retain its own canonical URL");
   assert.ok(html.includes(bodyText), "Agent core content must be server-rendered");
