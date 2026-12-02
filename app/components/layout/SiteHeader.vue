@@ -2,7 +2,7 @@
 import BrandMark from "~/components/brand/BrandMark.vue";
 import { onBeforeUnmount, onMounted, ref, computed } from "vue";
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 const isScrolled = ref(false);
