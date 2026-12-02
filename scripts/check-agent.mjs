@@ -20,7 +20,7 @@ function tags(html, selector) {
 function attr(tag, name) {
   return tag.match(new RegExp("(?:^|\\s)" + name + '="([^"]*)"', "i"))?.[1] ?? "";
 }
-function assertAgent(html, { lang, path, bodyText, humanHref, agentHref }) {
+function assertAgent(html, { lang, path, bodyText, humanHref, agentHref, otherLocaleHref }) {
   assert.match(html, new RegExp('<html[^>]*\\blang="' + lang + '"', "i"));
   const robotsTags = html.match(/<meta\b[^>]*name="robots"[^>]*>/gi) || [];
   assert.equal(robotsTags.length, 1, "Agent page must emit exactly one robots directive");
@@ -36,20 +36,20 @@ function assertAgent(html, { lang, path, bodyText, humanHref, agentHref }) {
   assert.match(html, /aria-current="page"/i);
   assert.ok(html.includes('hreflang="en"'), "English locale link must be present");
   assert.ok(html.includes('hreflang="id-ID"'), "Indonesian locale link must be present");
-  assert.ok(html.includes(humanHref), "Locale switch must preserve Agent mode when moving to Human");
   assert.ok(html.includes(humanHref), "Human audience link must point to the same locale homepage");
   assert.ok(html.includes(agentHref), "Agent audience link must point to the same locale Agent route");
+  assert.ok(html.includes(otherLocaleHref), "Language switch must preserve Agent mode across locales");
   assert.ok(html.includes("github.com/txufiknr/TARRA-Soft"), "Official company repository link must be present");
   assert.ok(html.includes("app.tarrapos.id/login"), "TarraPOS link must match the company homepage destination");
   for (const appId of ["com.tarra.tasbih", "com.tarra.muslimdigest", "com.tarra.alquran", "com.tarra.zakat"]) {
     assert.ok(html.includes(appId), "Product links must match the destinations published on the Human homepage");
   }
-  assert.doesNotMatch(html, /VERIFIED_|\\[CONFIRM/i, "No draft placeholders may be published");
+  assert.doesNotMatch(html, /VERIFIED_|CONFIRM CURRENT/i, "No draft placeholders may be published");
   assert.doesNotMatch(html, /<canvas\b/i, "Agent route must not render the WebGL scene");
 }
 
-assertAgent(en, { lang: "en", path: "/agent", bodyText: "An independent technology studio building intelligent software", humanHref: 'href="/"', agentHref: 'href="/agent"' });
-assertAgent(id, { lang: "id-ID", path: "/id/agent", bodyText: "Studio teknologi independen yang membangun perangkat lunak cerdas", humanHref: 'href="/id"', agentHref: 'href="/id/agent"' });
+assertAgent(en, { lang: "en", path: "/agent", bodyText: "An independent technology studio building intelligent software", humanHref: 'href="/"', agentHref: 'href="/agent"', otherLocaleHref: 'href="/id/agent"' });
+assertAgent(id, { lang: "id-ID", path: "/id/agent", bodyText: "Studio teknologi independen yang membangun perangkat lunak cerdas", humanHref: 'href="/id"', agentHref: 'href="/id/agent"', otherLocaleHref: 'href="/agent"' });
 
 assert.match(robots, /User-agent:\s*\*/i);
 assert.match(robots, /Allow:\s*\//i);
