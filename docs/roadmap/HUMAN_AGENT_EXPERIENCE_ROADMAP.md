@@ -20,7 +20,7 @@ This roadmap owns the Human / Agent audience-mode experience and the factual con
 | Status | Work items |
 |---|---|
 | **Done** | Shared Human / Agent route switch; Human remains the default; `/agent` and `/id/agent`; bilingual server-rendered company brief; shared header/footer; compact segmented switch; self-canonical `noindex,follow`; Agent routes excluded from hreflang and sitemap; Nitro prerendering; CI assertions; public company-facts inventory. All implementation is on PR #5. |
-| **In progress** | PR #5 is ready for review and merge; the latest head passes all CI stages. External destination verification and human release checks remain open. |
+| **In progress** | PR #5 is ready for review and merge; the latest code-bearing head passes all CI stages. Subsequent changes to roadmap/README formatting do not alter application or test code. External destination verification and human release checks remain open. |
 | **Pending** | Browser screenshot QA and real-device layout checks; keyboard/screen-reader/reduced-motion review; native Indonesian editorial approval; content-owner approval of public positioning and product destinations; production-domain and deployment verification. |
 
 ## 1. Executive recommendation
@@ -840,7 +840,7 @@ Do not build an agent chat widget, MCP server, API, or authenticated portal as p
 
 ## Implementation status — 2026-12-02
 
-The implementation is available in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The current PR head `0d3e0e0be53c1acf9fc50da0d84d569b1b59717c` passes typecheck, static generation, SEO validation, translation parity, and the strengthened Agent-route checks in [CI run #46809186237](https://github.com/txufiknr/TARRA-Soft/actions/runs/46809186237).
+The implementation is available in [PR #5](https://github.com/txufiknr/TARRA-Soft/pull/5). The latest code-bearing PR head `0d3e0e0be53c1acf9fc50da0d84d569b1b59717c` passed typecheck, static generation, SEO validation, translation parity, and the strengthened Agent-route checks in [CI run #46809186237](https://github.com/txufiknr/TARRA-Soft/actions/runs/46809186237). Later commits only refreshed documentation.
 
 Implemented on `feat/human-agent-experience`:
 
