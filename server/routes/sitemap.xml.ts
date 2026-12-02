@@ -1,4 +1,7 @@
-const INDEXABLE_PATHS = ["/"] as const;
+const INDEXABLE_LOCALES = [
+  { code: "en", language: "en", path: "/" },
+  { code: "id", language: "id-ID", path: "/id" }
+] as const;
 
 function escapeXml(value: string): string {
   return value
@@ -12,13 +15,26 @@ function escapeXml(value: string): string {
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event);
   const siteUrl = String(config.public.siteUrl).replace(/\/+$/, "");
-  const urls = String(config.public.siteIndexable) === "true"
-    ? INDEXABLE_PATHS.map((path) => `  <url><loc>${escapeXml(new URL(path, `${siteUrl}/`).toString())}</loc></url>`)
+  const indexable = String(config.public.siteIndexable) === "true";
+  const urls = indexable
+    ? INDEXABLE_LOCALES.map(({ path }) => {
+        const loc = escapeXml(new URL(path, `${siteUrl}/`).toString());
+        const alternates = INDEXABLE_LOCALES.map(({ language, path: alternatePath }) => {
+          const href = escapeXml(new URL(alternatePath, `${siteUrl}/`).toString());
+          return `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`;
+        });
+        return [
+          "  <url>",
+          `    <loc>${loc}</loc>`,
+          ...alternates,
+          "  </url>"
+        ].join("\n");
+      })
     : [];
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
     "</urlset>"
   ].join("\n");
