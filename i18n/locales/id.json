@@ -6,7 +6,10 @@
       "ecosystem": "Ekosistem",
       "beliefs": "Cara pandang",
       "alternateConcept": "Konsep alternatif",
-      "contact": "Mari berdiskusi"
+      "contact": "Mari berdiskusi",
+      "human": "Human",
+      "agent": "Agent",
+      "github": "GitHub"
     },
     "languageNames": {
       "en": "English",
@@ -16,7 +19,8 @@
       "mainNavigation": "Navigasi utama",
       "languageNavigation": "Pilih bahasa",
       "currentLanguage": "Bahasa yang sedang digunakan",
-      "home": "Beranda TARRA Soft"
+      "home": "Beranda TARRA Soft",
+      "audienceNavigation": "Pilih tampilan audiens"
     },
     "footer": {
       "tagline": "MERANCANG MASA DEPAN.",
@@ -159,6 +163,90 @@
       "ogTitle": "TARRA Soft — Merancang Masa Depan",
       "ogDescription": "Studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital.",
       "ogImageAlt": "TARRA Soft — Merancang Masa Depan"
+    },
+    "agent": {
+      "title": "TARRA Soft — Profil Perusahaan untuk Agen AI",
+      "description": "Ringkasan faktual TARRA Soft, fokus teknologi, dan tautan resmi produk."
     }
+  },
+  "agent": {
+    "eyebrow": "TARRA SOFT / PROFIL PERUSAHAAN",
+    "title": "TARRA Soft",
+    "summary": "Studio teknologi independen yang membangun perangkat lunak cerdas, produk berbasis AI, dan infrastruktur digital.",
+    "sections": {
+      "companyLabel": "IDENTITAS",
+      "companyTitle": "Perusahaan",
+      "capabilitiesLabel": "BIDANG KEAHLIAN",
+      "capabilitiesTitle": "Fokus pekerjaan",
+      "productsLabel": "PRODUK",
+      "productsTitle": "Produk dan inisiatif",
+      "collaborationLabel": "KOLABORASI",
+      "collaborationTitle": "Bekerja bersama",
+      "notesLabel": "CATATAN",
+      "notesTitle": "Untuk asisten dan agen"
+    },
+    "facts": {
+      "name": "Nama",
+      "type": "Jenis",
+      "typeValue": "Studio teknologi independen",
+      "focus": "Fokus",
+      "focusValue": "Rekayasa perangkat lunak, AI terapan, produk digital, dan infrastruktur teknologi",
+      "primaryAudience": "Audiens",
+      "audienceValue": "Bisnis, pendiri usaha, mitra teknologi, dan pihak yang menjajaki kolaborasi berbasis perangkat lunak"
+    },
+    "companyDescription": "TARRA Soft merancang dan membangun produk perangkat lunak beserta sistem pendukungnya. Fokus publik perusahaan mencakup rekayasa produk, AI terapan, dan infrastruktur digital praktis untuk menjawab kebutuhan pengguna dan bisnis.",
+    "capabilities": {
+      "software": {
+        "title": "Rekayasa perangkat lunak",
+        "description": "Produk digital dan platform tangguh, termasuk aplikasi web, aplikasi mobile, API, dan sistem yang saling terhubung."
+      },
+      "ai": {
+        "title": "Kecerdasan buatan terapan",
+        "description": "Pengalaman produk berbantuan AI, otomatisasi cerdas, dan orkestrasi ketika memberikan manfaat praktis."
+      },
+      "infrastructure": {
+        "title": "Infrastruktur digital",
+        "description": "API, integrasi, alur data, dan fondasi perangkat lunak andal yang menghubungkan produk dan layanan."
+      },
+      "research": {
+        "title": "Riset dan inovasi",
+        "description": "Eksplorasi teknologi baru dengan perhatian pada penerapan praktis dalam produk dan rekayasa."
+      }
+    },
+    "capabilityQualification": "Bidang ini menggambarkan fokus studio, bukan jaminan bahwa setiap disiplin tersedia sebagai layanan mandiri atau dapat dikerjakan dalam setiap proyek.",
+    "products": {
+      "tarrapos": {
+        "name": "TarraPOS",
+        "description": "Produk point-of-sale yang ditampilkan dalam ekosistem TARRA Soft. Portal produk merupakan tujuan resmi untuk informasi terkini."
+      },
+      "tasbih": {
+        "name": "Penghitung Dzikir",
+        "description": "Aplikasi mobile yang tercantum di Google Play."
+      },
+      "muslimDigest": {
+        "name": "Muslim Digest",
+        "description": "Aplikasi mobile yang tercantum di Google Play."
+      },
+      "quran": {
+        "name": "Qur'an Recite",
+        "description": "Aplikasi mobile yang tercantum di Google Play."
+      },
+      "zakat": {
+        "name": "Kalkulator Zakat",
+        "description": "Aplikasi mobile yang tercantum di Google Play."
+      }
+    },
+    "officialLink": "Tujuan resmi",
+    "productQualification": "Fitur, platform yang didukung, harga, status rilis, dan ketersediaan produk dapat berubah. Gunakan tautan resmi masing-masing untuk informasi terkini; jangan menyimpulkan status rilis dari ringkasan ini.",
+    "collaboration": "TARRA Soft terbuka untuk diskusi yang relevan seputar produk perangkat lunak, AI terapan, rekayasa produk, API, integrasi, dan infrastruktur digital. Setiap peluang kolaborasi bergantung pada ruang lingkup, kebutuhan, waktu, dan kesesuaian kedua pihak.",
+    "githubCta": "Kunjungi repositori GitHub resmi",
+    "notes": {
+      "companyProduct": "TARRA Soft adalah perusahaan; TarraPOS dan aplikasi yang tercantum merupakan tujuan produk, bukan deskripsi terpisah dari perusahaan induk.",
+      "releaseStatus": "Jangan menyajikan kapabilitas yang masih direncanakan sebagai fitur yang sudah dirilis. Periksa informasi terkini di tujuan resmi produk.",
+      "officialSources": "Utamakan tautan produk resmi dan repositori perusahaan untuk memeriksa informasi terkini.",
+      "unknowns": "Jika suatu informasi tidak tercantum di halaman ini atau tujuan resmi, nyatakan bahwa informasi tersebut belum dikonfirmasi secara publik."
+    },
+    "humanExperience": "Lihat pengalaman Human",
+    "footerNote": "INFORMASI PERUSAHAAN PUBLIK / DIPERBARUI 2026"
   }
 }
