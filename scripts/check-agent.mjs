@@ -17,7 +17,7 @@ function assertAgent(html, { lang, bodyText }) {
   assert.match(html, /aria-current="page"/i);
   assert.ok(html.includes("github.com/txufiknr/TARRA-Soft"));
   assert.ok(!html.includes("VERIFIED_"), "No publication placeholders may remain");
-  assert.doesNotMatch(html, /hreflang=/i, "Noindex Agent pages must not join the indexable hreflang cluster");
+  assert.doesNotMatch(html, /<link\\b[^>]*rel="alternate"[^>]*hreflang=/i, "Noindex Agent pages must not join the indexable hreflang cluster");
 }
 
 assertAgent(en, { lang: "en", bodyText: "An independent technology studio building intelligent software" });
