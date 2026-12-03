@@ -1,8 +1,14 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
-const tokens = readFileSync("app/assets/css/tokens.css", "utf8");
-const english = JSON.parse(readFileSync("i18n/locales/en.json", "utf8"));
-const indonesian = JSON.parse(readFileSync("i18n/locales/id.json", "utf8"));
+const read = (path) => readFileSync(path, "utf8");
+const tokens = read("app/assets/css/tokens.css");
+const base = read("app/assets/css/base.css");
+const overrides = read("app/assets/css/theme-overrides.css");
+const nuxt = read("nuxt.config.ts");
+const switcher = read("app/components/layout/ThemeSwitcher.vue");
+const scene = read("app/components/scenes/HeroVisualScene.vue");
+const english = JSON.parse(read("i18n/locales/en.json"));
+const indonesian = JSON.parse(read("i18n/locales/id.json"));
 
 const required = [
   "--color-canvas", "--color-canvas-raised", "--color-surface", "--color-surface-raised",
@@ -11,15 +17,33 @@ const required = [
   "--color-selection-background", "--color-selection-foreground", "--color-success",
   "--color-warning", "--color-danger", "--color-info", "--scene-particle", "--scene-grid"
 ];
-
-const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
-const missing = required.filter((token) => !lightBlock.includes(token));
-if (missing.length) {
-  console.error("Light theme is missing semantic tokens:", missing.join(", "));
-  process.exitCode = 1;
+const darkBlock = tokens.match(/:root\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] ?? "";
+const lightBlock = tokens.match(/:root\\[data-theme="light"\\]\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] ?? "";
+for (const [name, block] of [["dark", darkBlock], ["light", lightBlock]]) {
+  const missing = required.filter((token) => !block.includes(token));
+  if (missing.length) {
+    console.error(`${name} theme is missing semantic tokens:`, missing.join(", "));
+    process.exitCode = 1;
+  }
 }
 if (!tokens.includes(':root[data-theme="dark"]')) {
   console.error("Explicit dark theme selector is missing.");
+  process.exitCode = 1;
+}
+if (!nuxt.includes("theme-preference-bootstrap") || !nuxt.includes("tarra-theme-preference")) {
+  console.error("Pre-paint theme preference bootstrap is missing.");
+  process.exitCode = 1;
+}
+if (!base.includes("prefers-reduced-motion") || !overrides.includes("prefers-reduced-motion")) {
+  console.error("Reduced-motion theme transition fallback is missing.");
+  process.exitCode = 1;
+}
+if (!switcher.includes("startViewTransition") || !switcher.includes("cyclePreference")) {
+  console.error("Theme switcher transition or preference cycle is missing.");
+  process.exitCode = 1;
+}
+if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.includes('window.removeEventListener("tarra-theme-change"')) {
+  console.error("Hero scene theme listener is missing or not cleaned up.");
   process.exitCode = 1;
 }
 if (!english.site?.theme || !indonesian.site?.theme) {
@@ -32,4 +56,25 @@ for (const key of ["system", "light", "dark", "nextSystem", "nextLight", "nextDa
     process.exitCode = 1;
   }
 }
-if (!process.exitCode) console.log(`Theme contract verified: ${required.length} semantic tokens and EN/ID labels.`);
+
+const generatedRoutes = [
+  ".output/public/index.html",
+  ".output/public/id/index.html",
+  ".output/public/agent/index.html",
+  ".output/public/id/agent/index.html",
+  ".output/public/concepts/afterimage/index.html",
+  ".output/public/privacy/dhikr-counter/index.html",
+  ".output/public/terms/dhikr-counter/index.html"
+];
+for (const route of generatedRoutes) {
+  if (!existsSync(route)) {
+    console.error(`Expected prerendered route is missing: ${route}`);
+    process.exitCode = 1;
+    continue;
+  }
+  if (!read(route).includes("tarra-theme-preference")) {
+    console.error(`Theme bootstrap is missing from generated route: ${route}`);
+    process.exitCode = 1;
+  }
+}
+if (!process.exitCode) console.log(`Theme contract verified: ${required.length} tokens in both palettes, preference bootstrap, scene lifecycle, reduced motion, EN/ID labels, and ${generatedRoutes.length} prerendered routes.`);
