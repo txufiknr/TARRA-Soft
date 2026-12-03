@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
       <ThemeSwitcher />
       <LanguageSwitcher />
       <a v-if="!isAgentMode" class="header-cta header-control header-control-cta" href="#contact">{{ t("site.navigation.contact") }} <span aria-hidden="true">↗</span></a>
-      <a v-else class="header-cta" href="https://github.com/txufiknr/TARRA-Soft" target="_blank" rel="noopener noreferrer">{{ t("site.navigation.github") }} <span aria-hidden="true">↗</span></a>
+      <a v-else class="header-cta header-control header-control-cta" href="https://github.com/txufiknr/TARRA-Soft" target="_blank" rel="noopener noreferrer">{{ t("site.navigation.github") }} <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 </template>
