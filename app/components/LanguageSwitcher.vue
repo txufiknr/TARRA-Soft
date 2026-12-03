@@ -5,7 +5,7 @@ const route = useRoute();
 </script>
 
 <template>
-  <nav class="language-switcher" :aria-label="t('site.accessibility.languageNavigation')">
+  <nav class="language-switcher header-control header-control-segmented" :aria-label="t('site.accessibility.languageNavigation')">
     <NuxtLink
       :to="{ path: switchLocalePath('en'), hash: route.hash }"
       :aria-current="locale === 'en' ? 'page' : undefined"
