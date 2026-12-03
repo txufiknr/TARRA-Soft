@@ -17,8 +17,8 @@ const required = [
   "--color-selection-background", "--color-selection-foreground", "--color-success",
   "--color-warning", "--color-danger", "--color-info", "--scene-particle", "--scene-grid"
 ];
-const darkBlock = tokens.match(/:root\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] ?? "";
-const lightBlock = tokens.match(/:root\\[data-theme="light"\\]\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] ?? "";
+const darkBlock = tokens.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 for (const [name, block] of [["dark", darkBlock], ["light", lightBlock]]) {
   const missing = required.filter((token) => !block.includes(token));
   if (missing.length) {
