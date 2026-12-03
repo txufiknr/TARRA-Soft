@@ -224,7 +224,7 @@ The desktop header contains:
    - EN / ID language selector.
    - Contextual primary CTA.
 
-The right-side controls share a visual language, while the CTA remains the strongest action.
+The right-side controls share a visual language, while the CTA remains the strongest action. Human / Agent, theme and language controls stay visually quiet at rest: their 1px border is transparent until hover or keyboard focus, when a restrained boundary and soft surface tint fade in.
 
 ### 7.2 Unified right-side controls
 
@@ -234,27 +234,29 @@ The Human / Agent switch, theme switcher, language selector and CTA follow one g
 |---|---|
 | Desktop control height | 40px |
 | Compact viewport control height | 38px at the narrowest breakpoint |
-| Border | 1px semantic border |
+| Border | 1px reserved border; transparent at rest, revealed on interaction for Human / Agent, theme and language controls |
 | Outer radius | 6px |
 | Typography | DM Mono, 500 weight, 9px, uppercase, compact tracking |
 | Desktop gap | 8px |
 | Mobile gap | 6px |
 | Focus | Visible semantic focus outline |
-| Motion | Short color, border and background transitions |
+| Motion | 180ms color, border and background transitions; border fades in on hover/focus |
 
 Individual controls may have different internal layouts, but their outer dimensions, type treatment, border weight and corner geometry should feel related.
 
 #### Human / Agent
 
 - Treat it as a segmented navigation control.
-- Keep both options inside one thin bordered container.
-- Indicate the current route with a quiet accent-soft surface and primary text.
+- Keep both options inside one shared segmented container with a reserved 1px border.
+- Keep the outer border transparent at rest; fade in the semantic border and a subtle accent-soft surface tint on hover or keyboard focus.
+- Indicate the current route with accent text rather than a permanently filled segment, so the control does not read as a boxed widget when idle.
 - Keep the slash separator low contrast.
 - Preserve real links and route semantics; do not implement navigation as inert text.
 
 #### Theme switcher
 
-- Use the same outer height, border, radius and type treatment.
+- Use the same outer height, reserved border, radius and type treatment.
+- Keep the border transparent and background clear at rest; reveal the border and a restrained surface tint on hover or keyboard focus.
 - Keep the icon simple and consistent with the site's thin-line visual language.
 - Pair the icon with the current preference label where space permits.
 - On narrow screens, the label may be hidden while the button retains its hit area and accessible name.
@@ -262,9 +264,10 @@ Individual controls may have different internal layouts, but their outer dimensi
 
 #### Language selector
 
-- EN / ID must sit inside its own thin bordered container, matching the other controls.
+- EN / ID must sit inside its own shared segmented container, matching the other controls.
+- Keep the outer border transparent at rest; reveal it with a restrained background tint on hover or keyboard focus.
 - Treat it as a segmented selector, not two floating text links.
-- Show the active locale with the same restrained accent-soft state.
+- Show the active locale with accent text rather than a permanently filled segment.
 - Keep locale navigation as real links and preserve the current route/hash where supported.
 - Provide an accessible navigation label and language names.
 
@@ -560,8 +563,9 @@ Use this checklist for meaningful visual or interaction changes.
 
 ### Navigation and controls
 - [ ] Human / Agent, theme, language and CTA share the same geometry.
-- [ ] EN / ID has its own thin bordered segmented container.
-- [ ] Active states are clear and consistent.
+- [ ] EN / ID has its own segmented container with a transparent idle border.
+- [ ] Human / Agent, theme and language borders fade in on hover and keyboard focus without layout shift.
+- [ ] Active states are clear and consistent without permanent outer boxes or filled segments.
 - [ ] Controls have visible hover, active and keyboard-focus states.
 - [ ] Labels do not clip or overlap at compact widths.
 - [ ] Header remains usable on both homepage and Agent routes.
