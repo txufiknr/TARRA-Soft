@@ -73,3 +73,29 @@ html[data-theme-transition="active"] .product-feature{transition:background-colo
 html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:9999;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(112,91,255,.055) 4px,transparent 5px);mix-blend-mode:soft-light;animation:theme-signal-scan .48s steps(2,end) both}
 @keyframes theme-signal-scan{0%{opacity:0;transform:translateY(-5px)}24%{opacity:.85}68%{opacity:.35;transform:translateY(2px)}100%{opacity:0;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}html[data-theme-transition="active"]::after{display:none}}
+
+/* Agent brief */
+:root[data-theme="light"] .agent-page{background:var(--color-canvas);color:var(--color-text-primary)}
+:root[data-theme="light"] .agent-page-header,:root[data-theme="light"] .agent-document section,:root[data-theme="light"] .agent-page-footer{border-color:var(--color-border)}
+:root[data-theme="light"] .agent-eyebrow,:root[data-theme="light"] .agent-index,:root[data-theme="light"] .agent-facts dt{color:var(--color-text-muted)}
+:root[data-theme="light"] .agent-lede,:root[data-theme="light"] .agent-document p,:root[data-theme="light"] .agent-document dd,:root[data-theme="light"] .agent-notes,:root[data-theme="light"] .agent-capabilities p,:root[data-theme="light"] .agent-products p{color:var(--color-text-secondary)}
+:root[data-theme="light"] .agent-document h2,:root[data-theme="light"] .agent-document h3,:root[data-theme="light"] .agent-facts dd{color:var(--color-text-primary)}
+:root[data-theme="light"] .agent-facts>div,:root[data-theme="light"] .agent-capabilities li,:root[data-theme="light"] .agent-products li{background:var(--color-surface);border-color:var(--color-border)}
+:root[data-theme="light"] .agent-products a,:root[data-theme="light"] .agent-primary-link,:root[data-theme="light"] .agent-page-footer>a{color:var(--color-accent-primary)}
+:root[data-theme="light"] .audience-switch a{color:var(--color-text-muted)}
+:root[data-theme="light"] .audience-switch a:hover,:root[data-theme="light"] .audience-switch a:focus-visible,:root[data-theme="light"] .audience-switch a[aria-current="page"]{color:var(--color-text-primary)}
+:root[data-theme="light"] .audience-switch-divider{color:var(--color-border-strong)}
+/* Alternate concept route — preserve its editorial character while using the active canvas. */
+:root[data-theme="light"] .afterimage-page,:root[data-theme="light"] .afterimage-hero,:root[data-theme="light"] .afterimage-work{background-color:var(--color-canvas);color:var(--color-text-primary)}
+:root[data-theme="light"] .afterimage-header,:root[data-theme="light"] .afterimage-footer{border-color:var(--color-border);color:var(--color-text-muted)}
+:root[data-theme="light"] .afterimage-header>span,:root[data-theme="light"] .afterimage-kicker,:root[data-theme="light"] .afterimage-section-label,:root[data-theme="light"] .afterimage-bottom p{color:var(--color-text-muted)}
+:root[data-theme="light"] .afterimage-back,:root[data-theme="light"] .afterimage-bottom a,:root[data-theme="light"] .afterimage-footer a{color:var(--color-accent-primary)}
+:root[data-theme="light"] .afterimage-capabilities article{border-color:var(--color-border);background:var(--color-surface)}
+:root[data-theme="light"] .afterimage-capabilities p,:root[data-theme="light"] .afterimage-statement p{color:var(--color-text-secondary)}
+:root[data-theme="light"] .afterimage-capabilities h3,:root[data-theme="light"] .afterimage-practice h2,:root[data-theme="light"] .afterimage-statement p{color:var(--color-text-primary)}
+/* App tiles and belief rows */
+:root[data-theme="light"] .belief-list article{border-color:var(--color-border)}
+:root[data-theme="light"] .belief-list h3,:root[data-theme="light"] .product-app-content h3{color:var(--color-text-primary)}
+:root[data-theme="light"] .belief-list p,:root[data-theme="light"] .product-app-content p{color:var(--color-text-secondary)}
+:root[data-theme="light"] .product-app-card{border-color:var(--color-border);background:var(--color-surface)}
+:root[data-theme="light"] .product-app-backdrop::after{background:linear-gradient(to top,rgba(246,247,251,.94),rgba(246,247,251,.04))}
