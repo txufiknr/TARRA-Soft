@@ -17,6 +17,7 @@ defineProps<{
       </NuxtLink>
       <div class="legal-nav-meta">
         <span>DOCUMENTS / DHIKR COUNTER</span>
+        <ThemeSwitcher />
         <NuxtLink to="/">Back to TARRA Soft <span aria-hidden="true">↗</span></NuxtLink>
       </div>
     </header>
@@ -66,7 +67,7 @@ defineProps<{
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
+  border-bottom: 1px solid var(--color-border);
 }
 .legal-brand :deep(.brand-symbol) { width: 35px; height: 35px; }
 .legal-brand :deep(.brand-wordmark) { font-size: 18px; }
@@ -74,16 +75,16 @@ defineProps<{
   display: flex;
   align-items: center;
   gap: 28px;
-  color: #817b8d;
+  color: var(--color-text-muted);
   font: 500 9px/1.5 var(--font-mono);
   letter-spacing: .09em;
 }
-.legal-nav-meta > span { color: #8d7db6; }
+.legal-nav-meta > span { color: var(--color-accent-primary); }
 .legal-nav-meta a, .legal-footer > a:last-child {
-  color: #c4b8ef;
+  color: var(--color-link);
   transition: color .2s ease;
 }
-.legal-nav-meta a:hover, .legal-footer > a:last-child:hover { color: #fff; }
+.legal-nav-meta a:hover, .legal-footer > a:last-child:hover { color: var(--color-link-hover); }
 .legal-main {
   width: min(820px, 100%);
   margin: 0 auto;
@@ -91,11 +92,11 @@ defineProps<{
 }
 .legal-heading {
   padding-bottom: 42px;
-  border-bottom: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid var(--color-border);
 }
 .legal-eyebrow {
   margin: 0 0 21px;
-  color: #a58ce9;
+  color: var(--color-accent-primary);
   font: 500 9px/1.6 var(--font-mono);
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -109,7 +110,7 @@ defineProps<{
 .legal-description {
   max-width: 650px;
   margin: 22px 0 0;
-  color: #aaa6b4;
+  color: var(--color-text-secondary);
   font-size: clamp(14px, 1.8vw, 17px);
   line-height: 1.8;
 }
@@ -121,38 +122,38 @@ defineProps<{
 }
 .legal-meta > div { display: grid; gap: 7px; }
 .legal-meta span {
-  color: #777382;
+  color: var(--color-text-muted);
   font: 500 8px/1.4 var(--font-mono);
   letter-spacing: .11em;
 }
 .legal-meta time, .legal-meta code {
-  color: #e5e1ed;
+  color: var(--color-text-primary);
   font: 500 11px/1.5 var(--font-mono);
 }
 .legal-article {
   padding-top: 34px;
-  color: #aaa6b4;
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
 .legal-article :deep(.legal-bismillah) {
   margin: 0 0 18px;
-  color: #d8cafa;
+  color: var(--color-link);
   font-style: italic;
 }
 .legal-article :deep(p) { margin: 0 0 16px; }
 .legal-article :deep(h2) {
   margin: 48px 0 18px;
   padding-top: 23px;
-  border-top: 1px solid rgba(255,255,255,.1);
-  color: #f3f0fa;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-primary);
   font: 600 clamp(21px, 3vw, 27px)/1.25 var(--font-display);
   letter-spacing: -.035em;
 }
 .legal-article :deep(h3) {
   margin: 27px 0 10px;
-  color: #e4def2;
+  color: var(--color-text-primary);
   font: 600 15px/1.45 var(--font-display);
   letter-spacing: -.015em;
 }
@@ -161,28 +162,28 @@ defineProps<{
   padding-left: 22px;
 }
 .legal-article :deep(li) { padding: 3px 0 5px 4px; }
-.legal-article :deep(li::marker) { color: #9c7ce8; }
+.legal-article :deep(li::marker) { color: var(--color-accent-primary); }
 .legal-article :deep(a) {
-  color: #c8b5ff;
+  color: var(--color-link);
   text-decoration: underline;
-  text-decoration-color: rgba(166,139,255,.4);
+  text-decoration-color: var(--color-accent-soft);
   text-underline-offset: 3px;
 }
-.legal-article :deep(a:hover) { color: #fff; }
-.legal-article :deep(strong) { color: #ebe7f3; font-weight: 600; }
+.legal-article :deep(a:hover) { color: var(--color-link-hover); }
+.legal-article :deep(strong) { color: var(--color-text-primary); font-weight: 600; }
 .legal-article :deep(code) {
   padding: 2px 5px;
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid var(--color-border);
   border-radius: 3px;
-  background: rgba(255,255,255,.035);
-  color: #ddd1ff;
+  background: var(--color-surface);
+  color: var(--color-link);
   font: 11px/1.6 var(--font-mono);
 }
 .legal-article :deep(.legal-table-wrap) {
   width: 100%;
   margin: 20px 0 25px;
   overflow-x: auto;
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid var(--color-border);
   border-radius: 5px;
 }
 .legal-article :deep(table) {
@@ -195,12 +196,12 @@ defineProps<{
 .legal-article :deep(th), .legal-article :deep(td) {
   min-width: 115px;
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid var(--color-border);
   vertical-align: top;
 }
 .legal-article :deep(th) {
-  background: rgba(255,255,255,.045);
-  color: #e7e1f2;
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
   font: 500 9px/1.5 var(--font-mono);
   letter-spacing: .04em;
 }
@@ -208,9 +209,9 @@ defineProps<{
 .legal-article :deep(.legal-note) {
   margin: 20px 0;
   padding: 16px 18px;
-  border-left: 2px solid #8d6be9;
-  background: rgba(143,117,255,.07);
-  color: #d1c9e0;
+  border-left: 2px solid var(--color-accent-primary);
+  background: var(--color-accent-soft);
+  color: var(--color-text-secondary);
 }
 .legal-footer {
   width: min(1120px, 100%);
@@ -220,8 +221,8 @@ defineProps<{
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid rgba(255,255,255,.1);
-  color: #777382;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   font: 500 9px/1.6 var(--font-mono);
   letter-spacing: .04em;
 }
