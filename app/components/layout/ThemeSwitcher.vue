@@ -27,7 +27,7 @@ function changeTheme() {
   const transitionDocument = document as Document & { startViewTransition?: (callback: () => void) => { finished: Promise<void> } };
   if (transitionDocument.startViewTransition) {
     const transition = transitionDocument.startViewTransition(cyclePreference);
-    void transition.finished.finally(() => { delete root.dataset.themeTransition; });
+    void transition.finished.then(() => { delete root.dataset.themeTransition; }, () => { delete root.dataset.themeTransition; });
   } else {
     cyclePreference();
     window.setTimeout(() => { delete root.dataset.themeTransition; }, 520);
