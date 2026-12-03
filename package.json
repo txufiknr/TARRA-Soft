@@ -15,7 +15,8 @@
     "typecheck": "nuxt typecheck",
     "check:seo": "node scripts/check-seo.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "check:agent": "node scripts/check-agent.mjs"
+    "check:agent": "node scripts/check-agent.mjs",
+    "check:theme": "node scripts/check-theme.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
