@@ -8,7 +8,7 @@
 :root[data-theme="light"] .language-switcher a.is-active{color:var(--color-text-primary)}
 :root[data-theme="light"] .language-switcher a:hover,:root[data-theme="light"] .language-switcher a:focus-visible{color:var(--color-accent-primary)}
 :root[data-theme="light"] .language-switcher>span{color:var(--color-border-strong)}
-.theme-switcher{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 9px;border:1px solid var(--color-border);border-radius:3px;background:transparent;color:var(--color-text-secondary);cursor:pointer;font:500 9px/1 var(--font-mono);letter-spacing:.06em;white-space:nowrap;transition:color .25s,border-color .25s,background .25s,transform .25s}
+.theme-switcher{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 9px;border:1px solid var(--color-border);border-radius:3px;background:transparent;color:var(--color-text-secondary);cursor:pointer;font:500 9px/1 var(--font-mono);letter-spacing:.06em;white-space:nowrap;transition:color .25s,border-color .25s,background .25s,transform .25s}
 .theme-switcher:hover{color:var(--color-text-primary);border-color:var(--color-accent-primary);background:var(--color-accent-soft)}
 .theme-switcher:active{transform:scale(.96)}
 .theme-switcher svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
