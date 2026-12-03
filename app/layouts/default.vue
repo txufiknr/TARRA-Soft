@@ -5,7 +5,11 @@ const isAgentPage = computed(() => route.path.replace(/\/+$/, "").endsWith("/age
 
 useHead(() => ({
   htmlAttrs: localeHead.value.htmlAttrs,
-  link: (localeHead.value.link || []).filter((item) => !isAgentPage.value || item.rel !== "alternate"),
+  link: (localeHead.value.link || []).filter((item) => {
+    if (isAgentPage.value && item.rel === "alternate") return false;
+    if (isEnglishOnlyPage.value && (item.rel === "alternate" || item.rel === "canonical")) return false;
+    return true;
+  }),
   meta: localeHead.value.meta
 }));
 </script>
