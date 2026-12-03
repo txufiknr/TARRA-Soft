@@ -3,7 +3,7 @@
 > **Document type:** Design-system and implementation roadmap  
 > **Project:** TARRA Soft — SIGNAL company website  
 > **Framework:** Nuxt 4 + Vue 3 + TypeScript + modular CSS  
-> **Status:** Implemented on `feat/theme-system`; awaiting automated CI/build verification and manual visual/accessibility QA before release  
+> **Status:** Implemented and fast-forwarded to `main`; automated CI and Vercel checks passed. Manual visual/accessibility sign-off remains outstanding  
 > **Owner:** TARRA Soft  
 > **Reference direction:** [Velixs](https://velixs.com/id) — use as visual inspiration for a deliberate, expressive theme transition; do not reproduce its assets, source, or exact interaction.
 
@@ -13,11 +13,11 @@
 
 | Status | Work items |
 |---|---|
-| **Done on feature branch** | Semantic dark/light token foundation; `system / light / dark` preference model; pre-paint bootstrap; shared/localized switcher (including Agent, legal and Afterimage surfaces); signal-shift transition with reduced-motion fallback; in-place Three.js lighting/orbit adaptation; theme contract script wired into CI. |
-| **In progress** | Automated checks are committed, but the GitHub Actions run has not yet appeared; Vercel deployment check is pending. Palette values and component treatments still need browser-based visual/contrast review. |
-| **Pending before release** | Complete typecheck/static generation/SEO/i18n/Agent/theme checks; inspect generated HTML; test browsers, screen readers, touch/zoom, blocked storage, system changes, reduced motion and WebGL fallback; resolve any defects; merge to `main`. |
+| **Done** | Theme implementation merged to `main`; semantic palettes, preference bootstrap, localized switcher, signal-shift transition, theme-aware page surfaces and in-place Three.js lighting adaptation; GitHub Actions CI run #109 and Vercel deployment check passed. |
+| **In progress** | Browser-based visual review, contrast verification, and manual accessibility/device QA. |
+| **Pending** | Complete cross-browser and assistive-technology review; resolve any visual defects; confirm production deployment and capture regression screenshots. |
 
-> The implementation currently lives on `feat/theme-system` and is not yet released from `main`. Checklist items below distinguish code implementation from verification; do not call the feature release-ready until the automated and manual gates pass.
+> The implementation is now on `main`. Automated checks passed, but the roadmap remains open until manual visual, accessibility, browser and production checks are completed.
 
 ## 1. Product intent
 
@@ -566,7 +566,7 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 - [x] Add a theme contract check that verifies required semantic tokens exist in both palettes.
 - [x] Add a static-output check that verifies the bootstrap script is present on key prerendered routes.
 - [x] Add generated-route smoke checks for homepage, Agent, Afterimage, privacy and terms.
-- [ ] Run typecheck, generate, SEO, i18n, Agent and theme checks (CI pending).
+- [x] Run typecheck, generate, SEO, i18n, Agent and theme checks (GitHub Actions run #109 passed).
 - [ ] Test Chrome, Edge, Firefox and Safari current stable versions.
 - [ ] Test phone, tablet, laptop, desktop and ultrawide widths.
 - [ ] Test keyboard-only, screen reader, touch and zoom.
