@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BrandMark from "~/components/brand/BrandMark.vue";
+import ThemeSwitcher from "~/components/layout/ThemeSwitcher.vue";
 
 defineProps<{
   title: string;
