@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, onMounted, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 export type ThemePreference = "system" | "light" | "dark";
 export type ResolvedTheme = "light" | "dark";
@@ -11,12 +11,10 @@ function isThemePreference(value: unknown): value is ThemePreference {
 
 export function useTheme() {
   const preference = useState<ThemePreference>("tarra-theme-preference", () => "system");
+  const systemPrefersDark = ref(true);
   const resolvedTheme = computed<ResolvedTheme>(() => {
     if (preference.value !== "system") return preference.value;
-    if (import.meta.client) {
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    return "dark";
+    return systemPrefersDark.value ? "dark" : "light";
   });
 
   let mediaQuery: MediaQueryList | undefined;
@@ -67,8 +65,10 @@ export function useTheme() {
       }
 
       mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      onSystemChange = () => {
-        if (preference.value === "system") applyTheme(mediaQuery!.matches ? "dark" : "light", "system");
+      systemPrefersDark.value = mediaQuery.matches;
+      onSystemChange = (event) => {
+        systemPrefersDark.value = event.matches;
+        if (preference.value === "system") applyTheme(event.matches ? "dark" : "light", "system");
       };
       mediaQuery.addEventListener("change", onSystemChange);
       applyTheme(resolvedTheme.value);
