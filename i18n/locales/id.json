@@ -20,7 +20,8 @@
       "languageNavigation": "Pilih bahasa",
       "currentLanguage": "Bahasa yang sedang digunakan",
       "home": "Beranda TARRA Soft",
-      "audienceNavigation": "Pilih tampilan audiens"
+      "audienceNavigation": "Pilih tampilan audiens",
+      "themePreference": "Preferensi tema"
     },
     "footer": {
       "tagline": "MERANCANG MASA DEPAN.",
@@ -29,6 +30,15 @@
       "copyright": "© 2026 TARRA Soft. Hak cipta dilindungi.",
       "dhikrPrivacy": "Privasi (EN)",
       "dhikrTerms": "Ketentuan (EN)"
+    },
+    "theme": {
+      "label": "Preferensi tema",
+      "system": "Sistem",
+      "light": "Terang",
+      "dark": "Gelap",
+      "nextSystem": "Gunakan tema sistem",
+      "nextLight": "Gunakan tema terang",
+      "nextDark": "Gunakan tema gelap"
     }
   },
   "home": {
