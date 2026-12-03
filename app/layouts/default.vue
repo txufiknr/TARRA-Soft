@@ -2,6 +2,7 @@
 const localeHead = useLocaleHead();
 const route = useRoute();
 const isAgentPage = computed(() => route.path.replace(/\/+$/, "").endsWith("/agent"));
+const isEnglishOnlyPage = computed(() => /^\/(privacy|terms)\//.test(route.path));
 
 useHead(() => ({
   htmlAttrs: localeHead.value.htmlAttrs,
