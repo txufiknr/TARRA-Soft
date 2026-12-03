@@ -12,6 +12,8 @@ const isAgentMode = computed(() => route.path.replace(/\/+$/, "").endsWith("/age
     <span class="footer-note">{{ t("site.footer.tagline") }}</span>
     <div class="footer-links">
       <NuxtLink :to="isAgentMode ? localePath('index') : localePath('agent')">{{ isAgentMode ? t("site.navigation.human") : t("site.navigation.agent") }}</NuxtLink>
+      <NuxtLink to="/privacy/dhikr-counter">{{ t("site.footer.dhikrPrivacy") }}</NuxtLink>
+      <NuxtLink to="/terms/dhikr-counter">{{ t("site.footer.dhikrTerms") }}</NuxtLink>
       <a href="https://github.com/txufiknr/TARRA-Soft" target="_blank" rel="noopener noreferrer">{{ t("site.footer.github") }} ↗</a>
     </div>
     <span class="footer-copy">{{ t("site.footer.copyright") }}</span>
