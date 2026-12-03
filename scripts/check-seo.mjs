@@ -40,8 +40,8 @@ assertLocaleHead(englishHtml, { locale: "en", canonicalPath: "/" });
 assertLocaleHead(indonesianHtml, { locale: "id-ID", canonicalPath: "/id" });
 
 function assertEnglishOnlyLegalPage(html, { path, heading }) {
-  assert.match(html, /<html[^>]*\\blang="en"/i, "English-only legal pages must declare English");
-  const canonicalTags = tags(html, (tag) => /\\brel="canonical"/i.test(tag));
+  assert.match(html, /<html[^>]*\blang="en"/i, "English-only legal pages must declare English");
+  const canonicalTags = tags(html, (tag) => /\brel="canonical"/i.test(tag));
   assert.equal(canonicalTags.length, 1, "Each legal page must have exactly one canonical");
   assert.equal(attribute(canonicalTags[0], "href"), `${siteUrl}${path}`);
   assert.match(html, /index,follow/i, "Production legal pages must be indexable");
