@@ -37,7 +37,7 @@
 :root[data-theme="light"] .signal-coordinate span:last-child{color:var(--color-text-secondary)}
 :root[data-theme="light"] .signal-orbit{border-color:rgba(104,65,217,.18)}
 :root[data-theme="light"] .signal-orbit:before,:root[data-theme="light"] .signal-orbit:after{border-color:rgba(36,95,199,.16)}
-:root[data-theme="light"] .capabilities-section{background:#eef0f7}
+:root[data-theme="light"] .capabilities-section{background:var(--color-surface)}
 :root[data-theme="light"] .capability-card{border-color:var(--color-border);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.48));box-shadow:var(--shadow-soft)}
 :root[data-theme="light"] .capability-card:hover{border-color:rgba(104,65,217,.42);background:linear-gradient(145deg,#fff,rgba(104,65,217,.045))}
 :root[data-theme="light"] .capability-top,:root[data-theme="light"] .card-index{color:var(--color-text-muted)}
