@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ i18n: false });
 import BrandMark from "~/components/brand/BrandMark.vue";
+import ThemeSwitcher from "~/components/layout/ThemeSwitcher.vue";
 const capabilities = [
   ["01", "Software", "Products and platforms shaped around real human and business needs."],
   ["02", "Intelligence", "AI systems that make complex work feel simpler and more natural."],
