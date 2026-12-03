@@ -26,7 +26,7 @@ for (const [name, block] of [["dark", darkBlock], ["light", lightBlock]]) {
     process.exitCode = 1;
   }
 }
-const lightStickyHeader = overrides.match(/:root\\[data-theme="light"\\]\\s+\\.site-header-scrolled\\s*\\{([\\s\\S]*?)\\}/)?.[1] ?? "";
+const lightStickyHeader = overrides.match(/:root\[data-theme="light"\]\s+\.site-header-scrolled\s*\{([\s\S]*?)\}/)?.[1] ?? "";
 if (!lightStickyHeader.includes("var(--color-canvas)") || !lightStickyHeader.includes("var(--color-divider)")) {
   console.error("Scrolled header is missing light-theme surface and divider tokens.");
   process.exitCode = 1;
