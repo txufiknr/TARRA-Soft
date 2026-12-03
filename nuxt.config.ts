@@ -27,9 +27,13 @@ export default defineNuxtConfig({
     head: {
       title: "Engineering What's Next — TARRA Soft",
       meta: [
-        { name: "theme-color", content: "#07070a" },
-        { name: "color-scheme", content: "dark" }
+        { name: "theme-color", content: "#07070a", id: "theme-color-meta" },
+        { name: "color-scheme", content: "light dark" }
       ],
+      script: [{
+        key: "theme-preference-bootstrap",
+        innerHTML: `(function(){try{var k="tarra-theme-preference";var p=localStorage.getItem(k);if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=p==="system"?(d?"dark":"light"):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePreference=p;}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.themePreference="system";}})();`
+      }],
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
