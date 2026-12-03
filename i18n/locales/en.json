@@ -20,7 +20,8 @@
       "languageNavigation": "Choose language",
       "currentLanguage": "Current language",
       "home": "TARRA Soft home",
-      "audienceNavigation": "Choose audience view"
+      "audienceNavigation": "Choose audience view",
+      "themePreference": "Theme preference"
     },
     "footer": {
       "tagline": "ENGINEERING WHAT'S NEXT.",
@@ -29,6 +30,15 @@
       "copyright": "© 2026 TARRA Soft. All rights reserved.",
       "dhikrPrivacy": "Privacy",
       "dhikrTerms": "Terms"
+    },
+    "theme": {
+      "label": "Theme preference",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark",
+      "nextSystem": "Switch to system theme",
+      "nextLight": "Switch to light theme",
+      "nextDark": "Switch to dark theme"
     }
   },
   "home": {
