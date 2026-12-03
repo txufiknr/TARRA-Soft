@@ -4,6 +4,36 @@ import type { ThemePreference } from "~/composables/useTheme";
 const { t } = useI18n();
 const { preference, cyclePreference } = useTheme();
 
+function changeTheme() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+  const button = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  if (reduceMotion) {
+    cyclePreference();
+    return;
+  }
+
+  if (button) {
+    const bounds = button.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.style.setProperty("--theme-origin-x", `${x}px`);
+    root.style.setProperty("--theme-origin-y", `${y}px`);
+    root.style.setProperty("--theme-reveal-radius", `${radius}px`);
+  }
+
+  root.dataset.themeTransition = "active";
+  const transitionDocument = document as Document & { startViewTransition?: (callback: () => void) => { finished: Promise<void> } };
+  if (transitionDocument.startViewTransition) {
+    const transition = transitionDocument.startViewTransition(cyclePreference);
+    void transition.finished.finally(() => { delete root.dataset.themeTransition; });
+  } else {
+    cyclePreference();
+    window.setTimeout(() => { delete root.dataset.themeTransition; }, 520);
+  }
+}
+
 const nextPreference = computed<ThemePreference>(() => {
   if (preference.value === "system") return "light";
   if (preference.value === "light") return "dark";
@@ -19,7 +49,7 @@ const nextLabel = computed(() => t(`site.theme.next${nextPreference.value.charAt
     :aria-label="nextLabel"
     :title="nextLabel"
     :data-theme-preference="preference"
-    @click="cyclePreference"
+    @click="changeTheme"
   >
     <svg v-if="preference === 'light'" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="3.5" />
