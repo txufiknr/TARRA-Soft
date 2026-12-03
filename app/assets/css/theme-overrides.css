@@ -1,0 +1,65 @@
+/* Shared chrome */
+:root[data-theme="light"] .site-header{border-bottom-color:var(--color-divider)}
+:root[data-theme="light"] .brand-wordmark>span:first-child{color:#171827}
+:root[data-theme="light"] .desktop-nav a,:root[data-theme="light"] .concept-link{color:var(--color-text-secondary)}
+:root[data-theme="light"] .desktop-nav a:hover,:root[data-theme="light"] .concept-link:hover{color:var(--color-text-primary)}
+:root[data-theme="light"] .header-cta{border-color:var(--color-border-strong);color:var(--color-text-primary)}
+:root[data-theme="light"] .language-switcher,:root[data-theme="light"] .language-switcher a{color:var(--color-text-muted)}
+:root[data-theme="light"] .language-switcher a.is-active{color:var(--color-text-primary)}
+:root[data-theme="light"] .language-switcher a:hover,:root[data-theme="light"] .language-switcher a:focus-visible{color:var(--color-accent-primary)}
+:root[data-theme="light"] .language-switcher>span{color:var(--color-border-strong)}
+.theme-switcher{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 9px;border:1px solid var(--color-border);border-radius:3px;background:transparent;color:var(--color-text-secondary);cursor:pointer;font:500 9px/1 var(--font-mono);letter-spacing:.06em;white-space:nowrap;transition:color .25s,border-color .25s,background .25s,transform .25s}
+.theme-switcher:hover{color:var(--color-text-primary);border-color:var(--color-accent-primary);background:var(--color-accent-soft)}
+.theme-switcher:active{transform:scale(.96)}
+.theme-switcher svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.theme-screen{fill:currentColor;stroke:none;opacity:.14}
+:root[data-theme="light"] .theme-switcher{color:var(--color-text-secondary)}
+:root[data-theme="light"] .theme-switcher:hover{color:var(--color-accent-primary)}
+/* Hero — daylight signal remains atmospheric, not flat white. */
+:root[data-theme="light"] .hero{background:radial-gradient(ellipse at 78% 45%,rgba(117,91,210,.075),transparent 48%),var(--color-canvas)}
+:root[data-theme="light"] .hero-grid{opacity:.48;background-image:linear-gradient(var(--scene-grid) 1px,transparent 1px),linear-gradient(90deg,var(--scene-grid) 1px,transparent 1px)}
+:root[data-theme="light"] .hero-glow-one{background:rgba(111,76,210,.12)}
+:root[data-theme="light"] .hero-glow-two{background:rgba(36,95,199,.09)}
+:root[data-theme="light"] .hero-kicker,:root[data-theme="light"] .hero-description,:root[data-theme="light"] .text-link{color:var(--color-text-secondary)}
+:root[data-theme="light"] .eyebrow-year,:root[data-theme="light"] .hero-footnote,:root[data-theme="light"] .hero-bottom{color:var(--color-text-muted)}
+:root[data-theme="light"] .eyebrow-year{border-left-color:var(--color-border-strong)}
+:root[data-theme="light"] .hero-art-ring{border-color:rgba(104,65,217,.2)}
+:root[data-theme="light"] .hero-art-ring-two{border-color:rgba(36,95,199,.18)}
+:root[data-theme="light"] .hero-art-halo{background:radial-gradient(ellipse,rgba(104,65,217,.12),rgba(36,95,199,.055) 45%,transparent 72%)}
+:root[data-theme="light"] .button-primary{color:#fff}
+:root[data-theme="light"] .hero-visual-scene{opacity:.82}
+/* Content sections */
+:root[data-theme="light"] .section-topline{color:var(--color-text-muted);border-top-color:var(--color-border)}
+:root[data-theme="light"] .signal-section{background:radial-gradient(ellipse at 78% 50%,rgba(104,65,217,.075),transparent 48%)}
+:root[data-theme="light"] .signal-section .section-topline{border-top-color:var(--color-border)}
+:root[data-theme="light"] .section-lede,:root[data-theme="light"] .capability-card p{color:var(--color-text-secondary)}
+:root[data-theme="light"] .signal-coordinate{color:var(--color-text-muted)}
+:root[data-theme="light"] .signal-coordinate span:last-child{color:var(--color-text-secondary)}
+:root[data-theme="light"] .signal-orbit{border-color:rgba(104,65,217,.18)}
+:root[data-theme="light"] .signal-orbit:before,:root[data-theme="light"] .signal-orbit:after{border-color:rgba(36,95,199,.16)}
+:root[data-theme="light"] .capabilities-section{background:#eef0f7}
+:root[data-theme="light"] .capability-card{border-color:var(--color-border);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.48));box-shadow:var(--shadow-soft)}
+:root[data-theme="light"] .capability-card:hover{border-color:rgba(104,65,217,.42);background:linear-gradient(145deg,#fff,rgba(104,65,217,.045))}
+:root[data-theme="light"] .capability-top,:root[data-theme="light"] .card-index{color:var(--color-text-muted)}
+:root[data-theme="light"] .capability-card h3{color:var(--color-text-primary)}
+:root[data-theme="light"] .ecosystem-section{background:var(--color-canvas)}
+:root[data-theme="light"] .product-feature{border-color:var(--color-border);background:linear-gradient(120deg,#fff,#edf0f8);box-shadow:var(--shadow-soft)}
+:root[data-theme="light"] .product-feature-copy{color:var(--color-text-primary)}
+:root[data-theme="light"] .product-orbit-label,:root[data-theme="light"] .ecosystem-foot{color:var(--color-text-muted)}
+:root[data-theme="light"] .beliefs-section{background:var(--color-surface)}
+:root[data-theme="light"] .belief-list p{color:var(--color-text-secondary)}
+:root[data-theme="light"] .contact-section{background:var(--color-canvas)}
+:root[data-theme="light"] .site-footer{border-top-color:var(--color-border);color:var(--color-text-secondary)}
+:root[data-theme="light"] .footer-copy,:root[data-theme="light"] .footer-note{color:var(--color-text-muted)}
+/* Agent and policy pages share the same document palette. */
+:root[data-theme="light"] .agent-page,:root[data-theme="light"] .legal-page{background:var(--color-canvas);color:var(--color-text-primary)}
+:root[data-theme="light"] .agent-card,:root[data-theme="light"] .legal-card{background:var(--color-surface);border-color:var(--color-border)}
+:root[data-theme="light"] .agent-page p,:root[data-theme="light"] .legal-page p{color:var(--color-text-secondary)}
+/* Theme transitions are deliberately short and avoid animating layout. */
+html[data-theme-transition="active"] body,
+html[data-theme-transition="active"] .site-header,
+html[data-theme-transition="active"] .section-shell,
+html[data-theme-transition="active"] .capability-card,
+html[data-theme-transition="active"] .product-feature{transition:background-color .42s ease,color .42s ease,border-color .42s ease,box-shadow .42s ease}
+@media(max-width:760px){.theme-switcher{min-width:32px;padding:0 7px;gap:0}.theme-switcher-label{display:none}}
+@media(prefers-reduced-motion:reduce){.theme-switcher,:root[data-theme] body{transition:none!important}.theme-switcher:active{transform:none}}
