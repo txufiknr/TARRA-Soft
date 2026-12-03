@@ -48,7 +48,7 @@ const nextLabel = computed(() => t(`site.theme.next${nextPreference.value.charAt
 
 <template>
   <button
-    class="theme-switcher"
+    class="theme-switcher header-control"
     type="button"
     :aria-label="nextLabel"
     :title="nextLabel"
