@@ -32,7 +32,7 @@ export default defineNuxtConfig({
       ],
       script: [{
         key: "theme-preference-bootstrap",
-        innerHTML: `(function(){try{var k="tarra-theme-preference";var p=localStorage.getItem(k);if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=p==="system"?(d?"dark":"light"):p;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePreference=p;}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.themePreference="system";}})();`
+        innerHTML: `(function(){var p="system";try{var v=localStorage.getItem("tarra-theme-preference");if(v==="light"||v==="dark"||v==="system")p=v;}catch(e){}var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var t=p==="system"?(d?"dark":"light"):p;var r=document.documentElement;r.dataset.theme=t;r.dataset.themePreference=p;var m=document.querySelector("#theme-color-meta");if(m)m.setAttribute("content",t==="dark"?"#07070a":"#f6f7fb");})();`
       }],
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
