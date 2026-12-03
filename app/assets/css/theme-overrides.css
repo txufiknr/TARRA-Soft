@@ -103,3 +103,10 @@ html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:99
 :root[data-theme="light"] .agent-page-header h1,:root[data-theme="light"] .agent-document h2,:root[data-theme="light"] .agent-document h3{color:var(--color-text-primary)}
 :root[data-theme="light"] .agent-page-footer>span{color:var(--color-text-muted)}
 :root[data-theme="light"] .site-header-agent{border-bottom-color:var(--color-border)}
+
+/* Sticky header — keep the scrolled chrome aligned with the active palette. */
+:root[data-theme="light"] .site-header-scrolled {
+  background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
+  border-bottom-color: var(--color-divider);
+  box-shadow: 0 8px 30px rgba(35,38,58,.06);
+}
