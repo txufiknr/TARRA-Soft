@@ -159,6 +159,28 @@ async function initializeScene(): Promise<void> {
     orbitB.scale.set(0.94, 0.58, 1);
     scene.add(orbitA, orbitB);
 
+    const onThemeChange = (event: Event) => {
+      const theme = (event as CustomEvent<{ theme?: string }>).detail?.theme;
+      const lightMode = theme === "light";
+      hemisphere.color.setHex(lightMode ? 0xd7dcff : 0xbfc5ff);
+      hemisphere.groundColor.setHex(lightMode ? 0x76658f : 0x160626);
+      hemisphere.intensity = lightMode ? 0.78 : 1.05;
+      violetLight.color.setHex(lightMode ? 0x8050d8 : 0x9a4dff);
+      violetLight.intensity = lightMode ? 1.45 : 2.1;
+      blueLight.color.setHex(lightMode ? 0x2869c7 : 0x3b8eff);
+      blueLight.intensity = lightMode ? 1.2 : 1.55;
+      rimLight.color.setHex(lightMode ? 0x6841d9 : 0x5b2bff);
+      rimLight.intensity = lightMode ? 8 : 14;
+      orbitMaterialA.color.setHex(lightMode ? 0x6841d9 : 0x7657ff);
+      orbitMaterialA.opacity = lightMode ? 0.13 : 0.2;
+      orbitMaterialB.color.setHex(lightMode ? 0x245fc7 : 0x1686ff);
+      orbitMaterialB.opacity = lightMode ? 0.1 : 0.14;
+    };
+    window.addEventListener("tarra-theme-change", onThemeChange);
+    onThemeChange(new CustomEvent("tarra-theme-change", {
+      detail: { theme: document.documentElement.dataset.theme ?? "dark" }
+    }));
+
     const mobileQuery = window.matchMedia("(max-width: 760px)");
     let mobile = mobileQuery.matches;
     let particleCount = getHeroParticleCount(stage.clientWidth, stage.clientHeight);
@@ -309,6 +331,7 @@ async function initializeScene(): Promise<void> {
       resizeObserver?.disconnect();
       visibilityObserver?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("tarra-theme-change", onThemeChange);
       motionQuery.removeEventListener("change", onMotionChange);
       mobileQuery.removeEventListener("change", resize);
       canvas.removeEventListener("webglcontextlost", onContextLost);
