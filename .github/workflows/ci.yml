@@ -32,3 +32,5 @@ jobs:
         run: npm run check:i18n
       - name: Validate Human / Agent experience
         run: npm run check:agent
+      - name: Validate theme tokens and translations
+        run: npm run check:theme
