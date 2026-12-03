@@ -3,7 +3,7 @@
 > **Document type:** Design-system and implementation roadmap  
 > **Project:** TARRA Soft — SIGNAL company website  
 > **Framework:** Nuxt 4 + Vue 3 + TypeScript + modular CSS  
-> **Status:** Proposed — planning only; no theme switcher or light palette has been implemented  
+> **Status:** Implemented on `feat/theme-system`; awaiting automated CI/build verification and manual visual/accessibility QA before release  
 > **Owner:** TARRA Soft  
 > **Reference direction:** [Velixs](https://velixs.com/id) — use as visual inspiration for a deliberate, expressive theme transition; do not reproduce its assets, source, or exact interaction.
 
@@ -13,11 +13,11 @@
 
 | Status | Work items |
 |---|---|
-| **Done** | Current site architecture and styling entry points audited; existing dark-only baseline identified; recommended token architecture, interaction direction, accessibility requirements, implementation phases, and acceptance criteria documented. |
-| **In progress** | Design decisions to confirm: final light palette values, exact toggle placement, and whether the default preference should remain dark or follow the operating system. |
-| **Pending** | Implement semantic color tokens and both palettes; add pre-paint theme initialization and persisted preference; build accessible switcher; implement motion choreography and WebGL theme adaptation; add automated checks; perform visual, accessibility, browser and device QA. |
+| **Done on feature branch** | Semantic dark/light token foundation; `system / light / dark` preference model; pre-paint bootstrap; shared/localized switcher (including Agent, legal and Afterimage surfaces); signal-shift transition with reduced-motion fallback; in-place Three.js lighting/orbit adaptation; theme contract script wired into CI. |
+| **In progress** | Automated checks are committed, but the GitHub Actions run has not yet appeared; Vercel deployment check is pending. Palette values and component treatments still need browser-based visual/contrast review. |
+| **Pending before release** | Complete typecheck/static generation/SEO/i18n/Agent/theme checks; inspect generated HTML; test browsers, screen readers, touch/zoom, blocked storage, system changes, reduced motion and WebGL fallback; resolve any defects; merge to `main`. |
 
-> This document is a roadmap, not evidence that the feature exists. Do not mark implementation tasks complete until they have shipped and passed the stated checks.
+> The implementation currently lives on `feat/theme-system` and is not yet released from `main`. Checklist items below distinguish code implementation from verification; do not call the feature release-ready until the automated and manual gates pass.
 
 ## 1. Product intent
 
@@ -492,11 +492,11 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 
 ### Phase 0 — Audit and design sign-off
 
-- [ ] Confirm default preference semantics (`system` recommended).
+- [x] Confirm default preference semantics (`system`).
 - [ ] Approve light palette direction and test the proposed seeds against real homepage sections.
 - [ ] Inventory all color literals across CSS, Vue, SVG, Three.js and GLSL.
-- [ ] Define the full semantic token contract and naming convention.
-- [ ] Decide toggle UI (three-option menu recommended) and header placement.
+- [x] Define the initial semantic token contract and naming convention.
+- [x] Choose a compact three-state cycle button and shared-header placement; also include standalone legal and Afterimage headers.
 - [ ] Create a motion storyboard/prototype for the transition; verify it feels deliberate rather than noisy.
 - [ ] Decide which visual assets remain intentionally fixed in both themes.
 
@@ -504,11 +504,11 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 
 ### Phase 1 — Centralized color system
 
-- [ ] Expand `tokens.css` with primitive palette ramps and complete semantic tokens.
-- [ ] Define the same semantic token contract for dark and light.
-- [ ] Set root `color-scheme` based on the resolved theme.
+- [x] Expand `tokens.css` with primitive palette ramps and semantic tokens.
+- [x] Define the same semantic token contract for dark and light.
+- [x] Set root `color-scheme` based on the resolved theme.
 - [ ] Replace hard-coded semantic colors in base, header, hero, sections, responsive, Agent and Afterimage styles.
-- [ ] Add theme-aware hover, focus, active, disabled, selection, border and overlay states.
+- [x] Add theme-aware hover, focus, pressed, focus-visible, selection, border and overlay states.
 - [ ] Keep fixed brand/media colors documented.
 - [ ] Confirm both themes render correctly with a manually forced `data-theme` attribute before implementing persistence.
 
@@ -516,10 +516,10 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 
 ### Phase 2 — Preference and early initialization
 
-- [ ] Implement safe preference parsing and resolution.
-- [ ] Add a pre-paint bootstrap to static HTML.
-- [ ] Implement `useTheme()` with System/Light/Dark, persistence and OS-change listener.
-- [ ] Handle blocked storage and invalid values.
+- [x] Implement safe preference parsing and resolution.
+- [x] Add a pre-paint bootstrap to static HTML.
+- [x] Implement `useTheme()` with System/Light/Dark, persistence and OS-change listener.
+- [x] Handle blocked storage and invalid values.
 - [ ] Prevent hydration mismatch and duplicate listeners.
 - [ ] Verify page behavior with no JavaScript and with localStorage disabled.
 - [ ] Verify preference survives refresh and route changes.
@@ -528,22 +528,22 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 
 ### Phase 3 — Shared switcher UI
 
-- [ ] Build `ThemeSwitcher.vue` as a focused layout component.
-- [ ] Add it to shared header without crowding audience/language/CTA controls.
-- [ ] Implement keyboard and touch interaction.
-- [ ] Add English and Indonesian strings.
+- [x] Build `ThemeSwitcher.vue` as a focused layout component.
+- [x] Add it to shared header without crowding audience/language/CTA controls.
+- [x] Implement native-button keyboard interaction and a 44px touch target.
+- [x] Add English and Indonesian strings.
 - [ ] Add selected state, focus-visible, hover, pressed and disabled behavior.
-- [ ] Ensure visibility at mobile breakpoints and on shared Agent/legal layouts.
+- [x] Ensure visibility at mobile breakpoints and on shared Agent, legal and Afterimage layouts.
 - [ ] Ensure the control remains understandable without animation.
 
 **Exit criteria:** the visitor can choose System, Light, or Dark on every intended route and the choice is announced and persisted correctly.
 
 ### Phase 4 — Cinematic transition
 
-- [ ] Prototype View Transitions API reveal from the toggle's location.
-- [ ] Add one short signal/glitch accent at the reveal boundary.
-- [ ] Provide cross-fade or instant fallback for unsupported browsers.
-- [ ] Add reduced-motion behavior (instant palette change).
+- [x] Implement View Transitions API reveal from the toggle's location.
+- [x] Add one short scanline/signal accent at the reveal boundary.
+- [x] Provide a CSS transition fallback for unsupported browsers and safe fallback if the API throws.
+- [x] Add reduced-motion behavior (instant palette change).
 - [ ] Prevent route transitions and theme transitions from competing.
 - [ ] Avoid global `transition: all` and unnecessary repaint-heavy filters.
 - [ ] Tune duration/easing on phone, desktop and integrated GPUs.
@@ -552,9 +552,9 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 
 ### Phase 5 — Hero and visual asset integration
 
-- [ ] Define scene-specific light/dark palettes.
-- [ ] Update existing Three.js material/shader uniforms in place.
-- [ ] Keep the same renderer, canvas, scene and animation loop.
+- [x] Define scene-specific light/dark lighting and orbit colors.
+- [x] Update existing Three.js lighting and orbit material colors in place; keep the ribbon brand gradient stable.
+- [x] Keep the same renderer, canvas, scene and animation loop.
 - [ ] Theme the SVG fallback and CSS atmosphere.
 - [ ] Decide whether any visual scene island remains dark in both modes.
 - [ ] Verify WebGL failure/context-loss fallback in both themes.
@@ -563,10 +563,10 @@ Use the existing i18n key conventions after inspecting the locale files. Keep me
 
 ### Phase 6 — Quality gates and release
 
-- [ ] Add a theme contract check that verifies required semantic tokens exist in both palettes.
-- [ ] Add a static-output check that verifies bootstrap script and default theme behavior.
-- [ ] Add a route smoke test for homepage, Agent, Afterimage, privacy and terms.
-- [ ] Run typecheck, generate, SEO, i18n and Agent checks.
+- [x] Add a theme contract check that verifies required semantic tokens exist in both palettes.
+- [x] Add a static-output check that verifies the bootstrap script is present on key prerendered routes.
+- [x] Add generated-route smoke checks for homepage, Agent, Afterimage, privacy and terms.
+- [ ] Run typecheck, generate, SEO, i18n, Agent and theme checks (CI pending).
 - [ ] Test Chrome, Edge, Firefox and Safari current stable versions.
 - [ ] Test phone, tablet, laptop, desktop and ultrawide widths.
 - [ ] Test keyboard-only, screen reader, touch and zoom.
@@ -662,7 +662,7 @@ Resolve these during Phase 0; do not let them become hidden implementation assum
 | Default behavior | `system` | Respects OS preference while retaining dark for visitors whose OS is dark |
 | Persisted values | `system`, `light`, `dark` | Separates user intent from resolved theme |
 | Storage | Versioned localStorage key | Simple and appropriate for static site; no backend needed |
-| Theme control | Compact three-option popover/menu | Makes System discoverable and restorable |
+| Theme control | Compact cycle button (`System → Light → Dark → System`) | Keeps the shared header compact while exposing all three preferences through a visible current-mode label and an accessible next-action name |
 | Placement | Shared header, beside language switch | Consistent and easy to find |
 | Reveal effect | View Transitions circular/soft wipe from control | Spatially motivated and visually deliberate |
 | Glitch treatment | One restrained scanline/chromatic edge accent | Futuristic without harming readability |
