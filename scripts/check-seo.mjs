@@ -7,6 +7,8 @@ const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.
 const englishHtml = await readFile(resolve(output, "index.html"), "utf8");
 const indonesianHtml = await readFile(resolve(output, "id/index.html"), "utf8");
 const afterimageHtml = await readFile(resolve(output, "concepts/afterimage/index.html"), "utf8");
+const privacyHtml = await readFile(resolve(output, "privacy/dhikr-counter/index.html"), "utf8");
+const termsHtml = await readFile(resolve(output, "terms/dhikr-counter/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
 
@@ -36,6 +38,19 @@ function assertLocaleHead(html, { locale, canonicalPath }) {
 
 assertLocaleHead(englishHtml, { locale: "en", canonicalPath: "/" });
 assertLocaleHead(indonesianHtml, { locale: "id-ID", canonicalPath: "/id" });
+
+function assertEnglishOnlyLegalPage(html, { path, heading }) {
+  assert.match(html, /<html[^>]*\\blang="en"/i, "English-only legal pages must declare English");
+  const canonicalTags = tags(html, (tag) => /\\brel="canonical"/i.test(tag));
+  assert.equal(canonicalTags.length, 1, "Each legal page must have exactly one canonical");
+  assert.equal(attribute(canonicalTags[0], "href"), `${siteUrl}${path}`);
+  assert.match(html, /index,follow/i, "Production legal pages must be indexable");
+  assert.doesNotMatch(html, /hreflang=/i, "English-only legal pages must not claim unavailable translations");
+  assert.ok(html.includes(heading), `Legal page must render its heading: ${heading}`);
+}
+
+assertEnglishOnlyLegalPage(privacyHtml, { path: "/privacy/dhikr-counter", heading: "Privacy Policy" });
+assertEnglishOnlyLegalPage(termsHtml, { path: "/terms/dhikr-counter", heading: "Terms of Service" });
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
 assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
@@ -56,6 +71,18 @@ assert.ok(robots.includes(new URL("/sitemap.xml", `${siteUrl}/`).toString()));
 assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
 assert.ok(sitemap.includes(`<loc>${siteUrl}</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/id</loc>`));
+
+assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/dhikr-counter</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/dhikr-counter</loc>`));
+for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter"]) {
+  const location = `<loc>${siteUrl}${legalPath}</loc>`;
+  const start = sitemap.indexOf(location);
+  const blockStart = sitemap.lastIndexOf("<url>", start);
+  const blockEnd = sitemap.indexOf("</url>", start);
+  assert.ok(start >= 0 && blockStart >= 0 && blockEnd >= 0, `Sitemap must contain ${legalPath}`);
+  assert.doesNotMatch(sitemap.slice(blockStart, blockEnd), /xhtml:link/, "English-only legal pages must not have hreflang alternates");
+}
+
 assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
 assert.equal((sitemap.match(/hreflang="id"/g) || []).length, 2);
 assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
