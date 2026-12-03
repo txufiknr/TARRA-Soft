@@ -99,3 +99,7 @@ html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:99
 :root[data-theme="light"] .belief-list p,:root[data-theme="light"] .product-app-content p{color:var(--color-text-secondary)}
 :root[data-theme="light"] .product-app-card{border-color:var(--color-border);background:var(--color-surface)}
 :root[data-theme="light"] .product-app-backdrop::after{background:linear-gradient(to top,rgba(246,247,251,.94),rgba(246,247,251,.04))}
+
+:root[data-theme="light"] .agent-page-header h1,:root[data-theme="light"] .agent-document h2,:root[data-theme="light"] .agent-document h3{color:var(--color-text-primary)}
+:root[data-theme="light"] .agent-page-footer>span{color:var(--color-text-muted)}
+:root[data-theme="light"] .site-header-agent{border-bottom-color:var(--color-border)}
