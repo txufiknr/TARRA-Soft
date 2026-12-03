@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BrandMark from "~/components/brand/BrandMark.vue";
+import ThemeSwitcher from "~/components/layout/ThemeSwitcher.vue";
 import { onBeforeUnmount, onMounted, ref, computed } from "vue";
 
 const { t } = useI18n();
