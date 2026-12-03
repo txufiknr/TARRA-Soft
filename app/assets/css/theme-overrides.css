@@ -113,6 +113,9 @@ html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:99
 
 
 /* Unified header controls — one compact control language across the right rail. */
+.header-actions .header-control-segmented {
+  gap: 0;
+}
 .header-actions {
   gap: 8px;
 }
@@ -233,7 +236,7 @@ html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:99
   opacity: .7;
 }
 
-.header-actions .header-cta {
+.header-actions .header-control-cta {
   gap: 0;
   padding: 0 12px;
   border-color: color-mix(in srgb, var(--color-accent-primary) 52%, var(--color-border));
@@ -245,12 +248,12 @@ html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:99
   text-transform: uppercase;
 }
 
-.header-actions .header-cta span {
+.header-actions .header-control-cta span {
   margin-left: 9px;
   color: var(--color-accent-primary);
 }
 
-.header-actions .header-cta:hover {
+.header-actions .header-control-cta:hover {
   border-color: var(--color-accent-primary);
   background: color-mix(in srgb, var(--color-accent-soft) 75%, var(--color-accent-primary) 25%);
   color: var(--color-text-primary);
