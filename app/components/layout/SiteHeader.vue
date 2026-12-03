@@ -32,14 +32,14 @@ onBeforeUnmount(() => {
       <a href="#beliefs">{{ t("site.navigation.beliefs") }}</a>
     </nav>
     <div class="header-actions">
-      <nav class="audience-switch" :aria-label="t('site.accessibility.audienceNavigation')" data-audience-switch>
+      <nav class="audience-switch header-control header-control-segmented" :aria-label="t('site.accessibility.audienceNavigation')" data-audience-switch>
         <NuxtLink :to="humanPath" :aria-current="!isAgentMode ? 'page' : undefined">{{ t("site.navigation.human") }}</NuxtLink>
         <span class="audience-switch-divider" aria-hidden="true">/</span>
         <NuxtLink :to="agentPath" :aria-current="isAgentMode ? 'page' : undefined">{{ t("site.navigation.agent") }}</NuxtLink>
       </nav>
       <ThemeSwitcher />
       <LanguageSwitcher />
-      <a v-if="!isAgentMode" class="header-cta" href="#contact">{{ t("site.navigation.contact") }} <span aria-hidden="true">↗</span></a>
+      <a v-if="!isAgentMode" class="header-cta header-control header-control-cta" href="#contact">{{ t("site.navigation.contact") }} <span aria-hidden="true">↗</span></a>
       <a v-else class="header-cta" href="https://github.com/txufiknr/TARRA-Soft" target="_blank" rel="noopener noreferrer">{{ t("site.navigation.github") }} <span aria-hidden="true">↗</span></a>
     </div>
   </header>
