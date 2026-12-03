@@ -63,3 +63,13 @@ html[data-theme-transition="active"] .capability-card,
 html[data-theme-transition="active"] .product-feature{transition:background-color .42s ease,color .42s ease,border-color .42s ease,box-shadow .42s ease}
 @media(max-width:760px){.theme-switcher{min-width:32px;padding:0 7px;gap:0}.theme-switcher-label{display:none}}
 @media(prefers-reduced-motion:reduce){.theme-switcher,:root[data-theme] body{transition:none!important}.theme-switcher:active{transform:none}}
+
+/* Signal phase-shift transition. The new view reveals from the control's origin. */
+:root{view-transition-name:root}
+::view-transition-old(root){animation:theme-old-view .22s ease both}
+::view-transition-new(root){animation:theme-new-view .56s cubic-bezier(.2,.72,.18,1) both}
+@keyframes theme-old-view{to{opacity:.72;filter:saturate(.72)}}
+@keyframes theme-new-view{from{clip-path:circle(0 at var(--theme-origin-x,50%) var(--theme-origin-y,50%));filter:brightness(1.08) saturate(1.18)}to{clip-path:circle(var(--theme-reveal-radius,150vmax) at var(--theme-origin-x,50%) var(--theme-origin-y,50%));filter:brightness(1) saturate(1)}}
+html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:9999;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(112,91,255,.055) 4px,transparent 5px);mix-blend-mode:soft-light;animation:theme-signal-scan .48s steps(2,end) both}
+@keyframes theme-signal-scan{0%{opacity:0;transform:translateY(-5px)}24%{opacity:.85}68%{opacity:.35;transform:translateY(2px)}100%{opacity:0;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}html[data-theme-transition="active"]::after{display:none}}
