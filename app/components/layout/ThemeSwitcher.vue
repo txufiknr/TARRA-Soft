@@ -26,12 +26,16 @@ function changeTheme() {
   root.dataset.themeTransition = "active";
   const transitionDocument = document as Document & { startViewTransition?: (callback: () => void) => { finished: Promise<void> } };
   if (transitionDocument.startViewTransition) {
-    const transition = transitionDocument.startViewTransition(cyclePreference);
-    void transition.finished.then(() => { delete root.dataset.themeTransition; }, () => { delete root.dataset.themeTransition; });
-  } else {
-    cyclePreference();
-    window.setTimeout(() => { delete root.dataset.themeTransition; }, 520);
+    try {
+      const transition = transitionDocument.startViewTransition(cyclePreference);
+      void transition.finished.then(() => { delete root.dataset.themeTransition; }, () => { delete root.dataset.themeTransition; });
+      return;
+    } catch {
+      // A browser may expose the API but still fail to start a transition.
+    }
   }
+  cyclePreference();
+  window.setTimeout(() => { delete root.dataset.themeTransition; }, 520);
 }
 
 const nextPreference = computed<ThemePreference>(() => {
