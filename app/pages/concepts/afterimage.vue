@@ -17,8 +17,9 @@ useSeoMeta({
 <template>
   <main class="afterimage-site">
     <header class="afterimage-header">
-      <NuxtLink to="/" aria-label="Back to primary TARRA Soft concept"><BrandMark light /></NuxtLink>
+      <NuxtLink to="/" aria-label="Back to primary TARRA Soft concept"><BrandMark /></NuxtLink>
       <span>INDEPENDENT TECHNOLOGY STUDIO / 2026</span>
+      <ThemeSwitcher />
       <NuxtLink class="afterimage-back" to="/">Return to primary concept ↗</NuxtLink>
     </header>
     <section class="afterimage-hero">
