@@ -36,6 +36,7 @@ onBeforeUnmount(() => {
         <span class="audience-switch-divider" aria-hidden="true">/</span>
         <NuxtLink :to="agentPath" :aria-current="isAgentMode ? 'page' : undefined">{{ t("site.navigation.agent") }}</NuxtLink>
       </nav>
+      <ThemeSwitcher />
       <LanguageSwitcher />
       <a v-if="!isAgentMode" class="header-cta" href="#contact">{{ t("site.navigation.contact") }} <span aria-hidden="true">↗</span></a>
       <a v-else class="header-cta" href="https://github.com/txufiknr/TARRA-Soft" target="_blank" rel="noopener noreferrer">{{ t("site.navigation.github") }} <span aria-hidden="true">↗</span></a>
