@@ -141,6 +141,8 @@
 .portfolio-stack-group ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .portfolio-stack-group li{padding:6px 8px;border:1px solid var(--color-border);color:var(--color-text-secondary);font:500 8px/1.1 var(--font-mono)}
 .portfolio-stack-group li.portfolio-stack-item-featured{border-color:color-mix(in srgb,var(--color-accent-primary) 55%,var(--color-border));color:var(--color-accent-primary);background:var(--color-accent-soft)}
+.portfolio-stack-group li.portfolio-stack-item-architecture{border-style:dashed;color:var(--color-info)}
+.portfolio-page #ecosystem,.portfolio-page #capabilities,.portfolio-page #beliefs,.portfolio-page #contact{scroll-margin-top:96px}
 .portfolio-stack-group small{display:block;margin-top:15px;color:var(--color-text-muted);font-size:9px;line-height:1.7}
 .portfolio-journey{background:var(--color-surface)}
 .portfolio-journey-track{position:relative;max-width:1080px;margin:65px auto 0;padding-left:38px}
