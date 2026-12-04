@@ -83,6 +83,7 @@
 .pos-mockup{display:grid;grid-template-columns:42px minmax(0,1fr);width:min(79%,590px);min-height:190px;padding:10px;border:1px solid rgba(255,255,255,.14);background:rgba(11,12,22,.82);box-shadow:0 22px 70px rgba(0,0,0,.45);transform:perspective(900px) rotateY(-8deg) rotateX(3deg)}
 .pos-mockup-sidebar{display:flex;align-items:center;flex-direction:column;gap:18px;padding-top:8px;border-right:1px solid rgba(255,255,255,.09)}
 .pos-mockup-sidebar b{display:grid;width:22px;height:22px;place-items:center;background:rgba(146,111,255,.25);color:#cbb9ff;font:600 12px var(--font-display)}
+.pos-mockup-sidebar img{display:block;width:22px;height:22px;object-fit:contain}
 .pos-mockup-sidebar i{width:12px;height:12px;border:1px solid rgba(255,255,255,.18);border-radius:3px}
 .pos-mockup-main{padding:7px 12px}
 .pos-mockup-heading{display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.48);font:500 6px var(--font-mono);letter-spacing:.09em}
@@ -101,12 +102,7 @@
 .story-mockup-branches i:nth-child(2),.story-mockup-branches i:nth-child(4){margin-top:22px;background:#6aa4ff}
 .story-mockup-footer{margin-top:18px}
 .signal-mockup{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:100%;min-height:260px;text-align:center}
-.signal-mockup-ribbon{position:absolute;top:8%;left:30%;width:40%;height:80%;filter:drop-shadow(0 18px 28px rgba(104,67,224,.3));transform:rotate(-23deg)}
-.signal-mockup-ribbon i{position:absolute;inset:5% 28%;border-radius:50% 50% 40% 40%;background:linear-gradient(155deg,#9f7bff,#3979e7 76%);transform:skewY(-18deg)}
-.signal-mockup-ribbon i:nth-child(2){inset:18% 2% 20% 52%;opacity:.8;transform:rotate(42deg) skewY(15deg);background:linear-gradient(150deg,#7d68e6,#2378c8)}
-.signal-mockup-ribbon i:nth-child(3){inset:22% 52% 17% 6%;opacity:.7;transform:rotate(-35deg) skewY(-10deg);background:linear-gradient(150deg,#a88bff,#365ac9)}
-.signal-mockup>span{position:relative;font:600 clamp(26px,3.6vw,54px)/.94 var(--font-display);letter-spacing:-.08em;text-align:center;text-shadow:0 8px 35px rgba(0,0,0,.35)}
-.signal-mockup small{position:relative;margin-top:20px;color:rgba(255,255,255,.6);font:500 7px var(--font-mono);letter-spacing:.2em}
+.signal-mockup-ribbon{position:absolute;top:11%;left:27%;width:46%;height:76%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(104,67,224,.3));transform:rotate(-17deg);opacity:.92}
 .dhikr-product-preview{position:relative;display:grid;place-items:center;width:min(72%,340px);height:218px;padding:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,#161d24,#0d1519);box-shadow:0 24px 60px rgba(0,0,0,.4);transform:perspective(900px) rotateY(6deg) rotateX(2deg)}
 .dhikr-product-preview>img:first-child{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.28))}
 .dhikr-product-preview .dhikr-product-logo{position:absolute;right:15px;bottom:14px;width:34px;height:34px;object-fit:contain;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(8,12,16,.86);padding:4px}
