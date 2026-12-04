@@ -61,6 +61,15 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   console.error("Hero scene theme listener is missing or not cleaned up.");
   process.exitCode = 1;
 }
+const lightHeroMark = scene.match(/\/\/ Keep the signature mark recognizable, but let it recede against the light canvas\.([\\s\\S]*?)\n    };/)?.[1] ?? "";
+if (!lightHeroMark.includes("0xd8d3e5") || !lightHeroMark.includes("0xb7b1c8") || !lightHeroMark.includes("lightMode ? 0.045 : 0.16")) {
+  console.error("Hero mark must use a softer material palette in light theme and restore its original finish in dark theme.");
+  process.exitCode = 1;
+}
+if (!overrides.includes('.hero-visual-scene .ribbon-fallback{opacity:.68;filter:saturate(.72)')) {
+  console.error("SVG hero fallback must also be subdued in light theme.");
+  process.exitCode = 1;
+}
 if (!english.site?.theme || !indonesian.site?.theme) {
   console.error("Theme preference translations are missing.");
   process.exitCode = 1;
