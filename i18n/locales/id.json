@@ -275,6 +275,7 @@
       "description": "Saya membangun produk digital di bidang web, mobile, sistem backend, dan AI terapan. Saya memperhatikan detail yang membuat software benar-benar berguna: pengalaman yang jelas, fondasi yang andal, dan eksekusi yang matang.",
       "primary": "Jelajahi karya pilihan",
       "secondary": "Mulai percakapan",
+      "linkedin": "Terhubung di LinkedIn",
       "socialLabel": "TEMUKAN SAYA DI",
       "portraitAlt": "Foto Taufik Nur Rahmanda",
       "imageCaption": "SOSOK DI BALIK SISTEM",
@@ -282,7 +283,7 @@
       "availability": "MEMBANGUN DI TARRA SOFT"
     },
     "proof": {
-      "experienceValue": "8+",
+      "experienceValue": "9+",
       "experienceLabel": "tahun di bidang software engineering",
       "founderValue": "01",
       "founderLabel": "studio independen",
@@ -431,6 +432,17 @@
             "first": "Arah produk & arsitektur",
             "second": "Web, mobile, dan platform engineering",
             "third": "AI terapan dan sistem terhubung"
+          }
+        },
+        "scCyber": {
+          "period": "OKT — NOV 2026",
+          "role": "Senior Software Engineer",
+          "organization": "SC Cyber · brand dari softScheck APAC",
+          "description": "Bekerja sebagai Senior Software Engineer di SC Cyber, berkontribusi dengan keahlian engineering dalam brand softScheck APAC.",
+          "highlights": {
+            "first": "Rekayasa perangkat lunak",
+            "second": "Delivery engineering",
+            "third": "Pemecahan masalah kolaboratif"
           }
         },
         "nurosoft": {
