@@ -7,6 +7,8 @@ const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.
 const englishHtml = await readFile(resolve(output, "index.html"), "utf8");
 const indonesianHtml = await readFile(resolve(output, "id/index.html"), "utf8");
 const afterimageHtml = await readFile(resolve(output, "concepts/afterimage/index.html"), "utf8");
+const profileHtml = await readFile(resolve(output, "@txufiknr/index.html"), "utf8");
+const profileIdHtml = await readFile(resolve(output, "id/@txufiknr/index.html"), "utf8");
 const privacyHtml = await readFile(resolve(output, "privacy/dhikr-counter/index.html"), "utf8");
 const termsHtml = await readFile(resolve(output, "terms/dhikr-counter/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
@@ -54,6 +56,22 @@ assertEnglishOnlyLegalPage(termsHtml, { path: "/terms/dhikr-counter", heading: "
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
 assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
+
+function assertProfileMetadata(html, { locale, path }) {
+  assert.match(html, new RegExp(`<html[^>]*\\\\blang="${locale}"`, "i"));
+  const canonicalTags = tags(html, (tag) => /\\brel="canonical"/i.test(tag));
+  assert.equal(canonicalTags.length, 1, "Portfolio page must have exactly one canonical");
+  assert.equal(attribute(canonicalTags[0], "href"), `${siteUrl}${path}`);
+  assert.match(html, /index,follow/i);
+  assert.match(html, /property="og:image"/i);
+  assert.match(html, /name="twitter:image"/i);
+  assert.match(html, /application\\/ld\\+json/i);
+  assert.match(html, /ProfilePage/);
+  assert.match(html, /Taufik Nur Rahmanda/);
+}
+assertProfileMetadata(profileHtml, { locale: "en", path: "/@txufiknr" });
+assertProfileMetadata(profileIdHtml, { locale: "id-ID", path: "/id/@txufiknr" });
+
 assert.doesNotMatch(afterimageHtml, /hreflang="id-ID"/i, "Afterimage must not claim an Indonesian alternate");
 
 for (const [html, language] of [[englishHtml, "en"], [indonesianHtml, "id-ID"]]) {
@@ -74,6 +92,9 @@ assert.ok(sitemap.includes(`<loc>${siteUrl}/id</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/dhikr-counter</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/dhikr-counter</loc>`));
+
+assert.ok(sitemap.includes(`<loc>${siteUrl}/@txufiknr</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/id/@txufiknr</loc>`));
 for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter"]) {
   const location = `<loc>${siteUrl}${legalPath}</loc>`;
   const start = sitemap.indexOf(location);
