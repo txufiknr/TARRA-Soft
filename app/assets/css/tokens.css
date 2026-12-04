@@ -57,15 +57,15 @@
   --line: var(--color-border);
 
   /* Shared fluid typography scale */
-  --type-display-xl: clamp(3.25rem, 6.5vw, 6.25rem);
-  --type-display-lg: clamp(2.625rem, 5.2vw, 4.875rem);
+  --type-display-xl: clamp(3rem, 5.4vw, 5.5rem);
+  --type-display-lg: clamp(2.5rem, 4.5vw, 4.25rem);
   --type-heading-md: clamp(1.75rem, 2.5vw, 2.25rem);
-  --type-stat: clamp(2rem, 3vw, 2.75rem);
-  --type-body-lg: clamp(.875rem, 1.05vw, .9375rem);
-  --type-body-md: .875rem;
-  --type-body-sm: .8125rem;
-  --type-label: .6875rem;
-  --type-meta: .625rem;
+  --type-stat: clamp(2.75rem, 3.8vw, 3.5rem);
+  --type-body-lg: clamp(.9375rem, 1.1vw, 1rem);
+  --type-body-md: clamp(.875rem, 1vw, .9375rem);
+  --type-body-sm: clamp(.8125rem, .9vw, .875rem);
+  --type-label: .75rem;
+  --type-meta: .6875rem;
   --gradient-accent: linear-gradient(105deg, #a46aff 5%, #6267ff 49%, #2296ff);
 }
 
