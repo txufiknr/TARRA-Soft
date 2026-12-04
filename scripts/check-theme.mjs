@@ -63,7 +63,7 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   process.exitCode = 1;
 }
 const heroThemeStart = scene.indexOf("const onThemeChange = (event: Event) => {");
-const heroThemeEnd = scene.indexOf("\\n    };", heroThemeStart);
+const heroThemeEnd = scene.indexOf("    };", heroThemeStart);", heroThemeStart);
 const heroThemeBlock = heroThemeStart >= 0 && heroThemeEnd > heroThemeStart
   ? scene.slice(heroThemeStart, heroThemeEnd)
   : "";
