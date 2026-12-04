@@ -260,5 +260,225 @@
     },
     "humanExperience": "Lihat pengalaman Human",
     "footerNote": "INFORMASI PERUSAHAAN PUBLIK / DIPERBARUI 2026"
+  },
+  "portfolio": {
+    "seo": {
+      "title": "Taufik Nur Rahmanda — Software Engineer & Founder",
+      "description": "Portofolio Taufik Nur Rahmanda: rekayasa software, pengembangan produk, aplikasi mobile dan web, sistem backend, serta AI terapan.",
+      "ogTitle": "Taufik Nur Rahmanda — The Builder's Signal",
+      "ogDescription": "Software engineer dan founder yang membangun produk digital serta sistem di baliknya."
+    },
+    "hero": {
+      "eyebrow": "PORTOFOLIO PERSONAL / 001",
+      "role": "Software engineer · Founder · Product builder",
+      "description": "Saya membangun produk digital di bidang web, mobile, sistem backend, dan AI terapan. Saya memperhatikan detail yang membuat software benar-benar berguna: pengalaman yang jelas, fondasi yang andal, dan eksekusi yang matang.",
+      "primary": "Jelajahi karya pilihan",
+      "secondary": "Mulai percakapan",
+      "socialLabel": "TEMUKAN SAYA DI",
+      "portraitAlt": "Foto Taufik Nur Rahmanda",
+      "imageCaption": "SOSOK DI BALIK SISTEM",
+      "scroll": "GULIR UNTUK MENJELAJAHI",
+      "availability": "MEMBANGUN DI TARRA SOFT"
+    },
+    "proof": {
+      "experienceValue": "8+",
+      "experienceLabel": "tahun di bidang software engineering",
+      "founderValue": "01",
+      "founderLabel": "studio independen",
+      "disciplinesValue": "04",
+      "disciplinesLabel": "disiplin yang saling terhubung",
+      "note": "Berangkat dari pemahaman produk, kedalaman engineering, dan hasil yang benar-benar berguna."
+    },
+    "work": {
+      "index": "01 / KARYA PILIHAN",
+      "eyebrow": "GAGASAN MENJADI SISTEM",
+      "title": "Beberapa hal yang sedang saya bangun.",
+      "description": "Pilihan produk dan pengalaman digital yang mencerminkan cara saya berpikir, merancang, dan melakukan engineering. Setiap proyek membawa masalah dan pertimbangan yang berbeda.",
+      "roleLabel": "PERAN SAYA",
+      "statusLabel": "STATUS PROYEK",
+      "stackLabel": "TEKNOLOGI",
+      "openProject": "Jelajahi proyek",
+      "privateProject": "Dalam pengembangan aktif",
+      "visualLabel": "STUDI SISTEM",
+      "projects": {
+        "tarrapos": {
+          "title": "TarraPOS",
+          "category": "SOFTWARE BISNIS / PRODUK",
+          "summary": "Pengalaman point-of-sale AI-native dan offline-first yang dirancang berdasarkan realitas operasional bisnis sehari-hari.",
+          "role": "Founder · Produk & engineering",
+          "status": "Dalam pengembangan aktif",
+          "outcome": "Operasional yang andal terlebih dahulu. Kecerdasan hadir saat membuat produk lebih berguna.",
+          "visual": "OPERASIONAL BISNIS ADAPTIF"
+        },
+        "twistloom": {
+          "title": "Twistloom",
+          "category": "AI / STORYTELLING",
+          "summary": "Platform storytelling AI-native untuk membuat dan membaca novel serta interactive fiction—dengan narasi bercabang dan kontinuitas cerita jangka panjang.",
+          "role": "Founder · Produk & engineering",
+          "status": "MVP publik",
+          "outcome": "Dunia cerita harus mengingat apa yang terjadi—dan apa yang mungkin terjadi.",
+          "visual": "NARASI / MESIN MULTIVERSE"
+        },
+        "signal": {
+          "title": "TARRA Soft — SIGNAL",
+          "category": "DESIGN ENGINEERING / WEB",
+          "summary": "Pengalaman website perusahaan yang imersif, memadukan desain editorial, identitas visual khusus, WebGL, dan motion yang terorkestrasi.",
+          "role": "Founder · Desain & engineering",
+          "status": "Live",
+          "outcome": "Antarmuka sinematik yang dibangun di atas konten semantik dan arsitektur rendering yang disiplin.",
+          "visual": "ENGINEERING WHAT'S NEXT"
+        },
+        "dhikr": {
+          "title": "Dhikr Counter",
+          "category": "MOBILE / UTILITAS HARIAN",
+          "summary": "Pengalaman mobile yang fokus untuk mencatat dzikir harian, dirancang agar aktivitas kecil yang berulang terasa tenang dan mudah.",
+          "role": "Produk & mobile engineering",
+          "status": "Terbit di Google Play",
+          "outcome": "Utilitas ringan dan jelas untuk mendukung rutinitas sederhana.",
+          "visual": "RUTINITAS HARIAN YANG TENANG"
+        }
+      }
+    },
+    "capabilities": {
+      "index": "02 / DISIPLIN ENGINEERING",
+      "eyebrow": "DARI ANTARMUKA HINGGA INFRASTRUKTUR",
+      "title": "Lapisan berbeda. Satu pola pikir produk.",
+      "description": "Saya menikmati pekerjaan yang menghubungkan pengalaman produk dengan sistem engineering—antara apa yang digunakan orang dan fondasi yang membuatnya dapat diandalkan.",
+      "items": {
+        "product": {
+          "title": "Product engineering",
+          "description": "Mengubah gagasan yang masih abstrak menjadi alur produk, fitur yang berguna, dan sistem yang mudah dipelihara—dari keputusan awal hingga produk yang digunakan.",
+          "index": "01 / PRODUK"
+        },
+        "web": {
+          "title": "Web & interface engineering",
+          "description": "Aplikasi responsif dan server-rendered, sistem komponen, implementasi desain, aksesibilitas, dan antarmuka yang memperhatikan performa.",
+          "index": "02 / WEB"
+        },
+        "mobile": {
+          "title": "Mobile engineering",
+          "description": "Pengembangan aplikasi cross-platform dan native, penyimpanan lokal, kemampuan perangkat, perilaku offline, dan kualitas rilis.",
+          "index": "03 / MOBILE"
+        },
+        "platform": {
+          "title": "Backend & applied AI",
+          "description": "Typed API, pemodelan data, integrasi, retrieval, orkestrasi model, dan fondasi platform yang dapat diandalkan.",
+          "index": "04 / PLATFORM"
+        }
+      }
+    },
+    "stack": {
+      "index": "03 / TOOLKIT",
+      "eyebrow": "TEKNOLOGI MELAYANI TUJUAN",
+      "title": "Toolkit modern yang terus berkembang.",
+      "description": "Pilihan teknologi yang saya gunakan, pernah gunakan untuk merilis produk, atau sedang aktif saya bangun. Labelnya membedakan pengalaman langsung dari arsitektur yang masih dalam proses implementasi.",
+      "stages": {
+        "active": "DIGUNAKAN AKTIF",
+        "production": "PENGALAMAN PRODUKSI",
+        "architecture": "ARSITEKTUR SAAT INI",
+        "exploring": "DITERAPKAN / DIEKSPLORASI"
+      },
+      "groups": {
+        "web": {
+          "title": "Aplikasi web",
+          "description": "Antarmuka, rendering, dan framework aplikasi"
+        },
+        "api": {
+          "title": "Backend & API",
+          "description": "Layanan, kontrak bertipe, dan orkestrasi"
+        },
+        "mobile": {
+          "title": "Mobile",
+          "description": "Aplikasi cross-platform dan native"
+        },
+        "data": {
+          "title": "Data & persistence",
+          "description": "Data relasional, migrasi, dan vector retrieval"
+        },
+        "ai": {
+          "title": "AI terapan",
+          "description": "Retrieval, embedding, dan orkestrasi model"
+        },
+        "creative": {
+          "title": "Creative engineering",
+          "description": "Sistem visual, shader, dan motion"
+        },
+        "infrastructure": {
+          "title": "Infrastruktur & delivery",
+          "description": "Deployment, otomasi, dan tooling developer"
+        }
+      },
+      "notes": {
+        "nuxt": "Framework yang digunakan untuk website TARRA Soft saat ini.",
+        "sveltekit": "Dipilih untuk pengalaman backoffice TarraPOS; implementasi sedang berjalan.",
+        "hono": "Arah typed RPC untuk API TarraPOS; bagian dari arsitektur yang sedang dibangun."
+      }
+    },
+    "journey": {
+      "index": "04 / PERJALANAN",
+      "eyebrow": "TERUS MEMBANGUN",
+      "title": "Dari merilis software hingga membangun produk.",
+      "description": "Benang merahnya tetap sama: pahami masalahnya, buat sistem yang mudah dipahami, lalu hadirkan sesuatu yang bisa diandalkan.",
+      "current": "SAAT INI",
+      "entries": {
+        "tarra": {
+          "period": "APR 2026 — SEKARANG",
+          "role": "Founder · Software Engineer",
+          "organization": "TARRA Soft",
+          "description": "Membangun studio teknologi independen dan mengembangkan produk di bidang point-of-sale, storytelling AI-native, serta pengalaman digital.",
+          "highlights": [
+            "Arah produk & arsitektur",
+            "Web, mobile, dan platform engineering",
+            "AI terapan dan sistem terhubung"
+          ]
+        },
+        "nurosoft": {
+          "period": "2019 — APR 2026",
+          "role": "Senior Software Engineer",
+          "organization": "Nurosoft Consulting",
+          "description": "Berkontribusi pada pengembangan produk web dan mobile di lingkungan kerja kolaboratif, termasuk delivery, maintenance, dan pemecahan masalah engineering.",
+          "highlights": [
+            "Aplikasi web dan mobile cross-platform",
+            "Pemecahan masalah teknis dan delivery",
+            "Kolaborasi lintas fungsi produk dan engineering"
+          ]
+        }
+      }
+    },
+    "principles": {
+      "index": "05 / CARA SAYA MEMBANGUN",
+      "eyebrow": "ENGINEERING ADALAH SERANGKAIAN KEPUTUSAN",
+      "title": "Hal yang penting, lebih dari sekadar kode.",
+      "items": {
+        "intent": {
+          "title": "Mulai dari masalahnya.",
+          "description": "Arsitektur terbaik adalah yang memungkinkan perilaku produk yang tepat—bukan yang memiliki bagian paling banyak."
+        },
+        "resilience": {
+          "title": "Rancang untuk kondisi nyata.",
+          "description": "Koneksi terputus, perangkat yang beragam, kebutuhan yang berubah, dan kesalahan manusia adalah bagian dari lingkungan penggunaan."
+        },
+        "clarity": {
+          "title": "Buat kompleksitas mudah dipahami.",
+          "description": "Sistem yang baik mengurangi kejutan. Antarmuka yang baik membantu orang memahami apa yang sedang terjadi dan langkah berikutnya."
+        }
+      }
+    },
+    "contact": {
+      "index": "06 / KONTAK",
+      "eyebrow": "PUNYA SESUATU YANG LAYAK DIBANGUN?",
+      "titleLineOne": "Mari buat",
+      "titleLineTwo": "sesuatu berarti.",
+      "description": "Saya senang terhubung dengan orang-orang yang mengerjakan produk bermanfaat, masalah engineering yang menarik, dan gagasan ambisius.",
+      "emailLabel": "KIRIM EMAIL",
+      "linkedinLabel": "TERHUBUNG DI LINKEDIN",
+      "githubLabel": "JELAJAHI GITHUB",
+      "closing": "TERIMA KASIH SUDAH MELUANGKAN WAKTU."
+    },
+    "accessibility": {
+      "skip": "Lewati ke konten portofolio",
+      "external": "Membuka tab baru",
+      "projectVisual": "Pratinjau proyek dekoratif"
+    }
   }
 }
