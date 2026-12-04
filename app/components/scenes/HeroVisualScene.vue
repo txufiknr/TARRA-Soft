@@ -162,13 +162,13 @@ async function initializeScene(): Promise<void> {
     const onThemeChange = (event: Event) => {
       const theme = (event as CustomEvent<{ theme?: string }>).detail?.theme;
       const lightMode = theme === "light";
-      // Preserve the same three-ribbon gradient composition, with a softer palette
-      // tuned for the brighter canvas rather than flattening the mark with opacity.
+      // Use brighter, more chromatic tints on the light canvas. Keep the same
+      // purple-to-blue ribbon gradients, but avoid grey-lavender midtones.
       const palette = lightMode
         ? {
-            backFold: { start: 0x6544a9, end: 0x8060c4, side: 0x493477 },
-            frontFold: { start: 0x8159c8, end: 0x4386d0, side: 0x51438f },
-            top: { start: 0x9253c9, end: 0x4386d0, side: 0x5b408f }
+            backFold: { start: 0x8b5cf6, end: 0x818cf8, side: 0x6d28d9 },
+            frontFold: { start: 0xa855f7, end: 0x60a5fa, side: 0x4f46e5 },
+            top: { start: 0xc084fc, end: 0x60a5fa, side: 0x6b4bc6 }
           }
         : {
             backFold: { start: 0x3a06a5, end: 0x581bc1, side: 0x260078 },
@@ -180,18 +180,20 @@ async function initializeScene(): Promise<void> {
         const colors = palette[key];
         applyGradient(geometry, colors.start, colors.end);
         materials[0].color.setHex(colors.side);
-        materials[1].emissiveIntensity = lightMode ? 0.075 : 0.16;
+        materials[1].emissive.setHex(lightMode ? 0x281044 : 0x17002e);
+        materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16;
       });
 
-      hemisphere.color.setHex(lightMode ? 0xd7dcff : 0xbfc5ff);
-      hemisphere.groundColor.setHex(lightMode ? 0x30234a : 0x160626);
-      hemisphere.intensity = lightMode ? 0.82 : 1.05;
-      violetLight.color.setHex(lightMode ? 0xa77be8 : 0x9a4dff);
-      violetLight.intensity = lightMode ? 1.45 : 2.1;
-      blueLight.color.setHex(lightMode ? 0x6598dc : 0x3b8eff);
-      blueLight.intensity = lightMode ? 1.12 : 1.55;
-      rimLight.color.setHex(lightMode ? 0x8b70d0 : 0x5b2bff);
-      rimLight.intensity = lightMode ? 8.5 : 14;
+      // Keep illumination strong enough to preserve saturation under ACES tone mapping.
+      hemisphere.color.setHex(lightMode ? 0xe3e5ff : 0xbfc5ff);
+      hemisphere.groundColor.setHex(lightMode ? 0x21143d : 0x160626);
+      hemisphere.intensity = lightMode ? 1.05 : 1.05;
+      violetLight.color.setHex(lightMode ? 0xc084fc : 0x9a4dff);
+      violetLight.intensity = lightMode ? 1.9 : 2.1;
+      blueLight.color.setHex(lightMode ? 0x60a5fa : 0x3b8eff);
+      blueLight.intensity = lightMode ? 1.45 : 1.55;
+      rimLight.color.setHex(lightMode ? 0xa78bfa : 0x5b2bff);
+      rimLight.intensity = lightMode ? 11 : 14;
 
       orbitMaterialA.color.setHex(lightMode ? 0x8067c8 : 0x7657ff);
       orbitMaterialA.opacity = lightMode ? 0.12 : 0.2;
