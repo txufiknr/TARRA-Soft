@@ -4,6 +4,7 @@ const read = (path) => readFileSync(path, "utf8");
 const tokens = read("app/assets/css/tokens.css");
 const base = read("app/assets/css/base.css");
 const overrides = read("app/assets/css/theme-overrides.css");
+const motion = read("app/assets/css/motion.css");
 const nuxt = read("nuxt.config.ts");
 const switcher = read("app/components/layout/ThemeSwitcher.vue");
 const scene = read("app/components/scenes/HeroVisualScene.vue");
@@ -59,6 +60,40 @@ if (!switcher.includes("startViewTransition") || !switcher.includes("cyclePrefer
 }
 if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.includes('window.removeEventListener("tarra-theme-change"')) {
   console.error("Hero scene theme listener is missing or not cleaned up.");
+  process.exitCode = 1;
+}
+const heroThemeStart = scene.indexOf("const onThemeChange = (event: Event) => {");
+const heroThemeEnd = scene.indexOf("    };", heroThemeStart);
+const heroThemeBlock = heroThemeStart >= 0 && heroThemeEnd > heroThemeStart
+  ? scene.slice(heroThemeStart, heroThemeEnd)
+  : "";
+if (!heroThemeBlock.includes("applyGradient(geometry, colors.start, colors.end)") || !heroThemeBlock.includes("materials[0].color.setHex(colors.side)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16")) {
+  console.error("Hero ribbon must apply a complete theme-specific gradient, edge, and lighting palette.");
+  process.exitCode = 1;
+}
+if (!scene.includes("backFold: { start: 0x8b5cf6, end: 0x818cf8, side: 0x6d28d9 }") || !scene.includes("frontFold: { start: 0xa855f7, end: 0x60a5fa, side: 0x4f46e5 }") || !scene.includes("top: { start: 0xc084fc, end: 0x60a5fa, side: 0x6b4bc6 }")) {
+  console.error("Light theme must use a bright, saturated purple-blue ribbon palette.");
+  process.exitCode = 1;
+}
+if (!heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16") || !heroThemeBlock.includes("hemisphere.intensity = 1.05") || !heroThemeBlock.includes("violetLight.intensity = lightMode ? 1.9 : 2.1")) {
+  console.error("Light-theme hero lighting must preserve colour saturation rather than dimming the mark.");
+  process.exitCode = 1;
+}
+if (!scene.includes("vertexColors: true") || !scene.includes("start: 0x6420d8, end: 0x087cff") || !scene.includes("start: 0x7900df, end: 0x087cff")) {
+  console.error("Dark theme must retain its original multi-colour purple-to-blue vertex gradients.");
+  process.exitCode = 1;
+}
+if (!motion.includes('.ribbon-fallback {\n  overflow: visible;\n  opacity: 0;') || !motion.includes('.ribbon-stage[data-webgl="unavailable"] .ribbon-fallback') || !motion.includes('.ribbon-stage[data-webgl="context-lost"] .ribbon-fallback')) {
+  console.error("The static hero mark must stay hidden until WebGL is unavailable.");
+  process.exitCode = 1;
+}
+const reducedMotionFallback = motion.match(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.ribbon-stage \.ribbon-fallback \{([^}]*)\}/)?.[1] ?? "";
+if (!reducedMotionFallback.includes("opacity: .88 !important") || !reducedMotionFallback.includes("transform: scale(.96)") || !motion.includes('.ribbon-stage .ribbon-canvas {\n    opacity: 0 !important;')) {
+  console.error("Reduced motion must show only the static SVG hero mark.");
+  process.exitCode = 1;
+}
+if (overrides.includes('.hero-visual-scene[data-webgl="loading"] .ribbon-fallback')) {
+  console.error("Hero fallback visibility must be theme-independent and live in shared motion styles.");
   process.exitCode = 1;
 }
 if (!english.site?.theme || !indonesian.site?.theme) {
