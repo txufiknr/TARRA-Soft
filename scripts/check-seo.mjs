@@ -124,10 +124,10 @@ for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter"]) {
   assert.doesNotMatch(sitemap.slice(blockStart, blockEnd), /xhtml:link/, "English-only legal pages must not have hreflang alternates");
 }
 
-assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
-assert.equal((sitemap.match(/hreflang="id"/g) || []).length, 2);
-assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
-assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 2);
+assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 4);
+assert.equal((sitemap.match(/hreflang="id"/g) || []).length, 4);
+assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 4);
+assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 4);
 assert.ok(!sitemap.includes("/concepts/afterimage"), "Noindex concept routes must not appear in the sitemap");
 await access(resolve(output, "og-image.svg"));
 await access(resolve(output, "og-image-id.svg"));
