@@ -473,7 +473,8 @@
       "emailLabel": "KIRIM EMAIL",
       "linkedinLabel": "TERHUBUNG DI LINKEDIN",
       "githubLabel": "JELAJAHI GITHUB",
-      "closing": "TERIMA KASIH SUDAH MELUANGKAN WAKTU."
+      "closing": "TERIMA KASIH SUDAH MELUANGKAN WAKTU.",
+      "channels": "EMAIL / LINKEDIN / GITHUB"
     },
     "accessibility": {
       "skip": "Lewati ke konten portofolio",
