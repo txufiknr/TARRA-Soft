@@ -12,6 +12,14 @@ const ALTERNATE_LOCALES = [
   { language: "x-default", path: "/" }
 ] as const;
 
+const PERSONAL_PROFILE_PATHS = ["/@txufiknr", "/id/@txufiknr"] as const;
+const PERSONAL_PROFILE_ALTERNATES = [
+  { language: "en", path: "/@txufiknr" },
+  { language: "id", path: "/id/@txufiknr" },
+  { language: "id-ID", path: "/id/@txufiknr" },
+  { language: "x-default", path: "/@txufiknr" }
+] as const;
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -39,12 +47,24 @@ export default defineEventHandler((event) => {
       "  </url>"
     ].join("\n");
   });
+  const profileUrls = PERSONAL_PROFILE_PATHS.map((path) => {
+    const alternates = PERSONAL_PROFILE_ALTERNATES.map(({ language, path: alternatePath }) => {
+      const href = escapeXml(absoluteUrl(alternatePath));
+      return `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}" />`;
+    });
+    return [
+      "  <url>",
+      `    <loc>${escapeXml(absoluteUrl(path))}</loc>`,
+      ...alternates,
+      "  </url>"
+    ].join("\n");
+  });
   const legalUrls = ENGLISH_ONLY_LEGAL_PATHS.map((path) => [
     "  <url>",
     `    <loc>${escapeXml(absoluteUrl(path))}</loc>`,
     "  </url>"
   ].join("\n"));
-  const urls = indexable ? [...localizedUrls, ...legalUrls] : [];
+  const urls = indexable ? [...localizedUrls, ...profileUrls, ...legalUrls] : [];
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',

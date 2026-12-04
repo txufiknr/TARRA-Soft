@@ -5,3 +5,5 @@
 
 .hero-visual-scene{z-index:0;opacity:.92}.hero-visual-scene .ribbon-fallback{left:32%;width:68%;inset-inline:auto 0}
 @media(max-width:760px){.hero-visual-scene{opacity:.62}.hero-visual-scene .ribbon-fallback{left:0;width:100%}}
+
+.button-secondary{color:#eee9ff;background:rgba(255,255,255,.035);border:1px solid rgba(160,137,255,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.025)}.button-secondary:hover{color:#fff;border-color:rgba(160,137,255,.78);background:rgba(109,74,211,.13);box-shadow:0 8px 28px rgba(65,48,160,.18)}

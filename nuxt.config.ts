@@ -50,7 +50,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/id", "/agent", "/id/agent", "/concepts/afterimage", "/privacy/dhikr-counter", "/terms/dhikr-counter", "/robots.txt", "/sitemap.xml"]
+      routes: ["/", "/id", "/agent", "/id/agent", "/concepts/afterimage", "/privacy/dhikr-counter", "/terms/dhikr-counter", "/@txufiknr", "/id/@txufiknr", "/robots.txt", "/sitemap.xml"]
     }
   },
   typescript: { strict: true, typeCheck: true }

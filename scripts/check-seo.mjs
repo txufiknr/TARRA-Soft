@@ -7,6 +7,8 @@ const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || "https://tarra-soft.vercel.
 const englishHtml = await readFile(resolve(output, "index.html"), "utf8");
 const indonesianHtml = await readFile(resolve(output, "id/index.html"), "utf8");
 const afterimageHtml = await readFile(resolve(output, "concepts/afterimage/index.html"), "utf8");
+const profileHtml = await readFile(resolve(output, "@txufiknr/index.html"), "utf8");
+const profileIdHtml = await readFile(resolve(output, "id/@txufiknr/index.html"), "utf8");
 const privacyHtml = await readFile(resolve(output, "privacy/dhikr-counter/index.html"), "utf8");
 const termsHtml = await readFile(resolve(output, "terms/dhikr-counter/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
@@ -54,6 +56,42 @@ assertEnglishOnlyLegalPage(termsHtml, { path: "/terms/dhikr-counter", heading: "
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
 assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
+
+function assertProfileMetadata(html, { locale, path }) {
+  assert.match(html, new RegExp('<html[^>]*lang="' + locale + '"', "i"));
+  const canonicalTags = tags(html, (tag) => /\brel="canonical"/i.test(tag));
+  assert.equal(canonicalTags.length, 1, "Portfolio page must have exactly one canonical");
+  assert.equal(attribute(canonicalTags[0], "href"), `${siteUrl}${path}`);
+  assert.match(html, /index,follow/i);
+  assert.match(html, /property="og:image"/i);
+  assert.match(html, /name="twitter:image"/i);
+  assert.match(html, /application\/ld\+json/i);
+  assert.match(html, /ProfilePage/);
+  assert.match(html, /Taufik Nur Rahmanda/);
+  const alternates = tags(html, (tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
+  const actual = alternates.map((tag) => [attribute(tag, "hreflang"), attribute(tag, "href")]).sort();
+  const expected = [
+    ["en", `${siteUrl}/@txufiknr`],
+    ["id", `${siteUrl}/id/@txufiknr`],
+    ["id-ID", `${siteUrl}/id/@txufiknr`],
+    ["x-default", `${siteUrl}/@txufiknr`]
+  ].sort();
+  assert.deepEqual(actual, expected, "Portfolio page must emit reciprocal localized alternates");
+}
+assertProfileMetadata(profileHtml, { locale: "en", path: "/@txufiknr" });
+assertProfileMetadata(profileIdHtml, { locale: "id-ID", path: "/id/@txufiknr" });
+
+for (const [html, expectedLanguage] of [[profileHtml, "en"], [profileIdHtml, "id-ID"]]) {
+  const jsonLdMarker = 'type="application/ld+json"';
+  const jsonLdMarkerIndex = html.indexOf(jsonLdMarker);
+  const jsonLdBodyStart = html.indexOf(">", jsonLdMarkerIndex) + 1;
+  const jsonLdBodyEnd = html.indexOf("</script>", jsonLdBodyStart);
+  assert.ok(jsonLdMarkerIndex >= 0 && jsonLdBodyStart > 0 && jsonLdBodyEnd > jsonLdBodyStart, "Portfolio JSON-LD must be present");
+  const graph = JSON.parse(html.slice(jsonLdBodyStart, jsonLdBodyEnd))["@graph"] || [];
+  assert.ok(graph.some((item) => item["@type"] === "Person" && item.name === "Taufik Nur Rahmanda"));
+  assert.ok(graph.some((item) => item["@type"] === "ProfilePage" && item.inLanguage === expectedLanguage));
+}
+
 assert.doesNotMatch(afterimageHtml, /hreflang="id-ID"/i, "Afterimage must not claim an Indonesian alternate");
 
 for (const [html, language] of [[englishHtml, "en"], [indonesianHtml, "id-ID"]]) {
@@ -74,6 +112,9 @@ assert.ok(sitemap.includes(`<loc>${siteUrl}/id</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/dhikr-counter</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/dhikr-counter</loc>`));
+
+assert.ok(sitemap.includes(`<loc>${siteUrl}/@txufiknr</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/id/@txufiknr</loc>`));
 for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter"]) {
   const location = `<loc>${siteUrl}${legalPath}</loc>`;
   const start = sitemap.indexOf(location);
@@ -83,10 +124,10 @@ for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter"]) {
   assert.doesNotMatch(sitemap.slice(blockStart, blockEnd), /xhtml:link/, "English-only legal pages must not have hreflang alternates");
 }
 
-assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 2);
-assert.equal((sitemap.match(/hreflang="id"/g) || []).length, 2);
-assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 2);
-assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 2);
+assert.equal((sitemap.match(/hreflang="en"/g) || []).length, 4);
+assert.equal((sitemap.match(/hreflang="id"/g) || []).length, 4);
+assert.equal((sitemap.match(/hreflang="id-ID"/g) || []).length, 4);
+assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, 4);
 assert.ok(!sitemap.includes("/concepts/afterimage"), "Noindex concept routes must not appear in the sitemap");
 await access(resolve(output, "og-image.svg"));
 await access(resolve(output, "og-image-id.svg"));

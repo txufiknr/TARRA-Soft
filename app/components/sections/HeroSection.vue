@@ -2,6 +2,8 @@
 import SiteHeader from "~/components/layout/SiteHeader.vue";
 import HeroVisualScene from "~/components/scenes/HeroVisualScene.vue";
 const { t } = useI18n();
+const localePath = useLocalePath();
+const portfolioPath = localePath("profile");
 </script>
 
 <template>
@@ -26,6 +28,7 @@ const { t } = useI18n();
       <p class="hero-description">{{ t("home.hero.description") }}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#ecosystem">{{ t("home.hero.primaryCta") }} <span aria-hidden="true">↗</span></a>
+        <NuxtLink class="button button-secondary" :to="portfolioPath">{{ t("home.hero.portfolioCta") }} <span aria-hidden="true">↗</span></NuxtLink>
         <a class="text-link" href="#capabilities">{{ t("home.hero.secondaryCta") }} <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-footnote"><span>{{ t("home.hero.footnoteOne") }}</span><i /><span>{{ t("home.hero.footnoteTwo") }}</span><i /><span>{{ t("home.hero.footnoteThree") }}</span></div>
