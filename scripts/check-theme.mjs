@@ -63,8 +63,12 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   process.exitCode = 1;
 }
 const heroThemeBlock = scene.match(/const onThemeChange = \\(event: Event\\) => \\{([\\s\\S]*?)\\n    \\};/)?.[1] ?? "";
-if (!heroThemeBlock.includes("materials[0].color.setHex(0xffffff)") || !heroThemeBlock.includes("materials[1].color.setHex(0xffffff)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = 0.16")) {
-  console.error("Hero ribbon materials must preserve the same saturated vertex-colour palette in both themes.");
+if (heroThemeBlock.includes("materials[1].color.setHex") || heroThemeBlock.includes("materials[0].color.setHex") || heroThemeBlock.includes("emissiveIntensity =")) {
+  console.error("Theme changes must not override the hero ribbon's original material colours or gradient intensity.");
+  process.exitCode = 1;
+}
+if (!scene.includes("start: 0x6420d8, end: 0x087cff") || !scene.includes("start: 0x7900df, end: 0x087cff") || !scene.includes("vertexColors: true")) {
+  console.error("Hero ribbon must retain its multi-colour purple-to-blue vertex gradients.");
   process.exitCode = 1;
 }
 if (heroThemeBlock.includes("materials[1].color.setHex(lightMode") || heroThemeBlock.includes("materials[0].color.setHex(lightMode")) {
