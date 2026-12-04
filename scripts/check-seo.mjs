@@ -82,9 +82,12 @@ assertProfileMetadata(profileHtml, { locale: "en", path: "/@txufiknr" });
 assertProfileMetadata(profileIdHtml, { locale: "id-ID", path: "/id/@txufiknr" });
 
 for (const [html, expectedLanguage] of [[profileHtml, "en"], [profileIdHtml, "id-ID"]]) {
-  const jsonLdMatch = html.match(/<script[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/i);
-  assert.ok(jsonLdMatch, "Portfolio JSON-LD must be present");
-  const graph = JSON.parse(jsonLdMatch[1])["@graph"] || [];
+  const jsonLdMarker = 'type="application/ld+json"';
+  const jsonLdMarkerIndex = html.indexOf(jsonLdMarker);
+  const jsonLdBodyStart = html.indexOf(">", jsonLdMarkerIndex) + 1;
+  const jsonLdBodyEnd = html.indexOf("</script>", jsonLdBodyStart);
+  assert.ok(jsonLdMarkerIndex >= 0 && jsonLdBodyStart > 0 && jsonLdBodyEnd > jsonLdBodyStart, "Portfolio JSON-LD must be present");
+  const graph = JSON.parse(html.slice(jsonLdBodyStart, jsonLdBodyEnd))["@graph"] || [];
   assert.ok(graph.some((item) => item["@type"] === "Person" && item.name === "Taufik Nur Rahmanda"));
   assert.ok(graph.some((item) => item["@type"] === "ProfilePage" && item.inLanguage === expectedLanguage));
 }
