@@ -162,28 +162,29 @@ async function initializeScene(): Promise<void> {
     const onThemeChange = (event: Event) => {
       const theme = (event as CustomEvent<{ theme?: string }>).detail?.theme;
       const lightMode = theme === "light";
-      hemisphere.color.setHex(lightMode ? 0xd7dcff : 0xbfc5ff);
-      hemisphere.groundColor.setHex(lightMode ? 0x76658f : 0x160626);
-      hemisphere.intensity = lightMode ? 0.78 : 1.05;
-      violetLight.color.setHex(lightMode ? 0x8050d8 : 0x9a4dff);
-      violetLight.intensity = lightMode ? 1.45 : 2.1;
-      blueLight.color.setHex(lightMode ? 0x2869c7 : 0x3b8eff);
-      blueLight.intensity = lightMode ? 1.2 : 1.55;
-      rimLight.color.setHex(lightMode ? 0x6841d9 : 0x5b2bff);
-      rimLight.intensity = lightMode ? 8 : 14;
+      // Keep the same signature lighting and vertex-colour gradients in both themes.
+      // The transparent canvas changes with the page; the ribbon palette should not.
+      hemisphere.color.setHex(0xbfc5ff);
+      hemisphere.groundColor.setHex(0x160626);
+      hemisphere.intensity = 1.05;
+      violetLight.color.setHex(0x9a4dff);
+      violetLight.intensity = 2.1;
+      blueLight.color.setHex(0x3b8eff);
+      blueLight.intensity = 1.55;
+      rimLight.color.setHex(0x5b2bff);
+      rimLight.intensity = 14;
+
       orbitMaterialA.color.setHex(lightMode ? 0x6841d9 : 0x7657ff);
       orbitMaterialA.opacity = lightMode ? 0.13 : 0.2;
       orbitMaterialB.color.setHex(lightMode ? 0x245fc7 : 0x1686ff);
       orbitMaterialB.opacity = lightMode ? 0.1 : 0.14;
 
-      // Keep the signature mark recognizable, but let it recede against the light canvas.
-      parts.forEach(({ materials }, index) => {
-        const definition = definitions[index];
-        if (!definition) return;
-        materials[0].color.setHex(lightMode ? 0xb7b1c8 : definition.side);
-        materials[1].color.setHex(lightMode ? 0xd8d3e5 : 0xffffff);
-        materials[1].emissive.setHex(lightMode ? 0x09051a : 0x17002e);
-        materials[1].emissiveIntensity = lightMode ? 0.045 : 0.16;
+      // Preserve the brand mark's original per-ribbon gradients and deep edge colours.
+      parts.forEach(({ materials }) => {
+        materials[0].color.setHex(0xffffff);
+        materials[1].color.setHex(0xffffff);
+        materials[1].emissive.setHex(0x17002e);
+        materials[1].emissiveIntensity = 0.16;
       });
     };
     window.addEventListener("tarra-theme-change", onThemeChange);
