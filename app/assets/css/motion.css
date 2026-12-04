@@ -32,7 +32,7 @@
 
 .ribbon-fallback {
   overflow: visible;
-  opacity: .88;
+  opacity: 0;
   transform: scale(.96);
   filter: drop-shadow(0 24px 65px rgba(65, 29, 190, .24));
   transition: opacity 900ms var(--motion-ease-out), transform 1200ms var(--motion-ease-out);
@@ -88,6 +88,16 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+
+  /* Use the single static SVG mark only when motion is explicitly reduced. */
+  .ribbon-stage .ribbon-canvas {
+    opacity: 0 !important;
+  }
+
+  .ribbon-stage .ribbon-fallback {
+    opacity: .88 !important;
+    transform: scale(.96);
   }
 
   .ribbon-canvas,
