@@ -69,7 +69,9 @@ const generatedRoutes = [
   ".output/public/id/agent/index.html",
   ".output/public/concepts/afterimage/index.html",
   ".output/public/privacy/dhikr-counter/index.html",
-  ".output/public/terms/dhikr-counter/index.html"
+  ".output/public/terms/dhikr-counter/index.html",
+  ".output/public/@txufiknr/index.html",
+  ".output/public/id/@txufiknr/index.html"
 ];
 for (const route of generatedRoutes) {
   if (!existsSync(route)) {
