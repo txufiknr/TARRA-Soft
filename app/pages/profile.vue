@@ -16,7 +16,7 @@ const { t, locale } = useI18n();
 const runtimeConfig = useRuntimeConfig();
 const canonicalUrl = useCanonicalUrl();
 const socialImageUrl = useCanonicalUrl("/portfolio-og.svg");
-const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\\/+$/, "");
+const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/+$/, "");
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const root = ref<HTMLElement | null>(null);
 const portraitFailed = ref(false);
