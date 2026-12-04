@@ -5,7 +5,7 @@
 .audience-switch a[aria-current="page"]{background:rgba(143,117,255,.16);color:#f5f2ff;text-decoration:none}
 .audience-switch a:focus-visible{outline:1px solid #8f75ff;outline-offset:4px}
 .audience-switch-divider{padding-inline:1px;color:#4d4a58}
-.site-header-agent{background:#07070a}
+.site-header-agent{background:var(--color-canvas)}
 .agent-page{min-height:100vh;padding:92px 5.4vw 56px;background:#07070a;color:#f5f2ff}
 .agent-page-header,.agent-document,.agent-page-footer{width:min(820px,100%);margin-inline:auto}
 .agent-eyebrow,.agent-index{font:500 9px/1.6 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:#9384bd}

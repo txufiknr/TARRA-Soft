@@ -27,6 +27,16 @@ for (const [name, block] of [["dark", darkBlock], ["light", lightBlock]]) {
   }
 }
 const lightStickyHeader = overrides.match(/:root\[data-theme="light"\]\s+\.site-header-scrolled\s*\{([\s\S]*?)\}/)?.[1] ?? "";
+const agentStyles = read("app/assets/css/agent.css");
+const lightAgentFacts = overrides.match(/:root\[data-theme="light"\]\s+\.agent-facts>div\s*\{([^}]*)\}/)?.[1] ?? "";
+if (!lightAgentFacts.includes("background:transparent") || !lightAgentFacts.includes("border-color:var(--color-border)")) {
+  console.error("Agent facts must remain transparent with a semantic separator in light theme.");
+  process.exitCode = 1;
+}
+if (!/\.site-header-agent\s*\{[^}]*background:\s*var\(--color-canvas\)/s.test(agentStyles)) {
+  console.error("Agent header background must use the active canvas token in both themes.");
+  process.exitCode = 1;
+}
 if (!lightStickyHeader.includes("var(--color-canvas)") || !lightStickyHeader.includes("var(--color-divider)")) {
   console.error("Scrolled header is missing light-theme surface and divider tokens.");
   process.exitCode = 1;
