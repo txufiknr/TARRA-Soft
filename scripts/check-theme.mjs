@@ -62,9 +62,13 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   console.error("Hero scene theme listener is missing or not cleaned up.");
   process.exitCode = 1;
 }
-const lightHeroMark = scene.match(/\/\/ Keep the signature mark recognizable, but let it recede against the light canvas\.([\\s\\S]*?)\n    };/)?.[1] ?? "";
-if (!lightHeroMark.includes("0xd8d3e5") || !lightHeroMark.includes("0xb7b1c8") || !lightHeroMark.includes("lightMode ? 0.045 : 0.16")) {
-  console.error("Hero mark must use a softer material palette in light theme and restore its original finish in dark theme.");
+const heroThemeBlock = scene.match(/const onThemeChange = \\(event: Event\\) => \\{([\\s\\S]*?)\\n    \\};/)?.[1] ?? "";
+if (!heroThemeBlock.includes("materials[0].color.setHex(0xffffff)") || !heroThemeBlock.includes("materials[1].color.setHex(0xffffff)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = 0.16")) {
+  console.error("Hero ribbon materials must preserve the same saturated vertex-colour palette in both themes.");
+  process.exitCode = 1;
+}
+if (heroThemeBlock.includes("materials[1].color.setHex(lightMode") || heroThemeBlock.includes("materials[0].color.setHex(lightMode")) {
+  console.error("Theme changes must not flatten or desaturate the hero ribbon material palette.");
   process.exitCode = 1;
 }
 if (!motion.includes('.ribbon-fallback {\\n  overflow: visible;\\n  opacity: 0;') || !motion.includes('.ribbon-stage[data-webgl="unavailable"] .ribbon-fallback') || !motion.includes('.ribbon-stage[data-webgl="context-lost"] .ribbon-fallback')) {
