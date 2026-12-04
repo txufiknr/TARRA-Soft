@@ -3,7 +3,7 @@
 > **Route:** /@txufiknr  
 > **Owner:** Taufik Nur Rahmanda  
 > **Repository:** TARRA Soft  
-> **Status:** Planning specification — not yet implemented  
+> **Status:** Implementation in progress — see the feature branch / implementation PR  
 > **Design relationship:** Personal, human-led expression of TARRA Soft SIGNAL  
 > **Primary language:** English  
 > **Additional locale:** Bahasa Indonesia
@@ -1398,3 +1398,4 @@ When this document and a source-of-truth document appear to conflict, preserve t
 | Date | Change |
 |---|---|
 | 2026-12-04 | Initial personal portfolio roadmap authored. Defines the /@txufiknr route, SIGNAL-aligned art direction, content strategy, legacy portfolio audit, Nuxt architecture, motion system, implementation phases and release acceptance criteria. |
+| 2026-12-04 | Began the implementation sequence with the bilingual profile route, shared shell composition, curated project content, stack maturity labels, responsive SIGNAL styling, progressive motion, structured data, prerendering and automated checks. |
