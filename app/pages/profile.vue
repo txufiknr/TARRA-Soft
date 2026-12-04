@@ -59,10 +59,10 @@ const capabilities = computed(() => capabilityIds.map((id) => ({
 const stackGroups = [
   { id: "web", stage: "active", items: ["Nuxt 4", "Vue 3", "Next.js", "TypeScript"], architecture: ["SvelteKit"] },
   { id: "api", stage: "production", items: ["Node.js", "REST APIs"], architecture: ["Bun", "Hono", "Hono RPC"] },
-  { id: "mobile", stage: "production", items: ["Flutter", "Dart", "Kotlin", "Java"] },
-  { id: "data", stage: "production", items: ["PostgreSQL", "Neon", "Drizzle ORM", "pgvector", "MySQL", "Redis"] },
-  { id: "ai", stage: "exploring", items: ["RAG", "Embeddings", "Vector search", "LLM orchestration", "Multi-provider routing"] },
-  { id: "creative", stage: "active", items: ["Three.js", "GLSL", "GSAP", "ScrollTrigger", "CSS motion"] },
+  { id: "mobile", stage: "production", items: ["Flutter", "Dart", "Kotlin", "Java"], architecture: [] },
+  { id: "data", stage: "production", items: ["PostgreSQL", "Neon", "Drizzle ORM", "pgvector", "MySQL", "Redis"], architecture: [] },
+  { id: "ai", stage: "exploring", items: ["RAG", "Embeddings", "Vector search", "LLM orchestration", "Multi-provider routing"], architecture: [] },
+  { id: "creative", stage: "active", items: ["Three.js", "GLSL", "GSAP", "ScrollTrigger", "CSS motion"], architecture: [] },
   { id: "infrastructure", stage: "production", items: ["Vercel", "Cloudflare", "GitHub Actions", "Firebase", "Docker", "Git"] }
 ] as const;
 
