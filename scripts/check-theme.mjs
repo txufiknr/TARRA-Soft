@@ -67,16 +67,16 @@ const heroThemeEnd = scene.indexOf("\\n    };", heroThemeStart);
 const heroThemeBlock = heroThemeStart >= 0 && heroThemeEnd > heroThemeStart
   ? scene.slice(heroThemeStart, heroThemeEnd)
   : "";
-if (heroThemeBlock.includes("materials[1].color.setHex") || heroThemeBlock.includes("materials[0].color.setHex") || heroThemeBlock.includes("emissiveIntensity =")) {
-  console.error("Theme changes must not override the hero ribbon's original material colours or gradient intensity.");
+if (!heroThemeBlock.includes("applyGradient(geometry, colors.start, colors.end)") || !heroThemeBlock.includes("materials[0].color.setHex(colors.side)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.075 : 0.16")) {
+  console.error("Hero ribbon must apply a complete theme-specific gradient, edge, and lighting palette.");
   process.exitCode = 1;
 }
-if (!scene.includes("start: 0x6420d8, end: 0x087cff") || !scene.includes("start: 0x7900df, end: 0x087cff") || !scene.includes("vertexColors: true")) {
-  console.error("Hero ribbon must retain its multi-colour purple-to-blue vertex gradients.");
+if (!scene.includes("backFold: { start: 0x6544a9, end: 0x8060c4, side: 0x493477 }") || !scene.includes("frontFold: { start: 0x8159c8, end: 0x4386d0, side: 0x51438f }") || !scene.includes("top: { start: 0x9253c9, end: 0x4386d0, side: 0x5b408f }")) {
+  console.error("Light theme must define a distinct but recognisably purple-blue ribbon palette.");
   process.exitCode = 1;
 }
-if (heroThemeBlock.includes("materials[1].color.setHex(lightMode") || heroThemeBlock.includes("materials[0].color.setHex(lightMode")) {
-  console.error("Theme changes must not flatten or desaturate the hero ribbon material palette.");
+if (!scene.includes("vertexColors: true") || !scene.includes("start: 0x6420d8, end: 0x087cff") || !scene.includes("start: 0x7900df, end: 0x087cff")) {
+  console.error("Dark theme must retain its original multi-colour purple-to-blue vertex gradients.");
   process.exitCode = 1;
 }
 if (!motion.includes('.ribbon-fallback {\\n  overflow: visible;\\n  opacity: 0;') || !motion.includes('.ribbon-stage[data-webgl="unavailable"] .ribbon-fallback') || !motion.includes('.ribbon-stage[data-webgl="context-lost"] .ribbon-fallback')) {
