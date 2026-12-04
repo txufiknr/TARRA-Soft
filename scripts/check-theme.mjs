@@ -28,7 +28,7 @@ for (const [name, block] of [["dark", darkBlock], ["light", lightBlock]]) {
 }
 const lightStickyHeader = overrides.match(/:root\[data-theme="light"\]\s+\.site-header-scrolled\s*\{([\s\S]*?)\}/)?.[1] ?? "";
 const agentStyles = read("app/assets/css/agent.css");
-const lightAgentFacts = overrides.match(/:root\\[data-theme="light"\\]\\s+\\.agent-facts>div\\s*\\{([^}]*)\\}/)?.[1] ?? "";
+const lightAgentFacts = overrides.match(/:root\[data-theme="light"\]\s+\.agent-facts>div\s*\{([^}]*)\}/)?.[1] ?? "";
 if (!lightAgentFacts.includes("background:transparent") || !lightAgentFacts.includes("border-color:var(--color-border)")) {
   console.error("Agent facts must remain transparent with a semantic separator in light theme.");
   process.exitCode = 1;
