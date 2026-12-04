@@ -162,6 +162,7 @@ useHead(() => ({
 }));
 
 let motionContext: { revert: () => void } | undefined;
+let motionMatchMediaRevert: (() => void) | undefined;
 let cancelled = false;
 
 onMounted(() => {
@@ -171,6 +172,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelled = true;
+  motionMatchMediaRevert?.();
   motionContext?.revert();
 });
 
@@ -235,6 +237,45 @@ async function initializePortfolioMotion(): Promise<void> {
           scrub: 0.7
         }
       });
+      const workStage = root.value?.querySelector<HTMLElement>(".portfolio-work-stage");
+      const workCards = workStage
+        ? Array.from(workStage.querySelectorAll<HTMLElement>(".portfolio-work-card"))
+        : [];
+
+      if (workStage && workCards.length > 1) {
+        const media = gsap.matchMedia();
+        motionMatchMediaRevert = () => media.revert();
+        media.add("(min-width: 1101px) and (min-height: 760px) and (hover: hover)", () => {
+          workStage.classList.add("portfolio-work-stage--pinned");
+          gsap.set(workCards.slice(1), { autoAlpha: 0, y: 22 });
+
+          const sequence = gsap.timeline({
+            scrollTrigger: {
+              trigger: workStage,
+              start: "top top+=96",
+              end: () => "+=" + ((workCards.length - 1) * Math.max(560, Math.round(window.innerHeight * 0.72))),
+              pin: workStage,
+              pinSpacing: true,
+              scrub: 0.55,
+              anticipatePin: 1,
+              invalidateOnRefresh: true
+            }
+          });
+
+          workCards.slice(1).forEach((card, index) => {
+            sequence
+              .to(workCards[index], { autoAlpha: 0, y: -18, duration: 0.42, ease: "none" }, index)
+              .fromTo(card, { autoAlpha: 0, y: 22 }, {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.42,
+                ease: "none"
+              }, index + 0.14);
+          });
+
+          return () => workStage.classList.remove("portfolio-work-stage--pinned");
+        });
+      }
     }, root.value);
     if (cancelled) context.revert();
     else motionContext = context;
@@ -337,13 +378,13 @@ async function initializePortfolioMotion(): Promise<void> {
         <p>{{ t("portfolio.work.description") }}</p>
       </div>
 
+      <div class="portfolio-work-stage">
       <div class="portfolio-work-grid">
         <article
           v-for="(project, index) in projects"
           :key="project.id"
           class="portfolio-work-card"
           :class="['portfolio-work-card--' + project.id, { 'portfolio-work-card-featured': index === 0 }]"
-          data-portfolio-reveal
         >
           <div class="portfolio-project-visual" :class="'portfolio-project-visual--' + project.id" aria-hidden="true">
             <div class="portfolio-project-visual-top">
@@ -423,6 +464,7 @@ async function initializePortfolioMotion(): Promise<void> {
             <span v-else class="portfolio-project-link portfolio-project-link-muted">{{ t("portfolio.work.privateProject") }}</span>
           </div>
         </article>
+      </div>
       </div>
     </section>
 
