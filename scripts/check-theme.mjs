@@ -62,7 +62,11 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   console.error("Hero scene theme listener is missing or not cleaned up.");
   process.exitCode = 1;
 }
-const heroThemeBlock = scene.match(/const onThemeChange = \\(event: Event\\) => \\{([\\s\\S]*?)\\n    \\};/)?.[1] ?? "";
+const heroThemeStart = scene.indexOf("const onThemeChange = (event: Event) => {");
+const heroThemeEnd = scene.indexOf("\\n    };", heroThemeStart);
+const heroThemeBlock = heroThemeStart >= 0 && heroThemeEnd > heroThemeStart
+  ? scene.slice(heroThemeStart, heroThemeEnd)
+  : "";
 if (heroThemeBlock.includes("materials[1].color.setHex") || heroThemeBlock.includes("materials[0].color.setHex") || heroThemeBlock.includes("emissiveIntensity =")) {
   console.error("Theme changes must not override the hero ribbon's original material colours or gradient intensity.");
   process.exitCode = 1;
