@@ -66,8 +66,9 @@ if (!lightHeroMark.includes("0xd8d3e5") || !lightHeroMark.includes("0xb7b1c8") |
   console.error("Hero mark must use a softer material palette in light theme and restore its original finish in dark theme.");
   process.exitCode = 1;
 }
-if (!overrides.includes('.hero-visual-scene .ribbon-fallback,') || !overrides.includes('opacity:.68;filter:saturate(.72)')) {
-  console.error("SVG hero fallback must also be subdued in light theme.");
+const lightHeroFallback = overrides.match(/:root\[data-theme="light"\] \.hero-visual-scene\[data-webgl="loading"\] \.ribbon-fallback,[\s\S]*?\{([^}]*)\}/)?.[0] ?? "";
+if (!lightHeroFallback.includes('data-webgl="unavailable"') || !lightHeroFallback.includes('data-webgl="context-lost"') || !lightHeroFallback.includes('opacity:.68;filter:saturate(.72)') || lightHeroFallback.includes('.hero-visual-scene .ribbon-fallback,')) {
+  console.error("Light theme SVG fallback must be subdued only before WebGL is ready or when WebGL is unavailable.");
   process.exitCode = 1;
 }
 if (!english.site?.theme || !indonesian.site?.theme) {
