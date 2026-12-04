@@ -396,7 +396,7 @@ async function initializePortfolioMotion(): Promise<void> {
 
             <template v-if="project.id === 'tarrapos'">
               <div class="pos-mockup">
-                <div class="pos-mockup-sidebar"><b>T.</b><i /><i /><i /><i /></div>
+                <div class="pos-mockup-sidebar"><img src="/brand/tarrapos-logo.svg" alt="" loading="lazy" decoding="async"><i /><i /><i /><i /></div>
                 <div class="pos-mockup-main">
                   <div class="pos-mockup-heading"><span>OVERVIEW / TODAY</span><b>Business pulse</b></div>
                   <div class="pos-mockup-stats"><i /><i /><i /></div>
@@ -418,7 +418,7 @@ async function initializePortfolioMotion(): Promise<void> {
 
             <template v-else-if="project.id === 'signal'">
               <div class="signal-mockup">
-                <div class="signal-mockup-ribbon"><i /><i /><i /></div>
+                <img class="signal-mockup-ribbon" src="/brand/tarra-ribbon-mark.svg" alt="" loading="lazy" decoding="async">
                 <span>ENGINEERING<br>WHAT'S NEXT.</span>
                 <small>FORM / FUNCTION / FUTURE</small>
               </div>
