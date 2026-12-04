@@ -260,5 +260,225 @@
     },
     "humanExperience": "View the Human experience",
     "footerNote": "PUBLIC COMPANY INFORMATION / UPDATED 2026"
+  },
+  "portfolio": {
+    "seo": {
+      "title": "Taufik Nur Rahmanda — Software Engineer & Founder",
+      "description": "The personal portfolio of Taufik Nur Rahmanda: software engineering, product building, mobile and web applications, backend systems and applied AI.",
+      "ogTitle": "Taufik Nur Rahmanda — The Builder's Signal",
+      "ogDescription": "Software engineer and founder building thoughtful digital products and the systems behind them."
+    },
+    "hero": {
+      "eyebrow": "PERSONAL PORTFOLIO / 001",
+      "role": "Software engineer · Founder · Product builder",
+      "description": "I build digital products across web, mobile, backend systems and applied AI. I care about the details that make software genuinely useful: clear experiences, dependable foundations and thoughtful execution.",
+      "primary": "Explore selected work",
+      "secondary": "Start a conversation",
+      "socialLabel": "FIND ME ELSEWHERE",
+      "portraitAlt": "Portrait of Taufik Nur Rahmanda",
+      "imageCaption": "THE PERSON BEHIND THE SYSTEMS",
+      "scroll": "SCROLL TO EXPLORE",
+      "availability": "BUILDING AT TARRA SOFT"
+    },
+    "proof": {
+      "experienceValue": "8+",
+      "experienceLabel": "years in software engineering",
+      "founderValue": "01",
+      "founderLabel": "independent studio",
+      "disciplinesValue": "04",
+      "disciplinesLabel": "connected disciplines",
+      "note": "Product thinking, engineering depth and a bias toward useful outcomes."
+    },
+    "work": {
+      "index": "01 / SELECTED WORK",
+      "eyebrow": "IDEAS, TURNED INTO SYSTEMS",
+      "title": "A few things I've been building.",
+      "description": "A curated look at products and experiences that reflect how I think, design and engineer. Each project represents a different problem—and a different set of trade-offs.",
+      "roleLabel": "MY RELATIONSHIP",
+      "statusLabel": "PROJECT STATUS",
+      "stackLabel": "TECHNOLOGIES",
+      "openProject": "Explore project",
+      "privateProject": "In active development",
+      "visualLabel": "SYSTEM STUDY",
+      "projects": {
+        "tarrapos": {
+          "title": "TarraPOS",
+          "category": "BUSINESS SOFTWARE / PRODUCT",
+          "summary": "An AI-native, offline-first point-of-sale experience designed around the realities of day-to-day business operations.",
+          "role": "Founder · Product & engineering",
+          "status": "Active development",
+          "outcome": "Reliable operations first. Intelligence where it makes the product more useful.",
+          "visual": "ADAPTIVE BUSINESS OPERATIONS"
+        },
+        "twistloom": {
+          "title": "Twistloom",
+          "category": "AI / STORYTELLING",
+          "summary": "An AI-native storytelling platform for creating and reading novels and interactive fiction—with branching narratives and long-form story continuity.",
+          "role": "Founder · Product & engineering",
+          "status": "Public MVP",
+          "outcome": "A story world should remember what happened—and what could have happened.",
+          "visual": "NARRATIVE / MULTIVERSE ENGINE"
+        },
+        "signal": {
+          "title": "TARRA Soft — SIGNAL",
+          "category": "DESIGN ENGINEERING / WEB",
+          "summary": "An immersive company experience combining editorial design, a custom visual identity, WebGL and carefully orchestrated motion.",
+          "role": "Founder · Design & engineering",
+          "status": "Live",
+          "outcome": "A cinematic interface built on semantic content and a disciplined rendering architecture.",
+          "visual": "ENGINEERING WHAT'S NEXT"
+        },
+        "dhikr": {
+          "title": "Dhikr Counter",
+          "category": "MOBILE / EVERYDAY UTILITY",
+          "summary": "A focused mobile experience for keeping track of daily dhikr, designed to make a small recurring action feel calm and effortless.",
+          "role": "Product & mobile engineering",
+          "status": "Published on Google Play",
+          "outcome": "A clear, lightweight utility shaped around a simple human routine.",
+          "visual": "A QUIETER DAILY ROUTINE"
+        }
+      }
+    },
+    "capabilities": {
+      "index": "02 / ENGINEERING DISCIPLINES",
+      "eyebrow": "FROM INTERFACE TO INFRASTRUCTURE",
+      "title": "Different layers. One product mindset.",
+      "description": "I enjoy working across the boundaries between product experience and engineering systems—connecting what people use with the foundations that make it dependable.",
+      "items": {
+        "product": {
+          "title": "Product engineering",
+          "description": "Turning ambiguous ideas into clear product flows, useful features and maintainable systems—from early decisions to shipped experiences.",
+          "index": "01 / PRODUCT"
+        },
+        "web": {
+          "title": "Web & interface engineering",
+          "description": "Responsive, server-rendered applications, component systems, design implementation, accessibility and performance-conscious interfaces.",
+          "index": "02 / WEB"
+        },
+        "mobile": {
+          "title": "Mobile engineering",
+          "description": "Cross-platform and native application development, local persistence, device capabilities, offline behavior and release quality.",
+          "index": "03 / MOBILE"
+        },
+        "platform": {
+          "title": "Backend & applied AI",
+          "description": "Typed APIs, data modeling, integrations, retrieval, model orchestration and dependable platform foundations.",
+          "index": "04 / PLATFORM"
+        }
+      }
+    },
+    "stack": {
+      "index": "03 / TOOLKIT",
+      "eyebrow": "TOOLS SERVE THE OUTCOME",
+      "title": "A modern, evolving toolkit.",
+      "description": "A selection of technologies I use, have shipped with, or am actively building with. The labels distinguish hands-on experience from architecture currently being brought to life.",
+      "stages": {
+        "active": "IN ACTIVE USE",
+        "production": "PRODUCTION EXPERIENCE",
+        "architecture": "CURRENT ARCHITECTURE",
+        "exploring": "APPLIED / EXPLORING"
+      },
+      "groups": {
+        "web": {
+          "title": "Web applications",
+          "description": "Interfaces, rendering and application frameworks"
+        },
+        "api": {
+          "title": "Backend & APIs",
+          "description": "Services, typed contracts and orchestration"
+        },
+        "mobile": {
+          "title": "Mobile",
+          "description": "Cross-platform and native applications"
+        },
+        "data": {
+          "title": "Data & persistence",
+          "description": "Relational data, migrations and vector retrieval"
+        },
+        "ai": {
+          "title": "Applied AI",
+          "description": "Retrieval, embeddings and model orchestration"
+        },
+        "creative": {
+          "title": "Creative engineering",
+          "description": "Visual systems, shaders and motion"
+        },
+        "infrastructure": {
+          "title": "Infrastructure & delivery",
+          "description": "Deployment, automation and developer tooling"
+        }
+      },
+      "notes": {
+        "nuxt": "Current framework for this TARRA Soft website.",
+        "sveltekit": "Selected for the TarraPOS backoffice experience; active implementation.",
+        "hono": "Typed RPC direction for the TarraPOS API; active architecture work."
+      }
+    },
+    "journey": {
+      "index": "04 / JOURNEY",
+      "eyebrow": "A CONTINUOUS BUILD",
+      "title": "From shipping software to building products.",
+      "description": "The through-line is the same: understand the problem, make the system legible and deliver something people can rely on.",
+      "current": "PRESENT",
+      "entries": {
+        "tarra": {
+          "period": "APR 2026 — PRESENT",
+          "role": "Founder · Software Engineer",
+          "organization": "TARRA Soft",
+          "description": "Building an independent technology studio and developing products across point-of-sale software, AI-native storytelling and digital experiences.",
+          "highlights": [
+            "Product direction & architecture",
+            "Web, mobile and platform engineering",
+            "Applied AI and connected systems"
+          ]
+        },
+        "nurosoft": {
+          "period": "2019 — APR 2026",
+          "role": "Senior Software Engineer",
+          "organization": "Nurosoft Consulting",
+          "description": "Worked across real-world web and mobile products, contributing to delivery, maintenance and engineering problem-solving in a collaborative environment.",
+          "highlights": [
+            "Web and cross-platform mobile applications",
+            "Technical problem-solving and delivery",
+            "Collaboration across product and engineering"
+          ]
+        }
+      }
+    },
+    "principles": {
+      "index": "05 / HOW I BUILD",
+      "eyebrow": "ENGINEERING IS A SET OF DECISIONS",
+      "title": "What matters beyond the code.",
+      "items": {
+        "intent": {
+          "title": "Start with the problem.",
+          "description": "The best architecture is the one that makes the right product behavior possible—not the one with the most moving parts."
+        },
+        "resilience": {
+          "title": "Design for real conditions.",
+          "description": "Network loss, imperfect devices, evolving requirements and human error are part of the environment, not edge cases to ignore."
+        },
+        "clarity": {
+          "title": "Make complexity legible.",
+          "description": "Good systems reduce surprise. Good interfaces help people understand what is happening and what they can do next."
+        }
+      }
+    },
+    "contact": {
+      "index": "06 / CONTACT",
+      "eyebrow": "HAVE SOMETHING WORTH BUILDING?",
+      "titleLineOne": "Let's make",
+      "titleLineTwo": "it meaningful.",
+      "description": "I'm always glad to connect with thoughtful people working on useful products, interesting engineering problems and ambitious ideas.",
+      "emailLabel": "SEND AN EMAIL",
+      "linkedinLabel": "CONNECT ON LINKEDIN",
+      "githubLabel": "EXPLORE MY GITHUB",
+      "closing": "THANK YOU FOR TAKING THE TIME TO EXPLORE."
+    },
+    "accessibility": {
+      "skip": "Skip to portfolio content",
+      "external": "Opens in a new tab",
+      "projectVisual": "Decorative project preview"
+    }
   }
 }
