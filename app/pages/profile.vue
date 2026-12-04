@@ -63,7 +63,7 @@ const stackGroups = [
   { id: "data", stage: "production", items: ["PostgreSQL", "Neon", "Drizzle ORM", "pgvector", "MySQL", "Redis"], architecture: [] },
   { id: "ai", stage: "exploring", items: ["RAG", "Embeddings", "Vector search", "LLM orchestration", "Multi-provider routing"], architecture: [] },
   { id: "creative", stage: "active", items: ["Three.js", "GLSL", "GSAP", "ScrollTrigger", "CSS motion"], architecture: [] },
-  { id: "infrastructure", stage: "production", items: ["Vercel", "Cloudflare", "GitHub Actions", "Firebase", "Docker", "Git"] }
+  { id: "infrastructure", stage: "production", items: ["Vercel", "Cloudflare", "GitHub Actions", "Firebase", "Docker", "Git"], architecture: [] }
 ] as const;
 
 const journey = computed(() => [
