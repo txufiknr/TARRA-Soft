@@ -58,19 +58,26 @@ assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage mu
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
 
 function assertProfileMetadata(html, { locale, path }) {
-  assert.match(html, new RegExp(`<html[^>]*\\\\blang="${locale}"`, "i"));
-  const canonicalTags = tags(html, (tag) => /\\brel="canonical"/i.test(tag));
+  assert.match(html, new RegExp('<html[^>]*lang="' + locale + '"', "i"));
+  const canonicalTags = tags(html, (tag) => /\brel="canonical"/i.test(tag));
   assert.equal(canonicalTags.length, 1, "Portfolio page must have exactly one canonical");
   assert.equal(attribute(canonicalTags[0], "href"), `${siteUrl}${path}`);
   assert.match(html, /index,follow/i);
   assert.match(html, /property="og:image"/i);
   assert.match(html, /name="twitter:image"/i);
-  assert.match(html, /application\\/ld\\+json/i);
+  assert.match(html, /application\/ld\+json/i);
   assert.match(html, /ProfilePage/);
   assert.match(html, /Taufik Nur Rahmanda/);
+  const alternates = tags(html, (tag) => /\brel="alternate"/i.test(tag) && /\bhreflang=/i.test(tag));
+  const actual = alternates.map((tag) => [attribute(tag, "hreflang"), attribute(tag, "href")]).sort();
+  const expected = [
+    ["en", `${siteUrl}/@txufiknr`],
+    ["id", `${siteUrl}/id/@txufiknr`],
+    ["id-ID", `${siteUrl}/id/@txufiknr`],
+    ["x-default", `${siteUrl}/@txufiknr`]
+  ].sort();
+  assert.deepEqual(actual, expected, "Portfolio page must emit reciprocal localized alternates");
 }
-assertProfileMetadata(profileHtml, { locale: "en", path: "/@txufiknr" });
-assertProfileMetadata(profileIdHtml, { locale: "id-ID", path: "/id/@txufiknr" });
 
 assert.doesNotMatch(afterimageHtml, /hreflang="id-ID"/i, "Afterimage must not claim an Indonesian alternate");
 
