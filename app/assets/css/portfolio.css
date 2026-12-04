@@ -206,8 +206,8 @@
   .portfolio-hero-bottom{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin:42px auto 0}
   .portfolio-proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:23px}
   .portfolio-proof-item{padding-left:10px}
-  .portfolio-proof-item strong{font-size:clamp(25px,5vw,32px)}
-  .portfolio-proof-item span{font-size:9px}
+  .portfolio-proof-item strong{font-size:clamp(32px,6vw,38px)}
+  .portfolio-proof-item span{font-size:11px}
   .portfolio-proof>p{grid-column:1/-1;justify-self:start;max-width:none;margin-top:7px}
   .portfolio-section{padding:78px 23px}
   .portfolio-section-topline{font-size:7px}
@@ -225,7 +225,7 @@
   .portfolio-capability-grid{grid-template-columns:1fr 1fr;gap:8px}
   .portfolio-capability{min-height:230px;padding:17px 15px}
   .portfolio-capability h3{margin-top:30px;font-size:18px}
-  .portfolio-capability p{font-size:var(--type-label)}
+  .portfolio-capability p{font-size:var(--type-body-sm)}
   .portfolio-stack-grid{grid-template-columns:1fr;gap:9px}
   .portfolio-stack-group{padding:18px}
   .portfolio-journey-track{margin-top:43px;padding-left:30px}
@@ -246,8 +246,8 @@
   .portfolio-hero{padding-inline:18px}
   .portfolio-title{font-size:clamp(46px,11vw,58px)}
   .portfolio-proof{padding-inline:18px}
-  .portfolio-proof-item strong{font-size:23px}
-  .portfolio-proof-item span{font-size:8px}
+  .portfolio-proof-item strong{font-size:31px}
+  .portfolio-proof-item span{font-size:10px}
   .portfolio-section,.portfolio-contact{padding-inline:18px}
   .portfolio-section-topline{letter-spacing:.06em}
   .portfolio-capability-grid{grid-template-columns:1fr}
