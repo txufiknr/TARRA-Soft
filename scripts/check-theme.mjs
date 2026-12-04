@@ -75,7 +75,7 @@ if (!scene.includes("backFold: { start: 0x8b5cf6, end: 0x818cf8, side: 0x6d28d9 
   console.error("Light theme must use a bright, saturated purple-blue ribbon palette.");
   process.exitCode = 1;
 }
-if (!heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16") || !heroThemeBlock.includes("hemisphere.intensity = lightMode ? 1.05 : 1.05") || !heroThemeBlock.includes("violetLight.intensity = lightMode ? 1.9 : 2.1")) {
+if (!heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16") || !heroThemeBlock.includes("hemisphere.intensity = 1.05") || !heroThemeBlock.includes("violetLight.intensity = lightMode ? 1.9 : 2.1")) {
   console.error("Light-theme hero lighting must preserve colour saturation rather than dimming the mark.");
   process.exitCode = 1;
 }
