@@ -80,7 +80,8 @@ html[data-theme-transition="active"]::after{content:"";position:fixed;z-index:99
 :root[data-theme="light"] .agent-eyebrow,:root[data-theme="light"] .agent-index,:root[data-theme="light"] .agent-facts dt{color:var(--color-text-muted)}
 :root[data-theme="light"] .agent-lede,:root[data-theme="light"] .agent-document p,:root[data-theme="light"] .agent-document dd,:root[data-theme="light"] .agent-notes,:root[data-theme="light"] .agent-capabilities p,:root[data-theme="light"] .agent-products p{color:var(--color-text-secondary)}
 :root[data-theme="light"] .agent-document h2,:root[data-theme="light"] .agent-document h3,:root[data-theme="light"] .agent-facts dd{color:var(--color-text-primary)}
-:root[data-theme="light"] .agent-facts>div,:root[data-theme="light"] .agent-capabilities li,:root[data-theme="light"] .agent-products li{background:var(--color-surface);border-color:var(--color-border)}
+:root[data-theme="light"] .agent-facts>div{background:transparent;border-color:var(--color-border)}
+:root[data-theme="light"] .agent-capabilities li,:root[data-theme="light"] .agent-products li{background:var(--color-surface);border-color:var(--color-border)}
 :root[data-theme="light"] .agent-products a,:root[data-theme="light"] .agent-primary-link,:root[data-theme="light"] .agent-page-footer>a{color:var(--color-accent-primary)}
 :root[data-theme="light"] .audience-switch a{color:var(--color-text-muted)}
 :root[data-theme="light"] .audience-switch a:hover,:root[data-theme="light"] .audience-switch a:focus-visible,:root[data-theme="light"] .audience-switch a[aria-current="page"]{color:var(--color-text-primary)}
