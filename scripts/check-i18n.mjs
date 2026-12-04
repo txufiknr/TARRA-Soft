@@ -32,5 +32,11 @@ assert.ok(englishHtml.includes("We turn ambitious ideas into intelligent softwar
 assert.ok(indonesianHtml.includes("Kami mengubah gagasan ambisius menjadi perangkat lunak cerdas"), "Indonesian copy must be server-rendered");
 assert.ok(indonesianHtml.includes("Rekayasa perangkat lunak"), "Indonesian capability copy must be present");
 assert.ok(indonesianHtml.includes("Kalkulator Zakat"), "Indonesian product copy must be present");
+const profileHtml = await readFile(".output/public/@txufiknr/index.html", "utf8");
+const profileIdHtml = await readFile(".output/public/id/@txufiknr/index.html", "utf8");
+assert.ok(profileHtml.includes("I build digital products"), "English portfolio introduction must be server-rendered");
+assert.ok(profileIdHtml.includes("Saya membangun produk digital"), "Indonesian portfolio introduction must be server-rendered");
+assert.ok(profileHtml.includes("SvelteKit") && profileHtml.includes("Hono RPC"), "Modern web and API stack must be visible");
+
 
 console.log(`i18n checks passed: ${enMessages.size} matching locale messages and both localized HTML pages.`);
