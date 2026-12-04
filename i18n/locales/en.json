@@ -410,8 +410,8 @@
       },
       "notes": {
         "nuxt": "Current framework for this TARRA Soft website.",
-        "sveltekit": "Selected for the TarraPOS backoffice experience; active implementation.",
-        "hono": "Typed RPC direction for the TarraPOS API; active architecture work."
+        "sveltekit": "Selected for the TarraPOS backoffice architecture; not yet production deployed.",
+        "hono": "Selected API contract direction for TarraPOS; the backend remains pre-operational."
       }
     },
     "journey": {
