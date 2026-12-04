@@ -1393,7 +1393,40 @@ When this document and a source-of-truth document appear to conflict, preserve t
 
 ---
 
-## 17. Change log
+## 17. Current implementation snapshot
+
+The first implementation increment is being developed in [PR #12](https://github.com/txufiknr/TARRA-Soft/pull/12) on `feat/personal-portfolio`. This is an implementation checkpoint, not a claim that every roadmap phase is complete.
+
+### Implemented in the current branch
+
+- [x] Bilingual Nuxt route mapping for `/@txufiknr` and `/id/@txufiknr`.
+- [x] Reuse the shared sticky SIGNAL header, theme/language controls, and footer.
+- [x] Map the shared header anchors to meaningful portfolio sections.
+- [x] Build the portrait-led hero, proof strip, project showcase, engineering disciplines, stack taxonomy, career journey, principles, and contact section.
+- [x] Feature TarraPOS, Twistloom, the SIGNAL site, and Dhikr Counter as the initial curated project set.
+- [x] Distinguish production experience from current TarraPOS architecture work (including SvelteKit and Hono RPC).
+- [x] Add responsive SIGNAL styling and CSS project visual studies; the visual studies are illustrative, not real product screenshots.
+- [x] Add progressive GSAP reveals, low-amplitude portrait parallax, and timeline progress.
+- [x] Add one desktop-only pinned selected-work sequence for fine-pointer viewports; keep a normal vertical sequence on smaller/touch viewports.
+- [x] Disable the pinned sequence and other motion initialization when reduced motion is requested.
+- [x] Add localized page metadata, Person / ProfilePage structured data, social artwork, and profile sitemap entries with reciprocal alternates.
+- [x] Add automated CI checks for localized routes, SEO, sitemap, theme bootstrapping, content, and the portfolio motion contract.
+
+### Remaining before declaring the portfolio complete
+
+- [ ] Perform browser-based visual QA for both themes, both locales, the sticky header, the pinned sequence, and mobile fallback.
+- [ ] Migrate the portrait into a first-party optimized asset after confirming the desired source image; the current branch references the public legacy portrait asset as a temporary source.
+- [ ] Replace CSS project visual studies with approved, current product screenshots or real recordings where available.
+- [ ] Expand the featured project summaries into deeper case-study narratives once role, architecture, outcomes, and public evidence are verified.
+- [ ] Reconcile earlier career dates and organization naming before adding historical roles beyond the currently listed Nurosoft / TARRA Soft entries.
+- [ ] Add education, credentials, and testimonials only after checking the authoritative source material and republishing permissions.
+- [ ] Run Lighthouse / Core Web Vitals and accessibility checks on a deployed preview and a mid-range mobile device.
+
+The first implementation deliberately keeps content visible without JavaScript and avoids publishing unverified legacy metrics, testimonials, certificates, or client work. Complete the remaining evidence and browser-QA tasks before considering the portfolio production-ready.
+
+---
+
+## 18. Change log
 
 | Date | Change |
 |---|---|
