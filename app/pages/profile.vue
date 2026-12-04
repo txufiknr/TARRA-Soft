@@ -560,7 +560,7 @@ async function initializePortfolioMotion(): Promise<void> {
       <div class="portfolio-contact-ambient" aria-hidden="true" />
       <div class="portfolio-section-topline">
         <span>{{ t("portfolio.contact.index") }}</span>
-        <span>{{ t("portfolio.contact.eyebrow") }}</span>
+        <span>{{ t("portfolio.contact.channels") }}</span>
       </div>
       <div class="portfolio-contact-content" data-portfolio-reveal>
         <p class="portfolio-eyebrow">{{ t("portfolio.contact.eyebrow") }}</p>
