@@ -426,22 +426,22 @@
           "role": "Founder · Software Engineer",
           "organization": "TARRA Soft",
           "description": "Building an independent technology studio and developing products across point-of-sale software, AI-native storytelling and digital experiences.",
-          "highlights": [
-            "Product direction & architecture",
-            "Web, mobile and platform engineering",
-            "Applied AI and connected systems"
-          ]
+          "highlights": {
+            "first": "Product direction & architecture",
+            "second": "Web, mobile and platform engineering",
+            "third": "Applied AI and connected systems"
+          }
         },
         "nurosoft": {
           "period": "2019 — APR 2026",
           "role": "Senior Software Engineer",
           "organization": "Nurosoft Consulting",
           "description": "Worked across real-world web and mobile products, contributing to delivery, maintenance and engineering problem-solving in a collaborative environment.",
-          "highlights": [
-            "Web and cross-platform mobile applications",
-            "Technical problem-solving and delivery",
-            "Collaboration across product and engineering"
-          ]
+          "highlights": {
+            "first": "Web and cross-platform mobile applications",
+            "second": "Technical problem-solving and delivery",
+            "third": "Collaboration across product and engineering"
+          }
         }
       }
     },
