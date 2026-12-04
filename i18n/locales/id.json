@@ -410,8 +410,8 @@
       },
       "notes": {
         "nuxt": "Framework yang digunakan untuk website TARRA Soft saat ini.",
-        "sveltekit": "Dipilih untuk pengalaman backoffice TarraPOS; implementasi sedang berjalan.",
-        "hono": "Arah typed RPC untuk API TarraPOS; bagian dari arsitektur yang sedang dibangun."
+        "sveltekit": "Dipilih untuk arsitektur backoffice TarraPOS; belum menjadi deployment produksi.",
+        "hono": "Arah kontrak API yang dipilih untuk TarraPOS; backend masih dalam tahap pra-operasional."
       }
     },
     "journey": {
