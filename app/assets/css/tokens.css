@@ -66,6 +66,23 @@
   --type-body-sm: clamp(.8125rem, .9vw, .875rem);
   --type-label: .75rem;
   --type-meta: .6875rem;
+  --type-micro: .5rem;
+
+  /* Shared spacing, shape, and motion primitives */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-control: 5px;
+  --radius-card: 8px;
+  --radius-panel: 12px;
+  --motion-fast: .18s ease;
+  --motion-standard: .25s ease;
+  --motion-emphasis: .42s ease;
   --gradient-accent: linear-gradient(105deg, #a46aff 5%, #6267ff 49%, #2296ff);
 }
 
