@@ -245,9 +245,9 @@ async function initializePortfolioMotion(): Promise<void> {
 </script>
 
 <template>
-  <SiteHeader />
-
   <a class="portfolio-skip-link" href="#portfolio-main">{{ t("portfolio.accessibility.skip") }}</a>
+
+  <SiteHeader />
 
   <main id="portfolio-main" ref="root" class="portfolio-page">
     <section id="top" class="portfolio-hero" aria-labelledby="portfolio-title">
