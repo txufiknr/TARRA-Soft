@@ -4,6 +4,7 @@ const read = (path) => readFileSync(path, "utf8");
 const tokens = read("app/assets/css/tokens.css");
 const base = read("app/assets/css/base.css");
 const overrides = read("app/assets/css/theme-overrides.css");
+const motion = read("app/assets/css/motion.css");
 const nuxt = read("nuxt.config.ts");
 const switcher = read("app/components/layout/ThemeSwitcher.vue");
 const scene = read("app/components/scenes/HeroVisualScene.vue");
@@ -66,9 +67,17 @@ if (!lightHeroMark.includes("0xd8d3e5") || !lightHeroMark.includes("0xb7b1c8") |
   console.error("Hero mark must use a softer material palette in light theme and restore its original finish in dark theme.");
   process.exitCode = 1;
 }
-const lightHeroFallback = overrides.match(/:root\[data-theme="light"\] \.hero-visual-scene\[data-webgl="loading"\] \.ribbon-fallback,[\s\S]*?\{([^}]*)\}/)?.[0] ?? "";
-if (!lightHeroFallback.includes('data-webgl="unavailable"') || !lightHeroFallback.includes('data-webgl="context-lost"') || !lightHeroFallback.includes('opacity:.68;filter:saturate(.72)') || lightHeroFallback.includes('.hero-visual-scene .ribbon-fallback,')) {
-  console.error("Light theme SVG fallback must be subdued only before WebGL is ready or when WebGL is unavailable.");
+if (!motion.includes('.ribbon-fallback {\\n  overflow: visible;\\n  opacity: 0;') || !motion.includes('.ribbon-stage[data-webgl="unavailable"] .ribbon-fallback') || !motion.includes('.ribbon-stage[data-webgl="context-lost"] .ribbon-fallback')) {
+  console.error("The static hero mark must stay hidden until WebGL is unavailable.");
+  process.exitCode = 1;
+}
+const reducedMotionFallback = motion.match(/@media \\(prefers-reduced-motion: reduce\\)[\\s\\S]*?\\.ribbon-stage \\.ribbon-fallback \\{([^}]*)\\}/)?.[1] ?? "";
+if (!reducedMotionFallback.includes("opacity: .88 !important") || !reducedMotionFallback.includes("transform: scale(.96)") || !motion.includes('.ribbon-stage .ribbon-canvas {\\n    opacity: 0 !important;')) {
+  console.error("Reduced motion must show only the static SVG hero mark.");
+  process.exitCode = 1;
+}
+if (overrides.includes('.hero-visual-scene[data-webgl="loading"] .ribbon-fallback')) {
+  console.error("Hero fallback visibility must be theme-independent and live in shared motion styles.");
   process.exitCode = 1;
 }
 if (!english.site?.theme || !indonesian.site?.theme) {
