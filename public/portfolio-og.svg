@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080910"/><stop offset=".55" stop-color="#121126"/><stop offset="1" stop-color="#0a1528"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ad8cff"/><stop offset="1" stop-color="#3987e9"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7651db" stop-opacity=".42"/><stop offset="1" stop-color="#7651db" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="920" cy="315" r="360" fill="url(#glow)"/>
+<g fill="none" stroke="url(#accent)" stroke-width="1.5" opacity=".5"><ellipse cx="935" cy="310" rx="310" ry="118" transform="rotate(-28 935 310)"/><ellipse cx="935" cy="310" rx="250" ry="165" transform="rotate(31 935 310)"/><ellipse cx="935" cy="310" rx="350" ry="85" transform="rotate(66 935 310)"/></g>
+<g fill="url(#accent)" opacity=".92"><path d="M896 105c-56 42-88 115-67 179 14 43 48 74 95 100-25-38-26-80-7-122 26-57 73-98 137-121-56-43-111-52-158-36z"/><path d="M1000 215c-52 43-80 101-75 151 6 48 37 91 87 128-23-50-17-92 9-133 32-50 69-76 131-94-57-58-105-77-152-52z" opacity=".7"/></g>
+<text x="88" y="108" fill="#a89bbf" font-family="monospace" font-size="16" letter-spacing="5">PERSONAL PORTFOLIO / 001</text>
+<text x="82" y="290" fill="#f4f1ff" font-family="Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-5">Taufik Nur</text>
+<text x="82" y="388" fill="#b69bff" font-family="Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-5">Rahmanda.</text>
+<text x="88" y="455" fill="#c4c2d0" font-family="Arial,sans-serif" font-size="24">Software engineer · Founder · Product builder</text>
+<path d="M88 515H435" stroke="url(#accent)" stroke-width="2"/>
+<text x="88" y="555" fill="#89879c" font-family="monospace" font-size="14" letter-spacing="3">THE BUILDER'S SIGNAL</text>
+</svg>
