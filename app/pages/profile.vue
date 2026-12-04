@@ -57,8 +57,8 @@ const capabilities = computed(() => capabilityIds.map((id) => ({
 })));
 
 const stackGroups = [
-  { id: "web", stage: "active", items: ["Nuxt 4", "Vue 3", "Next.js", "TypeScript", "SvelteKit"] },
-  { id: "api", stage: "architecture", items: ["Bun", "Hono", "Hono RPC", "Node.js", "REST APIs"] },
+  { id: "web", stage: "active", items: ["Nuxt 4", "Vue 3", "Next.js", "TypeScript"], architecture: ["SvelteKit"] },
+  { id: "api", stage: "production", items: ["Node.js", "REST APIs"], architecture: ["Bun", "Hono", "Hono RPC"] },
   { id: "mobile", stage: "production", items: ["Flutter", "Dart", "Kotlin", "Java"] },
   { id: "data", stage: "production", items: ["PostgreSQL", "Neon", "Drizzle ORM", "pgvector", "MySQL", "Redis"] },
   { id: "ai", stage: "exploring", items: ["RAG", "Embeddings", "Vector search", "LLM orchestration", "Multi-provider routing"] },
@@ -462,7 +462,8 @@ async function initializePortfolioMotion(): Promise<void> {
           </div>
           <p>{{ t("portfolio.stack.groups." + group.id + ".description") }}</p>
           <ul>
-            <li v-for="item in group.items" :key="item" :class="{ 'portfolio-stack-item-featured': ['Nuxt 4', 'SvelteKit', 'Hono RPC'].includes(item) }">{{ item }}</li>
+            <li v-for="item in group.items" :key="item" :class="{ 'portfolio-stack-item-featured': item === 'Nuxt 4' }">{{ item }}</li>
+            <li v-for="item in group.architecture || []" :key="item" class="portfolio-stack-item-architecture">{{ item }} · {{ t("portfolio.stack.stages.architecture") }}</li>
           </ul>
           <small v-if="group.id === 'web'">{{ t("portfolio.stack.notes.nuxt") }} {{ t("portfolio.stack.notes.sveltekit") }}</small>
           <small v-else-if="group.id === 'api'">{{ t("portfolio.stack.notes.hono") }}</small>
