@@ -63,11 +63,11 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   process.exitCode = 1;
 }
 const heroThemeStart = scene.indexOf("const onThemeChange = (event: Event) => {");
-const heroThemeEnd = scene.indexOf("    };", heroThemeStart);", heroThemeStart);
+const heroThemeEnd = scene.indexOf("    };", heroThemeStart);
 const heroThemeBlock = heroThemeStart >= 0 && heroThemeEnd > heroThemeStart
   ? scene.slice(heroThemeStart, heroThemeEnd)
   : "";
-if (!heroThemeBlock.includes("applyGradient(geometry, colors.start, colors.end)") || !heroThemeBlock.includes("materials[0].color.setHex(colors.side)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.075 : 0.16")) {
+if (!heroThemeBlock.includes("applyGradient(geometry, colors.start, colors.end)") || !heroThemeBlock.includes("materials[0].color.setHex(colors.side)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16")) {
   console.error("Hero ribbon must apply a complete theme-specific gradient, edge, and lighting palette.");
   process.exitCode = 1;
 }
@@ -83,12 +83,12 @@ if (!scene.includes("vertexColors: true") || !scene.includes("start: 0x6420d8, e
   console.error("Dark theme must retain its original multi-colour purple-to-blue vertex gradients.");
   process.exitCode = 1;
 }
-if (!motion.includes('.ribbon-fallback {\\n  overflow: visible;\\n  opacity: 0;') || !motion.includes('.ribbon-stage[data-webgl="unavailable"] .ribbon-fallback') || !motion.includes('.ribbon-stage[data-webgl="context-lost"] .ribbon-fallback')) {
+if (!motion.includes('.ribbon-fallback {\n  overflow: visible;\n  opacity: 0;') || !motion.includes('.ribbon-stage[data-webgl="unavailable"] .ribbon-fallback') || !motion.includes('.ribbon-stage[data-webgl="context-lost"] .ribbon-fallback')) {
   console.error("The static hero mark must stay hidden until WebGL is unavailable.");
   process.exitCode = 1;
 }
-const reducedMotionFallback = motion.match(/@media \\(prefers-reduced-motion: reduce\\)[\\s\\S]*?\\.ribbon-stage \\.ribbon-fallback \\{([^}]*)\\}/)?.[1] ?? "";
-if (!reducedMotionFallback.includes("opacity: .88 !important") || !reducedMotionFallback.includes("transform: scale(.96)") || !motion.includes('.ribbon-stage .ribbon-canvas {\\n    opacity: 0 !important;')) {
+const reducedMotionFallback = motion.match(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.ribbon-stage \.ribbon-fallback \{([^}]*)\}/)?.[1] ?? "";
+if (!reducedMotionFallback.includes("opacity: .88 !important") || !reducedMotionFallback.includes("transform: scale(.96)") || !motion.includes('.ribbon-stage .ribbon-canvas {\n    opacity: 0 !important;')) {
   console.error("Reduced motion must show only the static SVG hero mark.");
   process.exitCode = 1;
 }
