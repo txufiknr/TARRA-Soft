@@ -263,8 +263,10 @@ async function initializePortfolioMotion(): Promise<void> {
           });
 
           workCards.slice(1).forEach((card, index) => {
+            const previousCard = workCards[index];
+            if (!previousCard) return;
             sequence
-              .to(workCards[index], { autoAlpha: 0, y: -18, duration: 0.42, ease: "none" }, index)
+              .to(previousCard, { autoAlpha: 0, y: -18, duration: 0.42, ease: "none" }, index)
               .fromTo(card, { autoAlpha: 0, y: 22 }, {
                 autoAlpha: 1,
                 y: 0,
