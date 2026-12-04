@@ -473,7 +473,8 @@
       "emailLabel": "SEND AN EMAIL",
       "linkedinLabel": "CONNECT ON LINKEDIN",
       "githubLabel": "EXPLORE MY GITHUB",
-      "closing": "THANK YOU FOR TAKING THE TIME TO EXPLORE."
+      "closing": "THANK YOU FOR TAKING THE TIME TO EXPLORE.",
+      "channels": "EMAIL / LINKEDIN / GITHUB"
     },
     "accessibility": {
       "skip": "Skip to portfolio content",
