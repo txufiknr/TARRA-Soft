@@ -175,6 +175,16 @@ async function initializeScene(): Promise<void> {
       orbitMaterialA.opacity = lightMode ? 0.13 : 0.2;
       orbitMaterialB.color.setHex(lightMode ? 0x245fc7 : 0x1686ff);
       orbitMaterialB.opacity = lightMode ? 0.1 : 0.14;
+
+      // Keep the signature mark recognizable, but let it recede against the light canvas.
+      parts.forEach(({ materials }, index) => {
+        const definition = definitions[index];
+        if (!definition) return;
+        materials[0].color.setHex(lightMode ? 0xb7b1c8 : definition.side);
+        materials[1].color.setHex(lightMode ? 0xd8d3e5 : 0xffffff);
+        materials[1].emissive.setHex(lightMode ? 0x09051a : 0x17002e);
+        materials[1].emissiveIntensity = lightMode ? 0.045 : 0.16;
+      });
     };
     window.addEventListener("tarra-theme-change", onThemeChange);
     onThemeChange(new CustomEvent("tarra-theme-change", {
