@@ -30,6 +30,8 @@ const englishHtml = await readFile(".output/public/index.html", "utf8");
 const indonesianHtml = await readFile(".output/public/id/index.html", "utf8");
 assert.ok(englishHtml.includes("We turn ambitious ideas into intelligent software"), "English copy must be server-rendered");
 assert.ok(indonesianHtml.includes("Kami mengubah gagasan ambisius menjadi perangkat lunak cerdas"), "Indonesian copy must be server-rendered");
+assert.ok(englishHtml.includes('href="/@txufiknr"'), "English homepage must link directly to the founder portfolio");
+assert.ok(indonesianHtml.includes('href="/id/@txufiknr"'), "Indonesian homepage must link directly to the localized founder portfolio");
 assert.ok(indonesianHtml.includes("Rekayasa perangkat lunak"), "Indonesian capability copy must be present");
 assert.ok(indonesianHtml.includes("Kalkulator Zakat"), "Indonesian product copy must be present");
 const profileHtml = await readFile(".output/public/@txufiknr/index.html", "utf8");
