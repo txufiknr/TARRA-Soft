@@ -28,6 +28,7 @@
 :root[data-theme="light"] .hero-art-halo{background:radial-gradient(ellipse,rgba(104,65,217,.12),rgba(36,95,199,.055) 45%,transparent 72%)}
 :root[data-theme="light"] .button-primary{color:#fff}
 :root[data-theme="light"] .hero-visual-scene{opacity:.82}
+:root[data-theme="light"] .hero-visual-scene .ribbon-fallback{opacity:.68;filter:saturate(.72) drop-shadow(0 18px 48px rgba(65,29,190,.12))}
 /* Content sections */
 :root[data-theme="light"] .section-topline{color:var(--color-text-muted);border-top-color:var(--color-border)}
 :root[data-theme="light"] .signal-section{background:radial-gradient(ellipse at 78% 50%,rgba(104,65,217,.075),transparent 48%)}
