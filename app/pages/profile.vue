@@ -19,7 +19,14 @@ const socialImageUrl = useCanonicalUrl("/portfolio-og.svg");
 const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/+$/, "");
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const root = ref<HTMLElement | null>(null);
-const portraitFailed = ref(false);
+
+const experienceYears = computed(() => {
+  const start = new Date(2017, 1, 1);
+  const now = new Date();
+  let years = now.getFullYear() - start.getFullYear();
+  if (now.getMonth() < start.getMonth()) years -= 1;
+  return String(years) + "+";
+});
 
 const projectIds = ["tarrapos", "twistloom", "signal", "dhikr"] as const;
 const capabilityIds = ["product", "web", "mobile", "platform"] as const;
@@ -81,6 +88,19 @@ const journey = computed(() => [
     ]
   },
   {
+    id: "scCyber",
+    current: false,
+    period: t("portfolio.journey.entries.scCyber.period"),
+    role: t("portfolio.journey.entries.scCyber.role"),
+    organization: t("portfolio.journey.entries.scCyber.organization"),
+    description: t("portfolio.journey.entries.scCyber.description"),
+    highlights: [
+      t("portfolio.journey.entries.scCyber.highlights.first"),
+      t("portfolio.journey.entries.scCyber.highlights.second"),
+      t("portfolio.journey.entries.scCyber.highlights.third")
+    ]
+  },
+  {
     id: "nurosoft",
     current: false,
     period: t("portfolio.journey.entries.nurosoft.period"),
@@ -136,7 +156,6 @@ useHead(() => ({
           name: "Taufik Nur Rahmanda",
           alternateName: "txufiknr",
           url: canonicalUrl,
-          image: "https://raw.githubusercontent.com/txufiknr/txufiknr.github.io/master/assets/images/me/taufik-nur-rahmanda-550.webp",
           jobTitle: "Software Engineer and Founder",
           description: t("portfolio.seo.description"),
           sameAs: [
@@ -194,15 +213,6 @@ async function initializePortfolioMotion(): Promise<void> {
         ease: "power3.out",
         clearProps: "all"
       });
-      gsap.from(".portfolio-portrait-frame", {
-        y: 34,
-        scale: 0.96,
-        autoAlpha: 0,
-        duration: 1.15,
-        delay: 0.18,
-        ease: "power3.out",
-        clearProps: "all"
-      });
       gsap.utils.toArray<HTMLElement>("[data-portfolio-reveal]").forEach((element) => {
         gsap.fromTo(element, { y: 28, autoAlpha: 0 }, {
           y: 0,
@@ -216,16 +226,6 @@ async function initializePortfolioMotion(): Promise<void> {
             once: true
           }
         });
-      });
-      gsap.to(".portfolio-portrait-frame", {
-        yPercent: -5,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".portfolio-hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.8
-        }
       });
       gsap.to(".portfolio-journey-progress", {
         scaleY: 1,
@@ -315,6 +315,9 @@ async function initializePortfolioMotion(): Promise<void> {
           <div class="portfolio-actions">
             <a class="portfolio-button portfolio-button-primary" href="#ecosystem">{{ t("portfolio.hero.primary") }} <span aria-hidden="true">↗</span></a>
             <a class="portfolio-text-link" href="#contact">{{ t("portfolio.hero.secondary") }} <span aria-hidden="true">↓</span></a>
+            <a class="portfolio-button portfolio-button-linkedin" href="https://www.linkedin.com/in/taufik-nur-rahmanda/" target="_blank" rel="noopener noreferrer">
+              {{ t("portfolio.hero.linkedin") }} <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <div class="portfolio-socials">
             <span>{{ t("portfolio.hero.socialLabel") }}</span>
@@ -324,28 +327,7 @@ async function initializePortfolioMotion(): Promise<void> {
           </div>
         </div>
 
-        <figure class="portfolio-portrait">
-          <div class="portfolio-portrait-frame">
-            <img
-              v-if="!portraitFailed"
-              src="https://raw.githubusercontent.com/txufiknr/txufiknr.github.io/master/assets/images/me/taufik-nur-rahmanda-550.webp"
-              :alt="t('portfolio.hero.portraitAlt')"
-              width="550"
-              height="825"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              referrerpolicy="no-referrer"
-              @error="portraitFailed = true"
-            >
-            <div v-else class="portfolio-portrait-fallback" aria-hidden="true">TN<span>TXUFIKNR</span></div>
-            <div class="portfolio-portrait-shade" aria-hidden="true" />
-            <span class="portfolio-portrait-index" aria-hidden="true">ID / 001</span>
-            <span class="portfolio-portrait-coordinate" aria-hidden="true">−7.9° / 112.6°</span>
-          </div>
-          <figcaption>{{ t("portfolio.hero.imageCaption") }}</figcaption>
-        </figure>
-      </div>
+     </div>
 
       <div class="portfolio-hero-bottom">
         <span>{{ t("portfolio.hero.scroll") }}</span>
@@ -356,7 +338,7 @@ async function initializePortfolioMotion(): Promise<void> {
 
     <section class="portfolio-proof" aria-label="Professional overview">
       <div class="portfolio-proof-item">
-        <strong>{{ t("portfolio.proof.experienceValue") }}</strong>
+        <strong>{{ experienceYears }}</strong>
         <span>{{ t("portfolio.proof.experienceLabel") }}</span>
       </div>
       <div class="portfolio-proof-item">
