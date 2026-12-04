@@ -426,22 +426,22 @@
           "role": "Founder · Software Engineer",
           "organization": "TARRA Soft",
           "description": "Membangun studio teknologi independen dan mengembangkan produk di bidang point-of-sale, storytelling AI-native, serta pengalaman digital.",
-          "highlights": [
-            "Arah produk & arsitektur",
-            "Web, mobile, dan platform engineering",
-            "AI terapan dan sistem terhubung"
-          ]
+          "highlights": {
+            "first": "Arah produk & arsitektur",
+            "second": "Web, mobile, dan platform engineering",
+            "third": "AI terapan dan sistem terhubung"
+          }
         },
         "nurosoft": {
           "period": "2019 — APR 2026",
           "role": "Senior Software Engineer",
           "organization": "Nurosoft Consulting",
           "description": "Berkontribusi pada pengembangan produk web dan mobile di lingkungan kerja kolaboratif, termasuk delivery, maintenance, dan pemecahan masalah engineering.",
-          "highlights": [
-            "Aplikasi web dan mobile cross-platform",
-            "Pemecahan masalah teknis dan delivery",
-            "Kolaborasi lintas fungsi produk dan engineering"
-          ]
+          "highlights": {
+            "first": "Aplikasi web dan mobile cross-platform",
+            "second": "Pemecahan masalah teknis dan delivery",
+            "third": "Kolaborasi lintas fungsi produk dan engineering"
+          }
         }
       }
     },
