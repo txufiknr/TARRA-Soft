@@ -78,6 +78,16 @@ function assertProfileMetadata(html, { locale, path }) {
   ].sort();
   assert.deepEqual(actual, expected, "Portfolio page must emit reciprocal localized alternates");
 }
+assertProfileMetadata(profileHtml, { locale: "en", path: "/@txufiknr" });
+assertProfileMetadata(profileIdHtml, { locale: "id-ID", path: "/id/@txufiknr" });
+
+for (const [html, expectedLanguage] of [[profileHtml, "en"], [profileIdHtml, "id-ID"]]) {
+  const jsonLdMatch = html.match(/<script[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/i);
+  assert.ok(jsonLdMatch, "Portfolio JSON-LD must be present");
+  const graph = JSON.parse(jsonLdMatch[1])["@graph"] || [];
+  assert.ok(graph.some((item) => item["@type"] === "Person" && item.name === "Taufik Nur Rahmanda"));
+  assert.ok(graph.some((item) => item["@type"] === "ProfilePage" && item.inLanguage === expectedLanguage));
+}
 
 assert.doesNotMatch(afterimageHtml, /hreflang="id-ID"/i, "Afterimage must not claim an Indonesian alternate");
 
