@@ -71,8 +71,12 @@ if (!heroThemeBlock.includes("applyGradient(geometry, colors.start, colors.end)"
   console.error("Hero ribbon must apply a complete theme-specific gradient, edge, and lighting palette.");
   process.exitCode = 1;
 }
-if (!scene.includes("backFold: { start: 0x6544a9, end: 0x8060c4, side: 0x493477 }") || !scene.includes("frontFold: { start: 0x8159c8, end: 0x4386d0, side: 0x51438f }") || !scene.includes("top: { start: 0x9253c9, end: 0x4386d0, side: 0x5b408f }")) {
-  console.error("Light theme must define a distinct but recognisably purple-blue ribbon palette.");
+if (!scene.includes("backFold: { start: 0x8b5cf6, end: 0x818cf8, side: 0x6d28d9 }") || !scene.includes("frontFold: { start: 0xa855f7, end: 0x60a5fa, side: 0x4f46e5 }") || !scene.includes("top: { start: 0xc084fc, end: 0x60a5fa, side: 0x6b4bc6 }")) {
+  console.error("Light theme must use a bright, saturated purple-blue ribbon palette.");
+  process.exitCode = 1;
+}
+if (!heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16") || !heroThemeBlock.includes("hemisphere.intensity = lightMode ? 1.05 : 1.05") || !heroThemeBlock.includes("violetLight.intensity = lightMode ? 1.9 : 2.1")) {
+  console.error("Light-theme hero lighting must preserve colour saturation rather than dimming the mark.");
   process.exitCode = 1;
 }
 if (!scene.includes("vertexColors: true") || !scene.includes("start: 0x6420d8, end: 0x087cff") || !scene.includes("start: 0x7900df, end: 0x087cff")) {
