@@ -34,3 +34,5 @@ jobs:
         run: npm run check:agent
       - name: Validate theme tokens and translations
         run: npm run check:theme
+      - name: Validate personal portfolio routes and content
+        run: npm run check:portfolio
