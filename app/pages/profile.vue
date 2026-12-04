@@ -315,9 +315,6 @@ async function initializePortfolioMotion(): Promise<void> {
           <div class="portfolio-actions">
             <a class="portfolio-button portfolio-button-primary" href="#ecosystem">{{ t("portfolio.hero.primary") }} <span aria-hidden="true">↗</span></a>
             <a class="portfolio-text-link" href="#contact">{{ t("portfolio.hero.secondary") }} <span aria-hidden="true">↓</span></a>
-            <a class="portfolio-button portfolio-button-linkedin" href="https://www.linkedin.com/in/taufik-nur-rahmanda/" target="_blank" rel="noopener noreferrer">
-              {{ t("portfolio.hero.linkedin") }} <span aria-hidden="true">↗</span>
-            </a>
           </div>
           <div class="portfolio-socials">
             <span>{{ t("portfolio.hero.socialLabel") }}</span>
