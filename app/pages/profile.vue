@@ -426,12 +426,9 @@ async function initializePortfolioMotion(): Promise<void> {
             </template>
 
             <template v-else>
-              <div class="dhikr-mockup">
-                <span>DAILY REMEMBRANCE</span>
-                <strong>SubhanAllah</strong>
-                <b>٣٣</b>
-                <div><i /><i /><i /></div>
-                <small>ONE MOMENT AT A TIME</small>
+              <div class="dhikr-product-preview">
+                <img src="/products/tasbih.webp" alt="" loading="lazy" decoding="async">
+                <img class="dhikr-product-logo" src="/brand/tasbih.png" alt="" loading="lazy" decoding="async">
               </div>
               <span class="portfolio-project-visual-caption">FOCUS / SIMPLICITY / ROUTINE</span>
             </template>
