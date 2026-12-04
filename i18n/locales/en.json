@@ -275,14 +275,12 @@
       "description": "I build digital products across web, mobile, backend systems and applied AI. I care about the details that make software genuinely useful: clear experiences, dependable foundations and thoughtful execution.",
       "primary": "Explore selected work",
       "secondary": "Start a conversation",
+      "linkedin": "Connect on LinkedIn",
       "socialLabel": "FIND ME ELSEWHERE",
-      "portraitAlt": "Portrait of Taufik Nur Rahmanda",
-      "imageCaption": "THE PERSON BEHIND THE SYSTEMS",
       "scroll": "SCROLL TO EXPLORE",
       "availability": "BUILDING AT TARRA SOFT"
     },
     "proof": {
-      "experienceValue": "8+",
       "experienceLabel": "years in software engineering",
       "founderValue": "01",
       "founderLabel": "independent studio",
@@ -431,6 +429,17 @@
             "first": "Product direction & architecture",
             "second": "Web, mobile and platform engineering",
             "third": "Applied AI and connected systems"
+          }
+        },
+        "scCyber": {
+          "period": "OCT — NOV 2026",
+          "role": "Senior Software Engineer",
+          "organization": "SC Cyber · a brand of softScheck APAC",
+          "description": "Worked as a Senior Software Engineer at SC Cyber, contributing engineering expertise within the softScheck APAC brand.",
+          "highlights": {
+            "first": "Software engineering",
+            "second": "Engineering delivery",
+            "third": "Collaborative problem-solving"
           }
         },
         "nurosoft": {
