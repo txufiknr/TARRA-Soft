@@ -179,13 +179,7 @@ async function initializeScene(): Promise<void> {
       orbitMaterialB.color.setHex(lightMode ? 0x245fc7 : 0x1686ff);
       orbitMaterialB.opacity = lightMode ? 0.1 : 0.14;
 
-      // Preserve the brand mark's original per-ribbon gradients and deep edge colours.
-      parts.forEach(({ materials }) => {
-        materials[0].color.setHex(0xffffff);
-        materials[1].color.setHex(0xffffff);
-        materials[1].emissive.setHex(0x17002e);
-        materials[1].emissiveIntensity = 0.16;
-      });
+      // Ribbon face gradients and side colours remain untouched across theme changes.
     };
     window.addEventListener("tarra-theme-change", onThemeChange);
     onThemeChange(new CustomEvent("tarra-theme-change", {
