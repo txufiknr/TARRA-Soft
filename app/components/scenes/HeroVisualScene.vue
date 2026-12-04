@@ -187,7 +187,7 @@ async function initializeScene(): Promise<void> {
       // Keep illumination strong enough to preserve saturation under ACES tone mapping.
       hemisphere.color.setHex(lightMode ? 0xe3e5ff : 0xbfc5ff);
       hemisphere.groundColor.setHex(lightMode ? 0x21143d : 0x160626);
-      hemisphere.intensity = lightMode ? 1.05 : 1.05;
+      hemisphere.intensity = 1.05;
       violetLight.color.setHex(lightMode ? 0xc084fc : 0x9a4dff);
       violetLight.intensity = lightMode ? 1.9 : 2.1;
       blueLight.color.setHex(lightMode ? 0x60a5fa : 0x3b8eff);
