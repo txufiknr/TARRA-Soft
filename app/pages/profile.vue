@@ -75,9 +75,9 @@ const journey = computed(() => [
     organization: t("portfolio.journey.entries.tarra.organization"),
     description: t("portfolio.journey.entries.tarra.description"),
     highlights: [
-      t("portfolio.journey.entries.tarra.highlights.0"),
-      t("portfolio.journey.entries.tarra.highlights.1"),
-      t("portfolio.journey.entries.tarra.highlights.2")
+      t("portfolio.journey.entries.tarra.highlights.first"),
+      t("portfolio.journey.entries.tarra.highlights.second"),
+      t("portfolio.journey.entries.tarra.highlights.third")
     ]
   },
   {
@@ -88,9 +88,9 @@ const journey = computed(() => [
     organization: t("portfolio.journey.entries.nurosoft.organization"),
     description: t("portfolio.journey.entries.nurosoft.description"),
     highlights: [
-      t("portfolio.journey.entries.nurosoft.highlights.0"),
-      t("portfolio.journey.entries.nurosoft.highlights.1"),
-      t("portfolio.journey.entries.nurosoft.highlights.2")
+      t("portfolio.journey.entries.nurosoft.highlights.first"),
+      t("portfolio.journey.entries.nurosoft.highlights.second"),
+      t("portfolio.journey.entries.nurosoft.highlights.third")
     ]
   }
 ]);
