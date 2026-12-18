@@ -29,7 +29,9 @@
       "github": "GitHub",
       "copyright": "© 2026 TARRA Soft. Hak cipta dilindungi.",
       "dhikrPrivacy": "Privasi (EN)",
-      "dhikrTerms": "Ketentuan (EN)"
+      "dhikrTerms": "Ketentuan (EN)",
+      "quranPrivacy": "Privasi Qur'an Recite (EN)",
+      "quranTerms": "Ketentuan Qur'an Recite (EN)"
     },
     "theme": {
       "label": "Preferensi tema",
