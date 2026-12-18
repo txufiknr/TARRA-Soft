@@ -104,7 +104,6 @@ useHead({
             <tr><td>Internet, network state</td><td>Stream and download recitations and lesson sounds, and tell you when you're offline.</td></tr>
             <tr><td>Post notifications (Android 13+, asked)</td><td>Show the daily verse and hadith.</td></tr>
             <tr><td>Run at startup (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>Keep daily notifications and their daily scheduling task in place after your phone restarts.</td></tr>
-            <tr><td>Short foreground service (<code>FOREGROUND_SERVICE_SHORT_SERVICE</code>, added by WorkManager)</td><td>Only for urgent background work; the daily notification task doesn't use it.</td></tr>
             <tr><td>Foreground service, media playback, wake lock</td><td>Keep recitation playing with the screen off and show the player in the notification and lock screen.</td></tr>
             <tr><td>Launcher badge permissions (added by the notification library)</td><td>Show a count on the app icon on launchers that support it.</td></tr>
           </tbody>
