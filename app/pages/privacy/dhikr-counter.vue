@@ -34,6 +34,9 @@ useHead({
     eyebrow="TARRA SOFT / DHIKR COUNTER / PRIVACY"
     description="Dhikr Counter is made to help you remember Allah, not to collect information about you. This policy explains, in plain language, what information the App handles, where it is kept, and which third parties are involved when you use certain features."
     last-updated="December 3, 2026"
+    last-updated-date="2026-12-03"
+    app-name="Dhikr Counter"
+    application-id="com.tarra.tasbih"
   >
     <p class="legal-bismillah">Bismillāhir-Raḥmānir-Raḥīm.</p>
     <p><strong>Applies to:</strong> Dhikr Counter (<code>com.tarra.tasbih</code>) version 1.4.0 and later, including the optional <strong>Dhikr Counter Plus</strong> in-app purchase.</p>
