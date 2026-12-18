@@ -7,6 +7,9 @@ defineProps<{
   eyebrow: string;
   description: string;
   lastUpdated: string;
+  lastUpdatedDate: string;
+  appName: string;
+  applicationId: string;
 }>();
 </script>
 
@@ -17,7 +20,7 @@ defineProps<{
         <BrandMark />
       </NuxtLink>
       <div class="legal-nav-meta">
-        <span>DOCUMENTS / DHIKR COUNTER</span>
+        <span>DOCUMENTS / {{ appName.toUpperCase() }}</span>
         <ThemeSwitcher />
         <NuxtLink to="/">Back to TARRA Soft <span aria-hidden="true">↗</span></NuxtLink>
       </div>
@@ -31,11 +34,11 @@ defineProps<{
         <div class="legal-meta">
           <div>
             <span>LAST UPDATED</span>
-            <time datetime="2026-12-03">{{ lastUpdated }}</time>
+            <time :datetime="lastUpdatedDate">{{ lastUpdated }}</time>
           </div>
           <div>
             <span>APPLICATION ID</span>
-            <code>com.tarra.tasbih</code>
+            <code>{{ applicationId }}</code>
           </div>
         </div>
       </header>
