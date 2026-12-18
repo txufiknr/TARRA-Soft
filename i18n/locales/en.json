@@ -29,7 +29,9 @@
       "github": "GitHub",
       "copyright": "© 2026 TARRA Soft. All rights reserved.",
       "dhikrPrivacy": "Privacy",
-      "dhikrTerms": "Terms"
+      "dhikrTerms": "Terms",
+      "quranPrivacy": "Qur'an Recite Privacy",
+      "quranTerms": "Qur'an Recite Terms"
     },
     "theme": {
       "label": "Theme preference",
