@@ -3,7 +3,12 @@ const INDEXABLE_LOCALES = [
   { code: "id", path: "/id" }
 ] as const;
 
-const ENGLISH_ONLY_LEGAL_PATHS = ["/privacy/dhikr-counter", "/terms/dhikr-counter"] as const;
+const ENGLISH_ONLY_LEGAL_PATHS = [
+  "/privacy/dhikr-counter",
+  "/terms/dhikr-counter",
+  "/privacy/quran-recite",
+  "/terms/quran-recite"
+] as const;
 
 const ALTERNATE_LOCALES = [
   { language: "en", path: "/" },
