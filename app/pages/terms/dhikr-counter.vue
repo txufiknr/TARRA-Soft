@@ -34,6 +34,9 @@ useHead({
     eyebrow="TARRA SOFT / DHIKR COUNTER / TERMS"
     description="These Terms explain the conditions for using Dhikr Counter and its optional Plus upgrade. Please read them before using the App or making a purchase."
     last-updated="December 3, 2026"
+    last-updated-date="2026-12-03"
+    app-name="Dhikr Counter"
+    application-id="com.tarra.tasbih"
   >
     <p class="legal-bismillah">Bismillāhir-Raḥmānir-Raḥīm.</p>
     <p>These Terms of Service ("<strong>Terms</strong>") are an agreement between you and <strong>TARRA Soft</strong> ("<strong>we</strong>", "<strong>us</strong>", "<strong>our</strong>"), Jl. Cakalang 253A, Malang, East Java, Indonesia. They cover your use of the Dhikr Counter mobile application, its home screen widgets and notifications (together, the "<strong>App</strong>"), and the optional <strong>Dhikr Counter Plus</strong> upgrade ("<strong>Plus</strong>").</p>

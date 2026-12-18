@@ -63,10 +63,17 @@ if (!scene.includes('window.addEventListener("tarra-theme-change"') || !scene.in
   process.exitCode = 1;
 }
 const heroThemeStart = scene.indexOf("const onThemeChange = (event: Event) => {");
-const heroThemeEnd = scene.indexOf("    };", heroThemeStart);
+const heroThemeEnd = scene.indexOf(
+  '    window.addEventListener("tarra-theme-change", onThemeChange);',
+  heroThemeStart
+);
 const heroThemeBlock = heroThemeStart >= 0 && heroThemeEnd > heroThemeStart
   ? scene.slice(heroThemeStart, heroThemeEnd)
   : "";
+if (!heroThemeBlock) {
+  console.error("Hero theme-change handler could not be isolated for validation.");
+  process.exitCode = 1;
+}
 if (!heroThemeBlock.includes("applyGradient(geometry, colors.start, colors.end)") || !heroThemeBlock.includes("materials[0].color.setHex(colors.side)") || !heroThemeBlock.includes("materials[1].emissiveIntensity = lightMode ? 0.13 : 0.16")) {
   console.error("Hero ribbon must apply a complete theme-specific gradient, edge, and lighting palette.");
   process.exitCode = 1;
@@ -115,6 +122,8 @@ const generatedRoutes = [
   ".output/public/concepts/afterimage/index.html",
   ".output/public/privacy/dhikr-counter/index.html",
   ".output/public/terms/dhikr-counter/index.html",
+  ".output/public/privacy/quran-recite/index.html",
+  ".output/public/terms/quran-recite/index.html",
   ".output/public/@txufiknr/index.html",
   ".output/public/id/@txufiknr/index.html"
 ];
