@@ -11,6 +11,8 @@ const profileHtml = await readFile(resolve(output, "@txufiknr/index.html"), "utf
 const profileIdHtml = await readFile(resolve(output, "id/@txufiknr/index.html"), "utf8");
 const privacyHtml = await readFile(resolve(output, "privacy/dhikr-counter/index.html"), "utf8");
 const termsHtml = await readFile(resolve(output, "terms/dhikr-counter/index.html"), "utf8");
+const quranPrivacyHtml = await readFile(resolve(output, "privacy/quran-recite/index.html"), "utf8");
+const quranTermsHtml = await readFile(resolve(output, "terms/quran-recite/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
 
@@ -53,6 +55,8 @@ function assertEnglishOnlyLegalPage(html, { path, heading }) {
 
 assertEnglishOnlyLegalPage(privacyHtml, { path: "/privacy/dhikr-counter", heading: "Privacy Policy" });
 assertEnglishOnlyLegalPage(termsHtml, { path: "/terms/dhikr-counter", heading: "Terms of Service" });
+assertEnglishOnlyLegalPage(quranPrivacyHtml, { path: "/privacy/quran-recite", heading: "Privacy Policy" });
+assertEnglishOnlyLegalPage(quranTermsHtml, { path: "/terms/quran-recite", heading: "Terms of Use" });
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
 assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
@@ -112,10 +116,12 @@ assert.ok(sitemap.includes(`<loc>${siteUrl}/id</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/dhikr-counter</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/dhikr-counter</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/quran-recite</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/quran-recite</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/@txufiknr</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/id/@txufiknr</loc>`));
-for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter"]) {
+for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite"]) {
   const location = `<loc>${siteUrl}${legalPath}</loc>`;
   const start = sitemap.indexOf(location);
   const blockStart = sitemap.lastIndexOf("<url>", start);
