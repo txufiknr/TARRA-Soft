@@ -4,7 +4,7 @@ import LegalDocumentShell from "~/components/legal/LegalDocumentShell.vue";
 definePageMeta({ i18n: false });
 
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\\/+$/, "")}/privacy/quran-recite`;
+const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\/+$/, "")}/privacy/quran-recite`;
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const title = "Qur'an Recite Privacy Policy | TARRA Soft";
 const description = "Learn what Qur'an Recite stores on your phone, which services it connects to for recitations and Plus purchases, and how your privacy is protected.";
