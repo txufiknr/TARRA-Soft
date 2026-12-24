@@ -4,7 +4,7 @@ import LegalDocumentShell from "~/components/legal/LegalDocumentShell.vue";
 definePageMeta({ i18n: false });
 
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\\/+$/, "")}/terms/quran-recite`;
+const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\/+$/, "")}/terms/quran-recite`;
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const title = "Qur'an Recite Terms of Use | TARRA Soft";
 const description = "Read the terms for Qur'an Recite, including its free features, optional one-time Plus purchase, content sources, third-party services and acceptable use.";
