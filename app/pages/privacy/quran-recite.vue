@@ -33,8 +33,8 @@ useHead({
     title="Privacy Policy"
     eyebrow="TARRA SOFT / QUR'AN RECITE / PRIVACY"
     description="Assalamu'alaikum. Qur'an Recite has no account, no ads and no analytics. It does not collect or sell your personal data. What you do in the app stays on your phone."
-    last-updated="December 24, 2026"
-    last-updated-date="2026-12-24"
+    last-updated="December 27, 2026"
+    last-updated-date="2026-12-27"
     app-name="Qur'an Recite"
     application-id="com.tarra.alquran"
   >
@@ -54,7 +54,7 @@ useHead({
         <li><strong>Recitations:</strong> recitations you play or download, and the next verse queued while one plays, saved as audio files so they play without internet. You can see and remove them in <em>Settings → Recitation &amp; more → Downloaded recitations</em>.</li>
         <li><strong>App usage preferences:</strong> whether you have finished onboarding and the App tour, which lessons you have finished, whether you have seen the reading-signs tip, and when the App last asked you for a review.</li>
       </ul>
-      <p>This information is never sent to us or to anyone else. It is removed when you clear the App's storage or uninstall the App. You can also reset your statistics in the App (<em>Statistics → Reset statistics</em>). If you use Android's own device backup, Google may include the App's data in that backup under Google's terms.</p>
+      <p>This information is never sent to us or to anyone else. It is removed when you clear the App's storage or uninstall the App. You can also reset your statistics in the App (<em>My Statistics → Start over</em>). If you use Android's own device backup, Google may include the App's data, without the saved recitations, in that backup under Google's terms.</p>
 
       <h3>Backups You Make</h3>
       <p>With Qur'an Recite Plus you can save a copy of your progress, saved verses, notes, reminders and settings to a file. The App creates it on your phone and it goes only where you send it. We can't see it. It isn't encrypted, so keep it somewhere you trust, especially if your notes are private. It never contains your purchase or your downloaded recitations. When you restore a backup, the App reads only the file you pick.</p>
@@ -62,12 +62,12 @@ useHead({
 
     <section aria-labelledby="privacy-read-not-stored">
       <h2 id="privacy-read-not-stored">2. Information the App Reads but Does Not Keep</h2>
-      <p>The App reads your phone's language as the default for the App language (English or Indonesian), unless you picked one in the App (<em>Settings → Reading → App Language</em>) or in Android's settings, and to choose a matching Qur'an translation on a new install. It also reads whether you are connected to the internet, whether notifications are allowed, whether Android will pause the App when it goes unused, and the App's own version number, to show them in Settings or when a recitation can't load. None of this is kept or sent anywhere.</p>
+      <p>The App reads your phone's language as the default for the App language (English, Indonesian, Russian, Malay, Turkish, French, German or Kazakh), unless you picked one in the App (<em>Settings → Reading → App Language</em>) or in Android's settings, and to choose a matching Qur'an translation on a new install. It also reads whether you are connected to the internet, whether notifications are allowed, whether Android will pause the App when it goes unused, and the App's own version number, to show them in Settings or when a recitation can't load. None of this is kept or sent anywhere.</p>
     </section>
 
     <section aria-labelledby="privacy-internet">
       <h2 id="privacy-internet">3. Internet Connections</h2>
-      <p>The Qur'an text, all 45 translations, the Hijaiyah letter sounds and the Asma'ul Husna pronunciations are built into the App and work offline. The App connects to the internet only to:</p>
+      <p>The Qur'an text, all 56 translations, the translators' notes, the texts about surahs and verses, the Hijaiyah letter sounds and the Asma'ul Husna pronunciations are built into the App and work offline. The App connects to the internet only to:</p>
       <div class="legal-table-wrap">
         <table>
           <thead><tr><th>Purpose</th><th>Service</th></tr></thead>
@@ -97,7 +97,7 @@ useHead({
         <li><strong>Rate the App / reviews:</strong> opens Google Play, or shows Google Play's in-app review prompt (Google's Privacy Policy applies).</li>
         <li><strong>Share a verse, a picture or the App, or save a backup:</strong> opens your phone's share sheet. Only what you choose to share goes to the app you pick.</li>
         <li><strong>Our other apps</strong> (prayer times, Qibla, dhikr counter, zakat): opens that app or its Google Play page.</li>
-        <li><strong>Sources and further reading:</strong> hadith references on sunnah.com, Wikipedia pages in the lessons and the credit page of the Asma'ul Husna recordings open in your browser.</li>
+        <li><strong>Sources and further reading:</strong> hadith references on sunnah.com, the sources of the texts about surahs and verses on quran.com, the translator's notes on QuranEnc.com, and the pages named in the credits (QuranEnc.com, the Tanzil Project, Islamic Network and Wikimedia Commons) open in your browser.</li>
         <li><strong>Privacy Policy &amp; Terms of Use:</strong> opens these pages on the TARRA Soft website (<code>tarra-soft.vercel.app</code>) in your browser.</li>
         <li><strong>Keep the daily reminders coming:</strong> opens Android's own setting for pausing unused apps.</li>
       </ul>
@@ -105,7 +105,7 @@ useHead({
 
     <section aria-labelledby="privacy-notifications">
       <h2 id="privacy-notifications">6. Notifications</h2>
-      <p>Daily verse and hadith notifications, and the reminders you set, are scheduled on your phone; no server is involved. While the daily verse or hadith is on, a small task on your phone (Android's WorkManager) runs about once a day to schedule the coming days; it uses no internet and sends nothing. You can turn these two notifications off in the App (the dashboard, or <em>Settings → Recitation &amp; more → Daily reminders → Notifications</em>) or in your phone's settings, which also stops that task.</p>
+      <p>Daily verse and hadith notifications, and the reminders you set, are scheduled on your phone; no server is involved. While the daily verse or hadith is on, a small task on your phone (Android's WorkManager) runs about once a day to schedule the coming days; it uses no internet and sends nothing. You can turn these two notifications off in the App (<em>Explore → Daily</em>, or <em>Settings → Recitation &amp; more → Progress &amp; reminders → Notifications</em>) or in your phone's settings, which also stops that task.</p>
     </section>
 
     <section aria-labelledby="privacy-permissions">
