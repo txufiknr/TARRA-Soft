@@ -4,7 +4,7 @@ import LegalDocumentShell from "~/components/legal/LegalDocumentShell.vue";
 definePageMeta({ i18n: false });
 
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\\/+$/, "")}/privacy/qibla-locator`;
+const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\/+$/, "")}/privacy/qibla-locator`;
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const title = "Qibla Locator Privacy Policy | TARRA Soft";
 const description = "Learn how Qibla Locator uses your location to calculate the direction to the Kaaba, which services receive technical information, and how your privacy is protected.";
