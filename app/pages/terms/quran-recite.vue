@@ -33,8 +33,8 @@ useHead({
     title="Terms of Use"
     eyebrow="TARRA SOFT / QUR'AN RECITE / TERMS"
     description="These terms explain the conditions for using Qur'an Recite for personal reading, listening and learning, including the optional one-time Qur'an Recite Plus purchase."
-    last-updated="December 24, 2026"
-    last-updated-date="2026-12-24"
+    last-updated="December 27, 2026"
+    last-updated-date="2026-12-27"
     app-name="Qur'an Recite"
     application-id="com.tarra.alquran"
   >
@@ -68,10 +68,10 @@ useHead({
       <h2 id="terms-content">3. The Qur'an Text, Translations and Recitations</h2>
       <ul>
         <li>The Arabic text of the Qur'an is shown as provided by its sources and is never altered by us.</li>
-        <li>The 45 translations and the transliteration are the work of their respective translators. A translation conveys the meaning of the Qur'an as its translator understood it; it is not the Qur'an itself. For matters of religious practice, please refer to qualified scholars.</li>
+        <li>The 56 translations and the transliteration are the work of their respective translators. Seventeen of them come from <a href="https://quranenc.com" target="_blank" rel="noopener noreferrer">QuranEnc.com</a>, the Encyclopedia of the Noble Quran, and appear as published there; <strong>Translation credits</strong> in Settings names the translator and version of each. Several of the others are also in the collection of the <a href="https://tanzil.net/trans/" target="_blank" rel="noopener noreferrer">Tanzil Project</a>. Where our copy of one of these others had copying mistakes, such as misread or missing words, we corrected them from a published copy of the same translation. The translators' notes to a verse are shown in the player's details. They are the translators' own words: we have not checked the hadiths and rulings in them. A translation conveys the meaning of the Qur'an as its translator understood it; it is not the Qur'an itself. For matters of religious practice, please refer to qualified scholars.</li>
         <li>Recitations are streamed from the Islamic Network audio service and belong to their reciters and publishers. Verses you play or download, and the next verse queued while one plays, are saved on your phone only so you can listen to them in the App, including offline.</li>
         <li>The Arabic fonts belong to their designers and publishers. The extra fonts in Plus are published under the SIL Open Font License, which allows use in paid software. Every other font is free in the App and isn't part of what Plus sells.</li>
-        <li>The hadith of the day, the lessons and the explanations of reading signs are provided for learning and reminders. We take care to present them faithfully, but they are not a fatwa or a substitute for a teacher.</li>
+        <li>The hadith of the day, the texts about surahs and verses, the lessons and the explanations of reading signs are provided for learning and reminders. We take care to present them faithfully, but they are not a fatwa or a substitute for a teacher.</li>
       </ul>
       <p>If you find an error in any text, please tell us (see Contact) so we can correct it, insha'Allah.</p>
     </section>
@@ -85,12 +85,12 @@ useHead({
         <li>use the App or its audio sources in a way that harms the services it relies on, for example by automated mass downloading outside the App's own download feature;</li>
         <li>copy saved recitation files out of the App to redistribute them.</li>
       </ul>
-      <p>Sharing verses and the App link with others through the share button is welcome.</p>
+      <p>Sharing verses, verse cards and the App link with others through the share button is welcome.</p>
     </section>
 
     <section aria-labelledby="terms-third-parties">
       <h2 id="terms-third-parties">5. Third-Party Services</h2>
-      <p>Some features rely on services we don't control: the recitation servers, Google Play (purchases, ratings and app pages), Wikimedia Commons (the credit page of the Asma'ul Husna recordings), Wikipedia (links in the lessons), sunnah.com (hadith references), our website <code>tarra-soft.vercel.app</code> (these Terms and the Privacy Policy) and your phone's share sheet. Your use of them is governed by their own terms.</p>
+      <p>Some features rely on services we don't control: Islamic Network (recitation servers and credits), Google Play (purchases, ratings and app pages), Wikimedia Commons (the credit page of the Asma'ul Husna recordings), QuranEnc.com (translator's notes and translation credits), the Tanzil Project (translation credits), quran.com (sources of the texts about surahs and verses), sunnah.com (hadith references), our website <code>tarra-soft.vercel.app</code> (these Terms and the Privacy Policy) and your phone's share sheet. Your use of them is governed by their own terms.</p>
     </section>
 
     <section aria-labelledby="terms-availability">
