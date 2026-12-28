@@ -4,7 +4,7 @@ import LegalDocumentShell from "~/components/legal/LegalDocumentShell.vue";
 definePageMeta({ i18n: false });
 
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\\/+$/, "")}/privacy/adhan-notifier`;
+const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\/+$/, "")}/privacy/adhan-notifier`;
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const title = "Adhan Notifier Privacy Policy | TARRA Soft";
 const description = "Learn how Adhan Notifier uses your location for prayer times, what stays on your phone, and which third-party services receive information.";

@@ -4,7 +4,7 @@ import LegalDocumentShell from "~/components/legal/LegalDocumentShell.vue";
 definePageMeta({ i18n: false });
 
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\\/+$/, "")}/terms/adhan-notifier`;
+const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\/+$/, "")}/terms/adhan-notifier`;
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const title = "Adhan Notifier Terms of Use | TARRA Soft";
 const description = "Read the terms for Adhan Notifier, including prayer-time calculations, notifications, location use, third-party services and acceptable use.";
