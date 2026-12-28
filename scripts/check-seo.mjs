@@ -14,6 +14,8 @@ const termsHtml = await readFile(resolve(output, "terms/dhikr-counter/index.html
 const quranPrivacyHtml = await readFile(resolve(output, "privacy/quran-recite/index.html"), "utf8");
 const quranTermsHtml = await readFile(resolve(output, "terms/quran-recite/index.html"), "utf8");
 const qiblaPrivacyHtml = await readFile(resolve(output, "privacy/qibla-locator/index.html"), "utf8");
+const adhanPrivacyHtml = await readFile(resolve(output, "privacy/adhan-notifier/index.html"), "utf8");
+const adhanTermsHtml = await readFile(resolve(output, "terms/adhan-notifier/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
 
@@ -59,6 +61,8 @@ assertEnglishOnlyLegalPage(termsHtml, { path: "/terms/dhikr-counter", heading: "
 assertEnglishOnlyLegalPage(quranPrivacyHtml, { path: "/privacy/quran-recite", heading: "Privacy Policy" });
 assertEnglishOnlyLegalPage(quranTermsHtml, { path: "/terms/quran-recite", heading: "Terms of Use" });
 assertEnglishOnlyLegalPage(qiblaPrivacyHtml, { path: "/privacy/qibla-locator", heading: "Privacy Policy" });
+assertEnglishOnlyLegalPage(adhanPrivacyHtml, { path: "/privacy/adhan-notifier", heading: "Privacy Policy" });
+assertEnglishOnlyLegalPage(adhanTermsHtml, { path: "/terms/adhan-notifier", heading: "Terms of Use" });
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
 assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
@@ -121,10 +125,12 @@ assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/dhikr-counter</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/quran-recite</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/quran-recite</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/qibla-locator</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/adhan-notifier</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/adhan-notifier</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/@txufiknr</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/id/@txufiknr</loc>`));
-for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator"]) {
+for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/privacy/adhan-notifier", "/terms/adhan-notifier"]) {
   const location = `<loc>${siteUrl}${legalPath}</loc>`;
   const start = sitemap.indexOf(location);
   const blockStart = sitemap.lastIndexOf("<url>", start);
