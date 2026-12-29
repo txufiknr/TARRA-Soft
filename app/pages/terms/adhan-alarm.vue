@@ -4,10 +4,10 @@ import LegalDocumentShell from "~/components/legal/LegalDocumentShell.vue";
 definePageMeta({ i18n: false });
 
 const runtimeConfig = useRuntimeConfig();
-const canonicalUrl = `${String(runtimeConfig.public.siteUrl).replace(/\/+$/, "")}/terms/adhan-notifier`;
+const canonicalUrl = String(runtimeConfig.public.siteUrl).replace(/\/+$/, "") + "/terms/adhan-alarm";
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
-const title = "Adhan Notifier Terms of Use | TARRA Soft";
-const description = "Read the terms for Adhan Notifier, including prayer-time calculations, notifications, location use, third-party services and acceptable use.";
+const title = "Adhan Alarm Terms of Use | TARRA Soft";
+const description = "Read the terms for Adhan Alarm, including offline prayer-time calculations, notifications, location use, third-party services and acceptable use.";
 
 useSeoMeta({
   title,
@@ -31,20 +31,21 @@ useHead({
 <template>
   <LegalDocumentShell
     title="Terms of Use"
-    eyebrow="TARRA SOFT / ADHAN NOTIFIER / TERMS"
-    description="These Terms govern your use of Adhan Notifier for prayer times, Adhan alerts, prayer tracking and related worship utilities."
-    last-updated="December 28, 2026"
-    last-updated-date="2026-12-28"
-    app-name="Adhan Notifier"
+    eyebrow="TARRA SOFT / ADHAN ALARM / TERMS"
+    description="These Terms govern your use of Adhan Alarm for offline prayer times, Adhan alerts, prayer tracking and related worship utilities."
+    last-updated="December 29, 2026"
+    last-updated-date="2026-12-29"
+    app-name="Adhan Alarm"
     application-id="com.tarra.adhan"
   >
+    <p><strong>Applies to:</strong> Adhan Alarm (formerly Adhan Notifier, <code>com.tarra.adhan</code>) for Android.</p>
     <p class="legal-bismillah">Bismillāhir-Raḥmānir-Raḥīm.</p>
-    <p>These Terms of Use ("<strong>Terms</strong>") are an agreement between you and <strong>TARRA Soft</strong> ("<strong>we</strong>", "<strong>us</strong>", "<strong>our</strong>"), Jl. Cakalang 253A, Malang, East Java, Indonesia. They govern your use of the Adhan Notifier mobile application (the "<strong>App</strong>").</p>
-    <p>By installing or using the App you agree to these Terms. Our <NuxtLink to="/privacy/adhan-notifier">Privacy Policy</NuxtLink> explains how the App handles information. If you do not agree, please do not use the App.</p>
+    <p>These Terms of Use ("<strong>Terms</strong>") are an agreement between you and <strong>TARRA Soft</strong> ("<strong>we</strong>", "<strong>us</strong>", "<strong>our</strong>"), Jl. Cakalang 253A, Malang, East Java, Indonesia. They govern your use of the Adhan Alarm mobile application (the "<strong>App</strong>").</p>
+    <p>By installing or using the App you agree to these Terms. Our <NuxtLink to="/privacy/adhan-alarm">Privacy Policy</NuxtLink> explains how the App handles information. If you do not agree, please do not use the App.</p>
 
     <section aria-labelledby="terms-app">
       <h2 id="terms-app">1. The App</h2>
-      <p>Adhan Notifier provides daily and monthly Islamic prayer times (calculated offline on your device and optionally synced with the Aladhan API), schedules local Adhan and reminder notifications, offers an optional foreground 10-second countdown cue and ongoing next-prayer status pin, and includes a free Android home-screen next-prayer widget. It also lets you track your five daily obligatory prayers (with an optional local excused/Haid pause mode), review Duha, Qiyam/night thirds, forbidden/Makruh windows, Eid al-Fitr/Eid al-Adha prayer windows and locally visible solar/lunar eclipse times, export a monthly schedule PNG, and locate nearby mosques.</p>
+      <p>Adhan Alarm provides daily and monthly Islamic prayer times (calculated offline on your device), schedules local Adhan and reminder notifications, offers an optional foreground 10-second countdown cue and ongoing next-prayer status pin, and includes a free Android home-screen next-prayer widget. It also lets you track your five daily obligatory prayers (with an optional local excused/Haid pause mode), review Duha, Qiyam/night thirds, forbidden/Makruh windows, Eid al-Fitr/Eid al-Adha prayer windows and locally visible solar/lunar eclipse times, export a monthly schedule PNG, and locate nearby mosques.</p>
       <p>The App is <strong>free</strong>, has <strong>no ads</strong>, requires <strong>no account</strong>, and contains <strong>no Play Billing or subscription</strong> in this release.</p>
     </section>
 
@@ -63,9 +64,9 @@ useHead({
       <h2 id="terms-accuracy">3. Prayer Times, Hijri Dates and Notification Accuracy</h2>
       <p><strong>Please read this section carefully.</strong></p>
       <ul>
-        <li><strong>Prayer timetables, Hijri dates, Eid windows and local eclipses:</strong> these are calculated on your device using standard astronomical formulas and a bundled offline eclipse catalog, and may optionally sync with the third-party Aladhan API based on your coordinates and chosen calculation method. Local prayer times, Eid congregation start times, local eclipse visibility and Hijri month start dates—including Ramadan, Eid al-Fitr, Eid al-Adha, Imsak, and Fajr/Isha twilight angles—can vary by region, official moonsighting (<em>rukyatul hilal</em>) and school of Islamic jurisprudence (<em>madhhab</em>). You can apply a local Hijri offset (±2 days), choose among regional calculation methods and Shafi'i/Hanafi Asr schools, and set manual minute offsets in Settings. Eclipse visibility and times from the bundled 2025–2075 catalog are best-effort astronomical estimates and may differ slightly by location; the App is not an official astronomy authority. Never look directly at the Sun during a solar eclipse without certified ISO 12312-2 solar viewing glasses.</li>
+        <li><strong>Prayer timetables, Hijri dates, Eid windows and local eclipses:</strong> these are calculated on your device using standard astronomical formulas and a bundled offline eclipse catalog, based on your coordinates and chosen calculation method. Local prayer times, Eid congregation start times, local eclipse visibility and Hijri month start dates (including Ramadan, Eid al-Fitr, Eid al-Adha, Imsak, and Fajr/Isha twilight angles) can vary by region, official moonsighting (<em>rukyatul hilal</em>) and school of Islamic jurisprudence (<em>madhhab</em>). You can apply a local Hijri offset (±2 days), choose among regional calculation methods and Shafi'i/Hanafi Asr schools, and set manual minute offsets in Settings. Eclipse visibility/times from the bundled 2025–2075 catalog are best-effort astronomical estimates and may differ slightly by location; the App is not an official astronomy authority. Never look directly at the Sun during a solar eclipse without certified ISO 12312-2 solar viewing glasses.</li>
         <li><strong>Notifications and alarms depend on your phone:</strong> Android power-saving features (Doze mode, battery optimization, Do Not Disturb, muted volume, revoked permissions or manufacturer-specific background restrictions on Xiaomi, Oppo, Vivo, Huawei, Samsung and similar devices) can delay or prevent scheduled notifications from ringing. The optional foreground countdown cue only plays while the App is open, and the home-screen widget updates on a best-effort schedule. You are responsible for enabling the required notification, exact-alarm and battery settings if you rely on alerts.</li>
-        <li><strong>Worship aid, not a religious ruling:</strong> the App—including its prayer descriptions, rak'ah counts, timetables, Duha/Qiyam/forbidden-window hints, Eid/eclipse prayer guides and alarms—is a convenience aid. It is not a <em>fatwa</em>, religious authority or guaranteed alarm service. Whenever possible, verify prayer times, eclipse visibility and Ramadan/Eid start/end times with your local mosque, religious council or a qualified scholar.</li>
+        <li><strong>Worship aid, not a religious ruling:</strong> the App—including its prayer descriptions, rak'ah counts, timetables, Duha/Qiyam/forbidden-window hints, Eid/eclipse prayer guides and alarms—is a <strong>convenience aid</strong>. It is not a <em>fatwa</em>, religious authority or guaranteed alarm service. Whenever possible, verify prayer times, eclipse visibility and Ramadan/Eid start/end times with your local mosque, religious council or a qualified scholar.</li>
       </ul>
       <p>Do <strong>not</strong> rely on the App for safety-critical scheduling, medical reminders or anything where a missed or delayed alarm could cause harm.</p>
     </section>
@@ -73,14 +74,13 @@ useHead({
     <section aria-labelledby="terms-third-party">
       <h2 id="terms-third-party">4. Third-Party Services</h2>
       <ul>
-        <li><strong>Aladhan API</strong> (<code>api.aladhan.com</code>) supplies daily and monthly prayer timetables. Availability and accuracy of that service are outside our control.</li>
         <li><strong>OpenStreetMap and Nominatim</strong> supply map tiles and address search when you pick a location manually on the map.</li>
         <li><strong>Find Nearest Mosque</strong> opens Google Maps. On devices without the Maps app or a browser, the App falls back to an in-app Google Maps page; Google may process location (only if you allow it on that page) and cookies under its own policies. We do not verify whether a mosque listed there exists, is open or is accurately placed.</li>
         <li><strong>Location and place names</strong> come from your device and its location/geocoding services, usually Google's.</li>
         <li><strong>Google Play</strong> provides the App, in-app updates and in-app reviews under Google's terms.</li>
         <li><strong>Qibla Locator, Dhikr Counter and Qur'an Recite</strong> are separate TARRA Soft apps with their own terms and privacy policies.</li>
       </ul>
-      <p>We do not control and are not responsible for third-party websites, APIs, services or content. You need your own device and internet connection, and your carrier or ISP may charge you for data.</p>
+      <p>Prayer-time calculations and local alarm scheduling work without an internet connection. Optional map, place-name, Google Maps, Google Play and donation features may need internet access. We do not control and are not responsible for third-party websites, services or content. Your carrier or ISP may charge you for data.</p>
     </section>
 
     <section aria-labelledby="terms-donations">
@@ -109,7 +109,7 @@ useHead({
       <ul>
         <li>the prayer times, Hijri dates, Duha/Qiyam/forbidden windows, Eid windows, eclipse times, place names or nearby mosques shown are always exact;</li>
         <li>the home-screen widget countdown or scheduled Adhan/reminder notifications or alarms will update or fire on time on every device or Android version;</li>
-        <li>the App or third-party APIs will be uninterrupted or error-free.</li>
+        <li>the App or third-party services will be uninterrupted or error-free.</li>
       </ul>
       <p>Haid/excused pause mode affects local tracking streaks and, if you choose a mute or silent setting, suppresses Adhan alarm sound while paused; it is your responsibility to choose the alert behavior that suits your circumstances. Your prayer tracker history, excused pause records, preferences and widget snapshot are stored only on your device, so clearing App storage or uninstalling the App will erase them.</p>
       <p>This does not affect any statutory warranty or consumer right that cannot be excluded under the law that applies to you.</p>

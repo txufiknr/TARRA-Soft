@@ -7,7 +7,10 @@ const ENGLISH_ONLY_LEGAL_PATHS = [
   "/privacy/dhikr-counter",
   "/terms/dhikr-counter",
   "/privacy/quran-recite",
-  "/terms/quran-recite"
+  "/terms/quran-recite",
+  "/privacy/qibla-locator",
+  "/privacy/adhan-alarm",
+  "/terms/adhan-alarm"
 ] as const;
 
 const ALTERNATE_LOCALES = [
