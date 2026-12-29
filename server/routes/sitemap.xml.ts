@@ -9,6 +9,7 @@ const ENGLISH_ONLY_LEGAL_PATHS = [
   "/privacy/quran-recite",
   "/terms/quran-recite",
   "/privacy/qibla-locator",
+  "/terms/qibla-locator",
   "/privacy/adhan-alarm",
   "/terms/adhan-alarm"
 ] as const;
