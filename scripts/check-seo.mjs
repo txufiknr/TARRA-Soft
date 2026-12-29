@@ -14,6 +14,7 @@ const termsHtml = await readFile(resolve(output, "terms/dhikr-counter/index.html
 const quranPrivacyHtml = await readFile(resolve(output, "privacy/quran-recite/index.html"), "utf8");
 const quranTermsHtml = await readFile(resolve(output, "terms/quran-recite/index.html"), "utf8");
 const qiblaPrivacyHtml = await readFile(resolve(output, "privacy/qibla-locator/index.html"), "utf8");
+const qiblaTermsHtml = await readFile(resolve(output, "terms/qibla-locator/index.html"), "utf8");
 const adhanPrivacyHtml = await readFile(resolve(output, "privacy/adhan-alarm/index.html"), "utf8");
 const adhanTermsHtml = await readFile(resolve(output, "terms/adhan-alarm/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
@@ -61,6 +62,13 @@ assertEnglishOnlyLegalPage(termsHtml, { path: "/terms/dhikr-counter", heading: "
 assertEnglishOnlyLegalPage(quranPrivacyHtml, { path: "/privacy/quran-recite", heading: "Privacy Policy" });
 assertEnglishOnlyLegalPage(quranTermsHtml, { path: "/terms/quran-recite", heading: "Terms of Use" });
 assertEnglishOnlyLegalPage(qiblaPrivacyHtml, { path: "/privacy/qibla-locator", heading: "Privacy Policy" });
+assertEnglishOnlyLegalPage(qiblaTermsHtml, { path: "/terms/qibla-locator", heading: "Terms of Use" });
+assert.match(qiblaPrivacyHtml, /Camera Mode/i, "Qibla privacy page must describe optional Camera Mode");
+assert.match(qiblaPrivacyHtml, /Google Play Billing/i, "Qibla privacy page must describe Google Play purchase processing");
+assert.match(qiblaPrivacyHtml, /never recorded, stored, analyzed or sent/i, "Qibla privacy page must state that Camera Mode is not recorded or uploaded");
+assert.match(qiblaTermsHtml, /Qibla Locator Plus/i, "Qibla terms must describe the optional Plus purchase");
+assert.match(qiblaTermsHtml, /Guided Proximity Haptics/i, "Qibla terms must describe the complete Plus feature set");
+assert.match(qiblaTermsHtml, /limited to the amount you paid for Qibla Locator Plus, or USD 10/i, "Qibla terms must retain the supplied liability cap");
 assertEnglishOnlyLegalPage(adhanPrivacyHtml, { path: "/privacy/adhan-alarm", heading: "Privacy Policy" });
 assertEnglishOnlyLegalPage(adhanTermsHtml, { path: "/terms/adhan-alarm", heading: "Terms of Use" });
 assert.match(adhanPrivacyHtml, /Prayer times: no third party/i, "Prayer times must be described as locally calculated without a third-party service");
@@ -130,12 +138,13 @@ assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/dhikr-counter</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/quran-recite</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/quran-recite</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/qibla-locator</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/qibla-locator</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/adhan-alarm</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/adhan-alarm</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/@txufiknr</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/id/@txufiknr</loc>`));
-for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm"]) {
+for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/terms/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm"]) {
   const location = `<loc>${siteUrl}${legalPath}</loc>`;
   const start = sitemap.indexOf(location);
   const blockStart = sitemap.lastIndexOf("<url>", start);
