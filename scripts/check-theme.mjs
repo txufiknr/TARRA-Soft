@@ -125,6 +125,7 @@ const generatedRoutes = [
   ".output/public/privacy/quran-recite/index.html",
   ".output/public/terms/quran-recite/index.html",
   ".output/public/privacy/qibla-locator/index.html",
+  ".output/public/terms/qibla-locator/index.html",
   ".output/public/privacy/adhan-alarm/index.html",
   ".output/public/terms/adhan-alarm/index.html",
   ".output/public/@txufiknr/index.html",
