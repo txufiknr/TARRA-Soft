@@ -48,8 +48,8 @@ export default defineNuxtConfig({
     pageTransition: { name: "page", mode: "out-in" }
   },
   routeRules: {
-    "/privacy/adhan-alarm": { redirect: { to: "/privacy/adhan-alarm", statusCode: 301 } },
-    "/terms/adhan-alarm": { redirect: { to: "/terms/adhan-alarm", statusCode: 301 } }
+    "/privacy/adhan-notifier": { redirect: { to: "/privacy/adhan-alarm", statusCode: 301 } },
+    "/terms/adhan-notifier": { redirect: { to: "/terms/adhan-alarm", statusCode: 301 } }
   },
   nitro: {
     prerender: {
