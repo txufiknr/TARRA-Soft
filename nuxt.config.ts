@@ -47,10 +47,14 @@ export default defineNuxtConfig({
     },
     pageTransition: { name: "page", mode: "out-in" }
   },
+  routeRules: {
+    "/privacy/adhan-alarm": { redirect: { to: "/privacy/adhan-alarm", statusCode: 301 } },
+    "/terms/adhan-alarm": { redirect: { to: "/terms/adhan-alarm", statusCode: 301 } }
+  },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/id", "/agent", "/id/agent", "/concepts/afterimage", "/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/privacy/adhan-notifier", "/terms/adhan-notifier", "/@txufiknr", "/id/@txufiknr", "/robots.txt", "/sitemap.xml"]
+      routes: ["/", "/id", "/agent", "/id/agent", "/concepts/afterimage", "/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm", "/@txufiknr", "/id/@txufiknr", "/robots.txt", "/sitemap.xml"]
     }
   },
   typescript: { strict: true, typeCheck: true }
