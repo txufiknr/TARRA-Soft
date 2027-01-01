@@ -128,6 +128,8 @@ const generatedRoutes = [
   ".output/public/terms/qibla-locator/index.html",
   ".output/public/privacy/adhan-alarm/index.html",
   ".output/public/terms/adhan-alarm/index.html",
+  ".output/public/privacy/zakat-calculator/index.html",
+  ".output/public/terms/zakat-calculator/index.html",
   ".output/public/@txufiknr/index.html",
   ".output/public/id/@txufiknr/index.html"
 ];

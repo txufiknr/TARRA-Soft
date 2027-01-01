@@ -11,7 +11,9 @@ const ENGLISH_ONLY_LEGAL_PATHS = [
   "/privacy/qibla-locator",
   "/terms/qibla-locator",
   "/privacy/adhan-alarm",
-  "/terms/adhan-alarm"
+  "/terms/adhan-alarm",
+  "/privacy/zakat-calculator",
+  "/terms/zakat-calculator"
 ] as const;
 
 const ALTERNATE_LOCALES = [

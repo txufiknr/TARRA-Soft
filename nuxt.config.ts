@@ -54,7 +54,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/id", "/agent", "/id/agent", "/concepts/afterimage", "/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/terms/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm", "/@txufiknr", "/id/@txufiknr", "/robots.txt", "/sitemap.xml"]
+      routes: ["/", "/id", "/agent", "/id/agent", "/concepts/afterimage", "/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/terms/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm", "/privacy/zakat-calculator", "/terms/zakat-calculator", "/@txufiknr", "/id/@txufiknr", "/robots.txt", "/sitemap.xml"]
     }
   },
   typescript: { strict: true, typeCheck: true }

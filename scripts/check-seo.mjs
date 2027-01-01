@@ -17,6 +17,8 @@ const qiblaPrivacyHtml = await readFile(resolve(output, "privacy/qibla-locator/i
 const qiblaTermsHtml = await readFile(resolve(output, "terms/qibla-locator/index.html"), "utf8");
 const adhanPrivacyHtml = await readFile(resolve(output, "privacy/adhan-alarm/index.html"), "utf8");
 const adhanTermsHtml = await readFile(resolve(output, "terms/adhan-alarm/index.html"), "utf8");
+const zakatPrivacyHtml = await readFile(resolve(output, "privacy/zakat-calculator/index.html"), "utf8");
+const zakatTermsHtml = await readFile(resolve(output, "terms/zakat-calculator/index.html"), "utf8");
 const robots = await readFile(resolve(output, "robots.txt"), "utf8");
 const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
 
@@ -76,6 +78,12 @@ assert.match(adhanPrivacyHtml, /The App no longer contacts that service/i, "The 
 assert.doesNotMatch(adhanPrivacyHtml, /fetch(?:ing)? daily and monthly|optional online sync|api\.aladhan\.com/i, "Current prayer-time calculations must not be described as API-based");
 assert.match(adhanTermsHtml, /calculated offline on your device/i, "Terms must describe prayer times as offline calculations");
 assert.doesNotMatch(adhanTermsHtml, /Aladhan API|api\.aladhan\.com|optionally sync/i, "Terms must not describe current prayer-time API access");
+assertEnglishOnlyLegalPage(zakatPrivacyHtml, { path: "/privacy/zakat-calculator", heading: "Privacy Policy" });
+assertEnglishOnlyLegalPage(zakatTermsHtml, { path: "/terms/zakat-calculator", heading: "Terms of Use" });
+assert.match(zakatPrivacyHtml, /have the Android permission for internet access/i, "Zakat privacy page must state that the App has no internet permission");
+assert.match(zakatPrivacyHtml, /<strong>not encrypted<\/strong>/i, "Zakat privacy page must state that backup files are not encrypted");
+assert.match(zakatTermsHtml, /never pays zakat for you/i, "Zakat terms must state that the App never pays zakat");
+assert.match(zakatTermsHtml, /limited to USD 10/i, "Zakat terms must retain the supplied liability cap");
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
 assert.match(indonesianHtml, /index,follow/i, "Production Indonesian homepage must be indexable");
 assert.match(afterimageHtml, /noindex,follow/i, "Afterimage must remain noindex");
@@ -141,10 +149,12 @@ assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/qibla-locator</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/qibla-locator</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/adhan-alarm</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/adhan-alarm</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/privacy/zakat-calculator</loc>`));
+assert.ok(sitemap.includes(`<loc>${siteUrl}/terms/zakat-calculator</loc>`));
 
 assert.ok(sitemap.includes(`<loc>${siteUrl}/@txufiknr</loc>`));
 assert.ok(sitemap.includes(`<loc>${siteUrl}/id/@txufiknr</loc>`));
-for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/terms/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm"]) {
+for (const legalPath of ["/privacy/dhikr-counter", "/terms/dhikr-counter", "/privacy/quran-recite", "/terms/quran-recite", "/privacy/qibla-locator", "/terms/qibla-locator", "/privacy/adhan-alarm", "/terms/adhan-alarm", "/privacy/zakat-calculator", "/terms/zakat-calculator"]) {
   const location = `<loc>${siteUrl}${legalPath}</loc>`;
   const start = sitemap.indexOf(location);
   const blockStart = sitemap.lastIndexOf("<url>", start);
