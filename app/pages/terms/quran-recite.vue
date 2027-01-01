@@ -33,8 +33,8 @@ useHead({
     title="Terms of Use"
     eyebrow="TARRA SOFT / QUR'AN RECITE / TERMS"
     description="These terms explain the conditions for using Qur'an Recite for personal reading, listening and learning, including the optional one-time Qur'an Recite Plus purchase."
-    last-updated="December 27, 2026"
-    last-updated-date="2026-12-27"
+    last-updated="January 1, 2027"
+    last-updated-date="2027-01-01"
     app-name="Qur'an Recite"
     application-id="com.tarra.alquran"
   >
@@ -69,8 +69,8 @@ useHead({
       <ul>
         <li>The Arabic text of the Qur'an is shown as provided by its sources and is never altered by us.</li>
         <li>The 56 translations and the transliteration are the work of their respective translators. Seventeen of them come from <a href="https://quranenc.com" target="_blank" rel="noopener noreferrer">QuranEnc.com</a>, the Encyclopedia of the Noble Quran, and appear as published there; <strong>Translation credits</strong> in Settings names the translator and version of each. Several of the others are also in the collection of the <a href="https://tanzil.net/trans/" target="_blank" rel="noopener noreferrer">Tanzil Project</a>. Where our copy of one of these others had copying mistakes, such as misread or missing words, we corrected them from a published copy of the same translation. The translators' notes to a verse are shown in the player's details. They are the translators' own words: we have not checked the hadiths and rulings in them. A translation conveys the meaning of the Qur'an as its translator understood it; it is not the Qur'an itself. For matters of religious practice, please refer to qualified scholars.</li>
-        <li>Recitations are streamed from the Islamic Network audio service and belong to their reciters and publishers. Verses you play or download, and the next verse queued while one plays, are saved on your phone only so you can listen to them in the App, including offline.</li>
-        <li>The Arabic fonts belong to their designers and publishers. The extra fonts in Plus are published under the SIL Open Font License, which allows use in paid software. Every other font is free in the App and isn't part of what Plus sells.</li>
+        <li>Recitations are streamed from the Islamic Network audio service and belong to their reciters and publishers. Recitations marked "Available offline for up to 7 days", such as Yasser Al-Dosari's, if the version of the App you use offers any, come from EveryAyah, which is operated by <a href="https://quran.foundation" target="_blank" rel="noopener noreferrer">Quran Foundation</a>. Verses you play or download, and the next verse queued while one plays, are saved on your phone only so you can listen to them in the App, including offline. Those marked with 7 days can't be downloaded ahead and are deleted from your phone after that time, as Quran Foundation's terms require; play them online and they are saved again.</li>
+        <li>The fonts in the App belong to their designers and publishers. The extra Arabic fonts in Plus are published under the SIL Open Font License, which allows use in paid software. Every other font is free in the App and isn't part of what Plus sells.</li>
         <li>The hadith of the day, the texts about surahs and verses, the lessons and the explanations of reading signs are provided for learning and reminders. We take care to present them faithfully, but they are not a fatwa or a substitute for a teacher.</li>
       </ul>
       <p>If you find an error in any text, please tell us (see Contact) so we can correct it, insha'Allah.</p>
@@ -90,12 +90,12 @@ useHead({
 
     <section aria-labelledby="terms-third-parties">
       <h2 id="terms-third-parties">5. Third-Party Services</h2>
-      <p>Some features rely on services we don't control: Islamic Network (recitation servers and credits), Google Play (purchases, ratings and app pages), Wikimedia Commons (the credit page of the Asma'ul Husna recordings), QuranEnc.com (translator's notes and translation credits), the Tanzil Project (translation credits), quran.com (sources of the texts about surahs and verses), sunnah.com (hadith references), our website <code>tarra-soft.vercel.app</code> (these Terms and the Privacy Policy) and your phone's share sheet. Your use of them is governed by their own terms.</p>
+      <p>Some features rely on services we don't control: Islamic Network (recitation servers and credits), EveryAyah and Quran Foundation (recitation servers for recitations marked with 7 days, and credits), Google Play (purchases, ratings and app pages), Wikimedia Commons (the credit page of the Asma'ul Husna recordings), QuranEnc.com (translator's notes and translation credits), the Tanzil Project (translation credits), quran.com (sources of the texts about surahs and verses), sunnah.com (hadith references), our website <code>tarra-soft.vercel.app</code> (these Terms and the Privacy Policy) and your phone's share sheet. Your use of them is governed by their own terms.</p>
     </section>
 
     <section aria-labelledby="terms-availability">
       <h2 id="terms-availability">6. Availability</h2>
-      <p>We work to keep the App running well, but we provide it "<strong>as is</strong>" and "<strong>as available</strong>". Recitation streaming and downloading need an internet connection and depend on third-party servers, so they may sometimes be unavailable; verses already saved on your phone still play. Daily notifications and reminders depend on your phone allowing them, and Android may pause them for an App you haven't opened in a few months. We may change, update or stop features of the App at any time. If we ever have to remove an important Plus feature you paid for, we will try to offer something reasonable in its place, or a refund where the law requires it.</p>
+      <p>We work to keep the App running well, but we provide it "<strong>as is</strong>" and "<strong>as available</strong>". Recitation streaming and downloading need an internet connection and depend on third-party servers, so they may sometimes be unavailable; verses already saved on your phone still play, those marked with 7 days for that long. Daily notifications and reminders depend on your phone allowing them, and Android may pause them for an App you haven't opened in a few months. We may change, update or stop features of the App at any time. If we ever have to remove an important Plus feature you paid for, we will try to offer something reasonable in its place, or a refund where the law requires it.</p>
     </section>
 
     <section aria-labelledby="terms-liability">
