@@ -7,7 +7,7 @@ const runtimeConfig = useRuntimeConfig();
 const canonicalUrl = String(runtimeConfig.public.siteUrl).replace(/\/+$/, "") + "/terms/zakat-calculator";
 const isIndexable = String(runtimeConfig.public.siteIndexable) === "true";
 const title = "Zakat Calculator Terms of Use | TARRA Soft";
-const description = "Read the terms for Zakat Calculator, including how zakat is estimated, what you should check yourself, your data and backups, and donations.";
+const description = "Read the terms for Zakat Calculator, including how zakat is estimated, what you should check yourself, your data, and donations.";
 
 useSeoMeta({
   title,
@@ -50,13 +50,13 @@ useHead({
         <li>The result is only as good as the numbers you enter, including the price of gold and silver.</li>
         <li>Scholars differ on some rules. For your own situation, please ask a qualified scholar or your local zakat institution.</li>
         <li>The App <strong>never pays zakat for you</strong>. <em>Record a payment</em> only makes a note on your device.</li>
-        <li>Your data, photos included, is on your device only. If you lose it, we cannot bring it back. Please save a backup file from time to time.</li>
+        <li>Your data is on your device only. If you lose it, we cannot bring it back.</li>
       </ul>
     </section>
 
     <section aria-labelledby="terms-app">
       <h2 id="terms-app">2. The App</h2>
-      <p>Zakat Calculator helps you calculate zakat, keep a list of your assets, your payments with photos of their receipts, and the zakat of each year, be reminded of your yearly date, and learn how zakat is calculated. It is <strong>free</strong>, has <strong>no ads</strong>, needs <strong>no account</strong> and sells nothing.</p>
+      <p>Zakat Calculator helps you calculate zakat, keep a list of your assets, your payments, and the zakat of each year, be reminded of your yearly date, and learn how zakat is calculated. It is <strong>free</strong>, has <strong>no ads</strong>, needs <strong>no account</strong> and sells nothing.</p>
     </section>
 
     <section aria-labelledby="terms-licence">
@@ -109,11 +109,9 @@ useHead({
     <section aria-labelledby="terms-data">
       <h2 id="terms-data">6. Your Data</h2>
       <ul>
-        <li><strong>It is yours.</strong> We do not receive your assets, payments, notes or photos (see the Privacy Policy).</li>
-        <li><strong>Restoring a backup</strong> replaces what the App holds on that device. This cannot be undone.</li>
-        <li><strong>Your device is the only copy we know of.</strong> Uninstalling the App, clearing its storage, or losing or resetting your device may delete your data for good. <em>Settings → Save a backup</em> puts what you entered in one file, photos included: please do so regularly, and keep the file somewhere else. It is not encrypted. Android's own backup may help too, but it leaves out photos, and we cannot promise that it works.</li>
-        <li>The list of payments, also when you share it, is a personal note. It is not a receipt or proof of payment. Please keep the receipts of the institution you pay to, for example for taxes. A photo in the App may not be accepted in their place.</li>
-        <li><strong>Photos:</strong> add only photos that you may keep, and please do not photograph people who received your zakat.</li>
+        <li><strong>It is yours.</strong> We do not receive your assets, payments or notes (see the Privacy Policy).</li>
+        <li><strong>Your device is the only copy we know of.</strong> Uninstalling the App, clearing its storage, or losing or resetting your device may delete your data for good. If backup is turned on in your Android settings, Android may put it back when you install the App again. We cannot promise that it works. You can also share the payments of a year as a list and keep it somewhere else.</li>
+        <li>The list of payments, also when you share it, is a personal note. It is not a receipt or proof of payment. Please keep the receipts of the institution you pay to, for example for taxes.</li>
       </ul>
     </section>
 
@@ -121,7 +119,7 @@ useHead({
       <h2 id="terms-services">7. Donations and Other Services</h2>
       <ul>
         <li><strong>Donate</strong> opens our page on sociabuzz.com. A donation there supports the development of the App. It is voluntary and unlocks nothing. It is <strong>not zakat</strong>, and we do not pass it on to people who are entitled to zakat. Please do not use it to pay your zakat. Payments and refunds follow the terms of that service.</li>
-        <li><strong>Google</strong> search, Google Play, the websites of our sources, your camera and photo apps, and apps you share to have their own terms.</li>
+        <li><strong>Google</strong> search, Google Play, the websites of our sources, and apps you share to have their own terms.</li>
       </ul>
       <p>We do not control these services and are not responsible for them.</p>
     </section>
