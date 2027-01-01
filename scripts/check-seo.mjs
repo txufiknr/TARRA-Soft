@@ -74,8 +74,11 @@ assert.match(qiblaTermsHtml, /limited to the amount you paid for Qibla Locator P
 assertEnglishOnlyLegalPage(adhanPrivacyHtml, { path: "/privacy/adhan-alarm", heading: "Privacy Policy" });
 assertEnglishOnlyLegalPage(adhanTermsHtml, { path: "/terms/adhan-alarm", heading: "Terms of Use" });
 assert.match(adhanPrivacyHtml, /Prayer times: no third party/i, "Prayer times must be described as locally calculated without a third-party service");
-assert.match(adhanPrivacyHtml, /The App no longer contacts that service/i, "The privacy policy must clarify that legacy prayer-time service access has ended");
-assert.doesNotMatch(adhanPrivacyHtml, /fetch(?:ing)? daily and monthly|optional online sync|api\.aladhan\.com/i, "Current prayer-time calculations must not be described as API-based");
+const adhanLegacyService = "Versions before 1.2.1 sent your coordinates and the date to the Aladhan prayer-times service (<code>api.aladhan.com</code>). The App no longer contacts it.";
+assert.ok(adhanPrivacyHtml.includes(adhanLegacyService), "The privacy policy must clarify that legacy prayer-time service access has ended");
+assert.doesNotMatch(adhanPrivacyHtml.replace(adhanLegacyService, ""), /fetch(?:ing)? daily and monthly|optional online sync|api\.aladhan\.com/i, "Current prayer-time calculations must not be described as API-based");
+assert.match(adhanPrivacyHtml, /photon\.komoot\.io/i, "Adhan privacy page must name the map search service");
+assert.doesNotMatch(adhanPrivacyHtml + adhanTermsHtml, /Nominatim/i, "Adhan legal pages must not name the former map search service");
 assert.match(adhanTermsHtml, /calculated offline on your device/i, "Terms must describe prayer times as offline calculations");
 assert.doesNotMatch(adhanTermsHtml, /Aladhan API|api\.aladhan\.com|optionally sync/i, "Terms must not describe current prayer-time API access");
 assertEnglishOnlyLegalPage(zakatPrivacyHtml, { path: "/privacy/zakat-calculator", heading: "Privacy Policy" });
