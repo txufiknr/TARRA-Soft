@@ -84,7 +84,7 @@ assert.doesNotMatch(adhanTermsHtml, /Aladhan API|api\.aladhan\.com|optionally sy
 assertEnglishOnlyLegalPage(zakatPrivacyHtml, { path: "/privacy/zakat-calculator", heading: "Privacy Policy" });
 assertEnglishOnlyLegalPage(zakatTermsHtml, { path: "/terms/zakat-calculator", heading: "Terms of Use" });
 assert.match(zakatPrivacyHtml, /have the Android permission for internet access/i, "Zakat privacy page must state that the App has no internet permission");
-assert.match(zakatPrivacyHtml, /<strong>not encrypted<\/strong>/i, "Zakat privacy page must state that backup files are not encrypted");
+assert.match(zakatPrivacyHtml, /in your own Android backup if you have that turned on/i, "Zakat privacy page must disclose Android backup");
 assert.match(zakatTermsHtml, /never pays zakat for you/i, "Zakat terms must state that the App never pays zakat");
 assert.match(zakatTermsHtml, /limited to USD 10/i, "Zakat terms must retain the supplied liability cap");
 assert.match(englishHtml, /index,follow/i, "Production English homepage must be indexable");
