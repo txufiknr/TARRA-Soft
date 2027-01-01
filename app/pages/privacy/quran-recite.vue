@@ -33,8 +33,8 @@ useHead({
     title="Privacy Policy"
     eyebrow="TARRA SOFT / QUR'AN RECITE / PRIVACY"
     description="Assalamu'alaikum. Qur'an Recite has no account, no ads and no analytics. It does not collect or sell your personal data. What you do in the app stays on your phone."
-    last-updated="December 27, 2026"
-    last-updated-date="2026-12-27"
+    last-updated="January 1, 2027"
+    last-updated-date="2027-01-01"
     app-name="Qur'an Recite"
     application-id="com.tarra.alquran"
   >
@@ -51,8 +51,9 @@ useHead({
         <li><strong>Your notes and reminders:</strong> your verse notes, custom reminders and Friday reminder, and the place, reciter and speed of your last recitation.</li>
         <li><strong>Qur'an Recite Plus:</strong> if you buy Plus or start to, the App remembers which Plus product it is, whether a payment is still pending, and when Google Play last confirmed it. The App also remembers when it last showed you an invitation to Plus. It never stores payment details.</li>
         <li><strong>Your notification choices:</strong> whether the App has asked for notification permission, and the date of the last scheduling together with the language and translation used for the notifications.</li>
-        <li><strong>Recitations:</strong> recitations you play or download, and the next verse queued while one plays, saved as audio files so they play without internet. You can see and remove them in <em>Settings → Recitation &amp; more → Downloaded recitations</em>.</li>
+        <li><strong>Recitations:</strong> recitations you play or download, and the next verse queued while one plays, saved as audio files so they play without internet. Recitations marked "Available offline for up to 7 days", such as Yasser Al-Dosari's, are deleted from your phone when that time is over, because their provider asks for it; the others stay until you remove them. You can see and remove all of them in <em>Settings → Recitation &amp; more → Downloaded recitations</em>.</li>
         <li><strong>App usage preferences:</strong> whether you have finished onboarding and the App tour, which lessons you have finished, whether you have seen the reading-signs tip, and when the App last asked you for a review.</li>
+        <li><strong>Recovery copy:</strong> if the App ever can't read your saved statistics, notes, reminders or last recitation, a copy of what was stored, so that it isn't lost.</li>
       </ul>
       <p>This information is never sent to us or to anyone else. It is removed when you clear the App's storage or uninstall the App. You can also reset your statistics in the App (<em>My Statistics → Start over</em>). If you use Android's own device backup, Google may include the App's data, without the saved recitations, in that backup under Google's terms.</p>
 
@@ -62,7 +63,7 @@ useHead({
 
     <section aria-labelledby="privacy-read-not-stored">
       <h2 id="privacy-read-not-stored">2. Information the App Reads but Does Not Keep</h2>
-      <p>The App reads your phone's language as the default for the App language (English, Indonesian, Russian, Malay, Turkish, French, German or Kazakh), unless you picked one in the App (<em>Settings → Reading → App Language</em>) or in Android's settings, and to choose a matching Qur'an translation on a new install. It also reads whether you are connected to the internet, whether notifications are allowed, whether Android will pause the App when it goes unused, and the App's own version number, to show them in Settings or when a recitation can't load. None of this is kept or sent anywhere.</p>
+      <p>The App reads your phone's language as the default for the App language (English, Indonesian, Russian, Malay, Turkish, French, German, Kazakh, Urdu or Arabic), unless you picked one in the App (<em>Settings → Reading → App Language</em>) or in Android's settings, and to choose a matching Qur'an translation on a new install. It reads your phone's region to write dates the way you are used to, and to show our standard price for Plus in rupiah or US dollars until Google Play gives its own. It also reads whether you are connected to the internet, whether notifications are allowed, whether Android will pause the App when it goes unused, and the App's own version number, to show them in Settings or when a recitation can't load. None of this is kept or sent anywhere.</p>
     </section>
 
     <section aria-labelledby="privacy-internet">
@@ -73,6 +74,7 @@ useHead({
           <thead><tr><th>Purpose</th><th>Service</th></tr></thead>
           <tbody>
             <tr><td>Streaming and downloading verse-by-verse recitations (a verse already saved on your phone plays without connecting)</td><td>Islamic Network CDN (<code>cdn.islamic.network</code>)</td></tr>
+            <tr><td>Streaming the recitations marked "Available offline for up to 7 days", such as Yasser Al-Dosari's, if the version of the App you use offers any (a verse you played is kept on your phone for up to 7 days)</td><td>EveryAyah (<code>everyayah.com</code>), operated by Quran Foundation</td></tr>
             <tr><td>Showing Plus prices, and buying, restoring or checking Qur'an Recite Plus (Section 4)</td><td>Google Play</td></tr>
           </tbody>
         </table>
@@ -97,7 +99,7 @@ useHead({
         <li><strong>Rate the App / reviews:</strong> opens Google Play, or shows Google Play's in-app review prompt (Google's Privacy Policy applies).</li>
         <li><strong>Share a verse, a picture or the App, or save a backup:</strong> opens your phone's share sheet. Only what you choose to share goes to the app you pick.</li>
         <li><strong>Our other apps</strong> (prayer times, Qibla, dhikr counter, zakat): opens that app or its Google Play page.</li>
-        <li><strong>Sources and further reading:</strong> hadith references on sunnah.com, the sources of the texts about surahs and verses on quran.com, the translator's notes on QuranEnc.com, and the pages named in the credits (QuranEnc.com, the Tanzil Project, Islamic Network and Wikimedia Commons) open in your browser.</li>
+        <li><strong>Sources and further reading:</strong> hadith references on sunnah.com, the sources of the texts about surahs and verses on quran.com, the translator's notes on QuranEnc.com, and the pages named in the credits (QuranEnc.com, the Tanzil Project, Islamic Network, EveryAyah and Wikimedia Commons) open in your browser.</li>
         <li><strong>Privacy Policy &amp; Terms of Use:</strong> opens these pages on the TARRA Soft website (<code>tarra-soft.vercel.app</code>) in your browser.</li>
         <li><strong>Keep the daily reminders coming:</strong> opens Android's own setting for pausing unused apps.</li>
       </ul>
@@ -106,6 +108,7 @@ useHead({
     <section aria-labelledby="privacy-notifications">
       <h2 id="privacy-notifications">6. Notifications</h2>
       <p>Daily verse and hadith notifications, and the reminders you set, are scheduled on your phone; no server is involved. While the daily verse or hadith is on, a small task on your phone (Android's WorkManager) runs about once a day to schedule the coming days; it uses no internet and sends nothing. You can turn these two notifications off in the App (<em>Explore → Daily</em>, or <em>Settings → Recitation &amp; more → Progress &amp; reminders → Notifications</em>) or in your phone's settings, which also stops that task.</p>
+      <p>While recitations marked "Available offline for up to 7 days" are saved on your phone, a second small task runs about once a day to delete those whose time is over. It too uses no internet and sends nothing, and it ends when none are left.</p>
     </section>
 
     <section aria-labelledby="privacy-permissions">
@@ -117,7 +120,7 @@ useHead({
             <tr><td>Internet, network state</td><td>Stream and download recitations, reach Google Play for Plus, and tell you when you're offline.</td></tr>
             <tr><td>Google Play billing</td><td>Buy and restore Qur'an Recite Plus.</td></tr>
             <tr><td>Post notifications (Android 13+, asked)</td><td>Show the daily verse and hadith, and your reminders.</td></tr>
-            <tr><td>Run at startup (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>Keep daily notifications, your reminders and the daily scheduling task in place after your phone restarts.</td></tr>
+            <tr><td>Run at startup (<code>RECEIVE_BOOT_COMPLETED</code>)</td><td>Keep daily notifications, your reminders and the daily tasks described in Section 6 in place after your phone restarts.</td></tr>
             <tr><td>Foreground service, media playback, wake lock</td><td>Keep recitation playing with the screen off and show the player in the notification and lock screen.</td></tr>
             <tr><td>Launcher badge permissions (added by the notification library)</td><td>Show a count on the App icon on launchers that support it.</td></tr>
           </tbody>
