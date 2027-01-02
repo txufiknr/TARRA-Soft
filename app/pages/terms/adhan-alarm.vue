@@ -33,8 +33,8 @@ useHead({
     title="Terms of Use"
     eyebrow="TARRA SOFT / ADHAN ALARM / TERMS"
     description="These Terms govern your use of Adhan Alarm for offline prayer times, Adhan alerts, prayer tracking and related worship utilities."
-    last-updated="January 1, 2027"
-    last-updated-date="2027-01-01"
+    last-updated="January 2, 2027"
+    last-updated-date="2027-01-02"
     app-name="Adhan Alarm"
     application-id="com.tarra.adhan"
   >
@@ -45,7 +45,7 @@ useHead({
 
     <section aria-labelledby="terms-app">
       <h2 id="terms-app">1. The App</h2>
-      <p>Adhan Alarm provides daily and monthly Islamic prayer times (calculated offline on your device), schedules local Adhan and reminder notifications and an optional Suhoor alarm in Ramadan, offers an optional foreground 10-second countdown cue and ongoing next-prayer status pin, and includes a free Android home-screen next-prayer widget. It also lets you track your five daily obligatory prayers (with an optional local excused/Haid pause mode), keep an optional log of your Ramadan fasts and the fasts to make up, compare the App's times with your mosque's timetable, review Duha, Qiyam/night thirds, forbidden/Makruh windows, Eid al-Fitr/Eid al-Adha prayer windows and locally visible solar/lunar eclipse times, export a timetable of the month or of Ramadan as an image, and locate nearby mosques. The App is <strong>free</strong>, has <strong>no ads</strong>, requires <strong>no account</strong>, and contains <strong>no Play Billing or subscription</strong> in this release.</p>
+      <p>Adhan Alarm provides daily and monthly Islamic prayer times (calculated offline on your device), schedules local Adhan and reminder notifications and an optional Suhoor alarm in Ramadan, offers an optional foreground 10-second countdown cue and ongoing next-prayer status pin, and includes a free Android home-screen next-prayer widget. It also lets you track your five daily obligatory prayers (with an optional local excused/Haid pause mode), keep an optional log of your Ramadan fasts and the fasts to make up, compare the App's times with your mosque's timetable, review Duha, Qiyam/night thirds, forbidden/Makruh windows, Eid al-Fitr/Eid al-Adha prayer windows and locally visible solar/lunar eclipse times, export a timetable of the month or of Ramadan as an image, and locate nearby mosques. The App is <strong>free</strong>, has <strong>no ads</strong>, and requires <strong>no account</strong>. An optional one-time upgrade, <strong>Adhan Alarm Plus</strong>, adds further features (Section 5). There is no subscription.</p>
     </section>
 
     <section aria-labelledby="terms-licence">
@@ -64,8 +64,10 @@ useHead({
       <p><strong>Please read this section carefully.</strong></p>
       <ul>
         <li><strong>Prayer timetables, Hijri dates, Eid windows, and local eclipses</strong> are calculated on your device using standard astronomical formulas and a bundled offline eclipse catalog, based on your coordinates and chosen calculation method. Local prayer times, Eid congregation start times, local eclipse visibility, and Hijri month start dates (including Ramadan, Eid al-Fitr, Eid al-Adha, Imsak, and Fajr/Isha twilight angles) can vary by region, official moonsighting (<em>rukyatul hilal</em>), and school of Islamic jurisprudence (<em>madhhab</em>). You can choose the dates of your first fast and of Eid al-Fitr, apply a local Hijri offset (<code>±2 days</code>), choose among regional calculation methods and Shafi'i/Hanafi Asr schools, and set manual minute offsets in Settings. Until you choose, the App uses calculated dates, or the date of the national calendar where it knows it, which may differ by a day or more from those of your community. <em>Match My Masjid</em> suggests the closest calculation method from the times you enter; it is an estimate, and your mosque's own timetable comes first. Eclipse visibility/times from the bundled 2025–2075 catalog are best-effort astronomical estimates and may differ slightly by location; the App is not an official astronomy authority. Never look directly at the Sun during a solar eclipse without certified ISO 12312-2 solar viewing glasses.</li>
-        <li><strong>Notifications and alarms depend on your phone.</strong> Android power-saving features (Doze mode, battery optimization, Do Not Disturb, muted volume, revoked permissions, or manufacturer-specific background restrictions on Xiaomi, Oppo, Vivo, Huawei, Samsung, and similar devices) can delay or prevent scheduled notifications from ringing. If you turn them on, the Suhoor alarm and the <em>Adhan on a silent phone</em> setting use the alarm volume and can ring while your phone is on silent, on vibrate, or in Do Not Disturb; whether they do depends on your phone's settings, and they stay silent if the alarm volume is off. Do not rely on the App alone to wake you for Suhoor or to tell you when a fast begins or ends. The optional foreground countdown cue only plays while the App is open, and the home-screen widget updates on a best-effort schedule. You are responsible for enabling the required notification, exact-alarm, and battery settings if you rely on alerts.</li>
-        <li><strong>Worship aid, not a religious ruling.</strong> The App—including its prayer descriptions, rak'ah counts, timetables, Duha/Qiyam/forbidden-window hints, Eid/eclipse prayer guides, fasting log, and alarms—is a <strong>convenience aid</strong>. It is not a <em>fatwa</em>, religious authority, or guaranteed alarm service. Whenever possible, verify prayer times, eclipse visibility, and Ramadan/Eid start/end times with your local mosque, religious council, or a qualified scholar. The fasting log only counts the days you enter. Ask a qualified scholar which fasts you have to make up.</li>
+        <li><strong>Notifications and alarms depend on your phone.</strong> Android power-saving features (Doze mode, battery optimization, Do Not Disturb, muted volume, revoked permissions, or manufacturer-specific background restrictions on Xiaomi, Oppo, Vivo, Huawei, Samsung, and similar devices) can delay or prevent scheduled notifications from ringing. If you turn them on, the Suhoor alarm, the wake-up for Fajr and the <em>Adhan on a silent phone</em> setting use the alarm volume and can ring while your phone is on silent, on vibrate, or in Do Not Disturb; whether they do depends on your phone's settings, and they stay silent if the alarm volume is off. Do not rely on the App alone to wake you for Suhoor or Fajr, or to tell you when a fast begins or ends. The optional foreground countdown cue only plays while the App is open, and the home-screen widget updates on a best-effort schedule. You are responsible for enabling the required notification, exact-alarm, and battery settings if you rely on alerts.</li>
+        <li><strong>Quiet during Salah</strong> (Plus) turns on Do Not Disturb when you tap its button, for the time shown there. Meanwhile your phone doesn't ring for messages or for calls, except for calls from your starred contacts, so you can miss an important one. Alarms still ring. It is made to end by itself, but your phone can prevent that, for example if you force the App to stop or withdraw its permission meanwhile. If your phone stays quiet, turn off Do Not Disturb in Android's settings.</li>
+        <li><strong>What you enter yourself stays your responsibility.</strong> <em>Masjid Times</em> (Plus) shows the times you copied from your mosque. The App doesn't get them from the mosque and can't know when it changes them. The <em>Qada Plan</em> (Plus) only counts, and its estimate comes from your own answers.</li>
+        <li><strong>Worship aid, not a religious ruling.</strong> The App—including its prayer descriptions, rak'ah counts, timetables, Duha/Qiyam/forbidden-window hints, Eid/eclipse prayer guides, fasting log, Qada Plan, and alarms—is a <strong>convenience aid</strong>. It is not a <em>fatwa</em>, religious authority, or guaranteed alarm service. Whenever possible, verify prayer times, eclipse visibility, and Ramadan/Eid start/end times with your local mosque, religious council, or a qualified scholar. The fasting log only counts the days you enter. Ask a qualified scholar which fasts and prayers you have to make up, and how.</li>
       </ul>
       <p>Do <strong>not</strong> rely on the App for safety-critical scheduling, medical reminders or anything where a missed or delayed alarm could cause harm.</p>
     </section>
@@ -76,19 +78,25 @@ useHead({
         <li><strong>OpenStreetMap &amp; Photon by komoot</strong> supply map tiles and address search when you pick a location manually on the map.</li>
         <li><strong>Find Nearest Mosque</strong> opens Google Maps. On devices without the Maps app or a browser, the App falls back to an in-app Google Maps page; Google may process location (only if you allow it on that page) and cookies under its own policies. We do not verify whether a mosque listed there exists, is open or is accurately placed.</li>
         <li><strong>Location and place names</strong> come from your device and its location/geocoding services, usually Google's.</li>
-        <li><strong>Google Play</strong> provides the App, in-app updates and in-app reviews under Google's terms.</li>
+        <li><strong>Google Play</strong> provides the App, in-app updates, in-app reviews, and purchases under Google's terms.</li>
         <li><strong>Qibla Locator, Dhikr Counter and Qur'an Recite</strong> are separate TARRA Soft apps with their own terms and privacy policies.</li>
       </ul>
       <p>We do not control and are not responsible for third-party websites, APIs, services, or content. You need your own device and internet connection, and your carrier or ISP may charge you for data.</p>
     </section>
 
-    <section aria-labelledby="terms-donations">
-      <h2 id="terms-donations">5. Donations</h2>
-      <p>The gift button opens our page on <strong>SociaBuzz</strong>, where you can voluntarily support the development of the App if you wish.</p>
+    <section aria-labelledby="terms-plus">
+      <h2 id="terms-plus">5. Adhan Alarm Plus</h2>
+      <p>You may upgrade to <strong>Adhan Alarm Plus</strong> through Google Play Billing as a <strong>one-time software purchase</strong>. There is no subscription.</p>
       <ul>
-        <li>A donation is <strong>voluntary</strong>. It does not unlock any feature, and the App works the same without it.</li>
-        <li>It supports the developer. It is <strong>not</strong> <em>zakat</em>, <em>sadaqah</em> to a charity, <em>infaq</em> or <em>waqf</em> passed on to others, and it is not a charitable contribution for tax purposes.</li>
-        <li>Payments are processed by SociaBuzz under its own terms. We do not receive your payment details. Please direct payment questions to SociaBuzz first, or contact us if you donated by mistake.</li>
+        <li><strong>Optional, and the core stays free:</strong> prayer times, the Adhan and its alerts, the prayer tracker, the Haid pause, the timetables, the Next Prayer widget, and everything else that is free in the App today stay free without it.</li>
+        <li><strong>What Plus unlocks:</strong> the features listed on the Plus page of the version you use. The descriptions in the App and on its Google Play listing form part of what you buy.</li>
+        <li><strong>Three options, the same features:</strong> <strong>Khair</strong>, <strong>Barakah</strong>, and <strong>Ihsan</strong> unlock exactly the same and differ only in price, so you can choose how much to support independent, ad-free development. One is enough; buying another unlocks nothing more.</li>
+        <li><strong>A software purchase, not charity:</strong> it is <strong>not</strong> <em>zakat</em>, <em>sadaqah</em> to a charity, <em>infaq</em>, or <em>waqf</em> passed on to others, not a tax-deductible contribution, and confers no spiritual reward.</li>
+        <li><strong>Payment and price:</strong> Google Play processes all payments with the payment method of your Google account, under its own terms. The App may show a built-in price until Google Play's price has loaded; the price that Google Play shows when you confirm is the one you pay. Prices may include taxes and may change, which never affects a completed purchase.</li>
+        <li><strong>Pending payments:</strong> some payment methods, such as bank transfer or paying at a shop, confirm later. Plus unlocks once Google Play confirms the payment. If it is never completed, you are not charged and Plus stays locked.</li>
+        <li><strong>Pay once, keep it:</strong> a confirmed purchase gives you a lifetime licence to the Plus features. It belongs to the Google account that bought it, can be restored on any Android device with that account, and can't be transferred, resold, or exchanged for cash. Plus works offline; the App only checks ownership with Google Play from time to time, and a network or Google Play error never removes it. "Lifetime" means the lifetime of the App, not a promise that the App or a feature is maintained forever.</li>
+        <li><strong>Refunds:</strong> Google Play handles refunds under its policy. Within 48 hours you can usually ask Google directly (<a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">https://support.google.com/googleplay/answer/2479637</a>). After that, contact us; we review requests fairly and in good faith, and refund where consumer-protection law requires it. Nothing here limits your rights under mandatory consumer law.</li>
+        <li><strong>If Plus is refunded or no longer owned:</strong> its features are locked again, but only after repeated confirmations from Google Play. Your records and choices are not deleted, and they work again if Plus is restored.</li>
       </ul>
     </section>
 
@@ -104,19 +112,19 @@ useHead({
 
     <section aria-labelledby="terms-disclaimers">
       <h2 id="terms-disclaimers">8. Disclaimers</h2>
-      <p>To the maximum extent permitted by law, the App is provided <strong>"as is" and "as available"</strong>. While we work carefully to keep it accurate and reliable, we do not guarantee that:</p>
+      <p>To the maximum extent permitted by law, the App and Adhan Alarm Plus are provided <strong>"as is" and "as available"</strong>. While we work carefully to keep it accurate and reliable, we do not guarantee that:</p>
       <ul>
         <li>the prayer times, Hijri dates, Duha/Qiyam/forbidden windows, Eid windows, eclipse times, place names or nearby mosques shown are always exact;</li>
         <li>the home-screen widget countdown or scheduled Adhan/reminder notifications or alarms will update or fire on time on every device or Android version;</li>
         <li>the App or third-party APIs will be uninterrupted or error-free.</li>
       </ul>
-      <p>Haid/excused pause mode affects local tracking streaks and, if you choose a mute or silent setting, suppresses Adhan alarm sound while paused; it is your responsibility to choose the alert behavior that suits your circumstances. Your prayer tracker history, fasting log, excused pause records, preferences, and widget snapshot are stored on your device, so clearing app storage or uninstalling the App will erase them, unless a backup of your phone still has a copy.</p>
+      <p>Haid/excused pause mode affects local tracking streaks and, if you choose a mute or silent setting, suppresses Adhan alarm sound while paused; it is your responsibility to choose the alert behavior that suits your circumstances. Your prayer tracker history, fasting log, excused pause records, preferences, and widget snapshot are stored on your device, so clearing app storage or uninstalling the App will erase them, unless a backup of your phone, or a backup file you saved with Plus, still has a copy. We have no copy and can't bring them back. Keeping a backup file, and keeping it private, is up to you.</p>
       <p>This does not affect any statutory warranty or consumer right that cannot be excluded under the law that applies to you.</p>
     </section>
 
     <section aria-labelledby="terms-liability">
       <h2 id="terms-liability">9. Limitation of Liability</h2>
-      <p>To the maximum extent permitted by law, TARRA Soft will not be liable for indirect, incidental, special, or consequential damages arising from your use of, or inability to use, the App (including missed prayers, delayed alarms, inaccurate eclipse/Eid estimates, or loss of local tracker history, fasting log, excused pause records, preferences, or widget data). Because the App is free, our total liability for any claim relating to it is limited to USD 10.</p>
+      <p>To the maximum extent permitted by law, TARRA Soft will not be liable for indirect, incidental, special, or consequential damages arising from your use of, or inability to use, the App (including missed prayers, delayed alarms, inaccurate eclipse/Eid estimates, or loss of local tracker history, fasting log, excused pause records, preferences, or widget data). Our total liability for any claim relating to the App is limited to the amount you paid for Adhan Alarm Plus, or USD 10, whichever is higher.</p>
       <p>Nothing in these Terms limits liability that cannot be limited by law, such as liability for fraud, or for death or personal injury caused by negligence.</p>
     </section>
 
